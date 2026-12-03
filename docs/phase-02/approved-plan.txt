@@ -1,0 +1,48 @@
+CRYNXSOFT PHASE 02 — APPROVED PLAN RECORD
+Date: 2026-12-03
+
+Approval: The user replied "Approved." after the proposed plan in this chat.
+This file is a faithful summary of that plan, not a platform transcript export.
+The complete original request is preserved verbatim in original-prompt.txt.
+
+Goal: Extend the existing game with multiple solid platforms, collision on all
+sides, a traversable test environment, and temporary recovery after falling.
+
+Inspected baseline: master, clean working tree, Phase 01 commit fb7ce5f.
+Existing net11.0 game uses MonoGame DesktopGL 3.8.6.1; local SDK is 11.0.100.
+
+Architecture:
+- World/Level.cs owns platforms, spawn, and world dimensions.
+- Physics/CollisionSystem.cs contains float movement-path collision checks.
+- Resolve horizontal first, then vertical. Select nearest blocking surfaces.
+- Recalculate support beneath feet after horizontal and vertical movement.
+- Preserve controls, fixed speed, fresh-press jumps, no double jump, and bounds.
+- On falling below the configured threshold, reset spawn/velocity/support and
+  retain keyboard history to prevent held-Space recovery jumps.
+- Reuse pixel texture for placeholder platforms, cyan accents, and an optional
+  F3 bounds toggle, off by default, with no fonts or external artwork.
+
+Layout: Begin with the prompt's nine solids. Existing semi-implicit 60 Hz
+jump rises approximately 112 pixels; 80-pixel ascents appear feasible. Verify
+the continuous route with production controller code and document adjustments.
+
+Testing: Reuse the existing check project, with no xUnit or new dependencies.
+Retain Phase 01 regressions; add the eight required collision cases plus
+ordering, thin ceilings, fractions, support loss, recovery, held Space, and
+an actual-level route. Demonstrate a production landing defect makes a test
+fail, then restore exact source and rerun. Observe startup and clearly mark
+unverified manual behaviour pending.
+
+Files to create: World/Level.cs, Physics/CollisionSystem.cs,
+checks/CollisionChecks.cs, docs/prompts/002-phase-02.md, Phase 02 records.
+Files to modify: Game1.cs, Entities/Player.cs, Core/Tuning.cs,
+World/Platform.cs, checks/PlayerPhysicsChecks.cs, README.md, AGENTS.md.
+Project/solution/dependencies and Phase 01 archive should remain unchanged.
+
+Limits: Static axis-aligned rectangles, horizontal-first diagonal behaviour,
+specific tested displacement cases rather than claims of arbitrary speeds.
+No momentum/dash, camera, enemies, moving/one-way platforms, slopes, coyote
+time, jump buffering, final art, or final defeat/restart mechanics.
+
+Done: Build, regression/collision/route tests, deliberate failure and restored
+passes, documented manual checklist. Preserve history; do not commit or push.

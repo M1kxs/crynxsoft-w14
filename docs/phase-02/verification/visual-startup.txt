@@ -1,0 +1,26 @@
+PHASE 02 VISUAL STARTUP OBSERVATION — 2026-12-03
+
+Command:
+& 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe' 'C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.dll'
+
+Ran the restored implementation in tracked exec session 17373, then selected
+the unique returned Crynxsoft window using the Windows computer-use skill.
+
+Observed: title Crynxsoft; visible cursor; navy background; white player at
+starting ground; three dark ground sections with two gaps; five lighter
+elevated platforms; blue obstacle; cyan surface accents. No debug outlines
+were initially visible. Windows scaling enlarged the 1280x720 backbuffer's
+physical on-screen presentation.
+
+Clicked within the game window to focus, then sent F3 and Escape through the
+documented computer-use input API. Neither brief tap produced an observable
+toggle/exit. These results are inconclusive; F3, Escape, and real keyboard
+gameplay remain pending manual verification. Do not equate scripted input to
+the Player class with verified operating-system keyboard delivery.
+
+Closed through the observed window close button. The tracked game process
+completed with exit code 0 and no captured stdout/stderr. This confirms close
+button shutdown, not the Escape acceptance criterion.
+
+Skill used:
+C:/Users/migue/.codex/plugins/cache/openai-bundled/computer-use/26.1123.101703/skills/computer-use/SKILL.md

@@ -1,0 +1,3 @@
+FAIL: Falling onto platform: Feet must align exactly with the surface; expected 236, actual 234
+Collision cases: 0 passed, 1 failed, 19 not executed.
+Exit code: 1

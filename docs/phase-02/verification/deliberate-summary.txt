@@ -1,0 +1,9 @@
+Deliberate failure verification: completed.
+Baseline selected test exit code: 0
+Deliberately broken selected test exit code: 1
+Expected failure: landing Y expected 236, actual 234.
+Restored solution build exit code: 0
+Restored full check runner exit code: 0
+Production source SHA256 before: 1593C587CBC51ADBCD6765E45A9AA3846193DFB25E325BA86F262BE9BC3E84BC
+Production source SHA256 after:  1593C587CBC51ADBCD6765E45A9AA3846193DFB25E325BA86F262BE9BC3E84BC
+PASS: byte-identical production source restored; no test expectation was changed.

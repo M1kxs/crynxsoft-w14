@@ -19,4 +19,17 @@
 17. Never fabricate successful builds, test results, or commits.
 18. Follow the Goal, Context, Constraints, Done, and Not now format for future development tasks.
 
-Phase 01 scope is the window, player controls, custom gravity/jump/ground collision, placeholders, and documentation. No remote creation or pushing is authorized. Do not create the Phase 01 commit before user review and necessary gameplay verification.
+Phase 01 establishes the window, controls, gravity, placeholders, and basic ground collision. Its commit must be preserved. Phase 02 extends this foundation with static solid platforms, collision physics, a temporary test level, optional bounds debugging, and temporary falling recovery. No remote creation or pushing is authorized. Do not create a phase commit before user review and necessary verification.
+
+## Collision development rules
+
+- Keep collision resolution separate from rendering and graphics-device initialization.
+- Maintain floating-point position precision; integer rectangles are geometry/drawing data.
+- Use delta time for movement and keep gameplay constants centralized in `Core/Tuning.cs`.
+- Preserve grounded-state correctness: only actual support under the feet permits jumping.
+- Avoid tunnelling by checking movement paths; test nearest surfaces in both directions.
+- Test actual production gameplay logic without requiring a graphics window.
+- Verify existing controls and physics after changing collision code.
+- Document temporary bounds debugging and falling recovery as development tools.
+- Never fabricate build results, test outcomes, deliberate-failure checks, or visual verification.
+- Document the tested collision limits; do not promise arbitrary future dash speeds.

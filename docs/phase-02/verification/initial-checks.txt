@@ -1,0 +1,52 @@
+PASS: Ground remains stable for 600 updates
+PASS: Standing position does not sink
+PASS: A moves
+PASS: A release stops movement
+PASS: Left moves
+PASS: Left release stops movement
+PASS: D moves
+PASS: D release stops movement
+PASS: Right moves
+PASS: Right release stops movement
+PASS: Opposite input cancels: A+D
+PASS: Opposite input cancels: Left+Right
+PASS: Opposite input cancels: A+Right
+PASS: Left boundary clamps
+PASS: Right boundary clamps
+PASS: Fresh Space jumps
+PASS: Fresh airborne Space does not double jump
+PASS: Held Space lands without automatic jumping
+PASS: Landing corrects position
+PASS: Release and press permits next grounded jump
+PASS: Large downward step crosses and lands on ground
+PASS: Swept landing prevents tunnelling
+PASS: Fall velocity is capped
+PASS: Horizontal movement uses elapsed seconds
+All 24 player physics checks passed.
+PASS: Falling onto platform
+PASS: Right-side obstruction
+PASS: Left-side obstruction
+PASS: Ceiling collision
+PASS: Walking off edge
+PASS: Standing stability
+PASS: Large displacement thin solids
+PASS: Falling through gap
+PASS: Nearest horizontal surface independent of order
+PASS: Nearest vertical surface independent of order
+PASS: Side contact is not support
+PASS: Fractional movement precision
+PASS: Support requires foot overlap
+PASS: No jump after support loss
+PASS: Ceiling does not restore jump
+PASS: Recovery resets state and preserves held Space
+PASS: Horizontal world boundaries cancel velocity
+PASS: Thin underside blocks large upward movement
+ROUTE: landed at (234.00, 496.00), surface y=560
+ROUTE: landed at (410.00, 416.00), surface y=480
+ROUTE: landed at (586.00, 336.00), surface y=400
+ROUTE: landed at (762.00, 256.00), surface y=320
+ROUTE: landed at (1028.67, 416.00), surface y=480
+PASS: Level route is traversable without teleporting
+PASS: No unrelated platform snap
+Collision cases: 20 passed, 0 failed, 0 not executed.
+Exit code: 0

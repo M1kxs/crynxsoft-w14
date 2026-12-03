@@ -1,0 +1,279 @@
+CRYNXSOFT — PHASE 02 IMPLEMENTATION REPORT
+Date: 2026-12-03 (Europe/Lisbon calendar date)
+Repository: C:\Users\migue\RiderProjects\Crynxsoft_Solution
+
+STATUS AND COMPLETED WORK
+Implemented the approved static platform system, collision solver, temporary
+test level, falling recovery, and optional F3 collision outlines. Build and
+automated verification pass. Startup rendering was observed. Manual keyboard
+play, F3 toggling, and Escape remain pending; Phase 02 acceptance is not fully
+signed off until those checks and user review are complete. No commit/push.
+
+Preserved the existing Crynxsoft project/solution, net11.0, movement tuning,
+MonoGame dependency, shared texture, existing controls, and Phase 01 history.
+
+FILES CREATED (repository-relative)
+World/Level.cs
+Physics/CollisionSystem.cs
+checks/CollisionChecks.cs
+docs/prompts/002-phase-02.md
+docs/phase-02/original-prompt.txt
+docs/phase-02/approved-plan.txt
+docs/phase-02/implementation-report.txt
+docs/phase-02/verification/ (actual commands/output, deliberate failure,
+                           source hashes, visual observations, Git inspection)
+
+FILES MODIFIED
+Game1.cs — coordinate Level and Player, edge-trigger F3 toggle, draw bounds.
+Entities/Player.cs — multiple-solid interface, previous position, separate
+                    collision calls, support checks, development recovery.
+Core/Tuning.cs — world size, recovery/contact/visual values, named layout data.
+World/Platform.cs — optional placeholder colour and cyan surface accent.
+checks/PlayerPhysicsChecks.cs — adapt regressions to platform collections;
+                               invoke collision cases and support filtering.
+README.md — current architecture/features, layout, controls, test/run commands,
+            limitations, historical Phase 01 commit, pending manual checklist.
+AGENTS.md — preserve development rules, update scope, add collision rules.
+
+DEPENDENCIES
+No new dependency, testing package, content tool, or artwork was added.
+Existing MonoGame.Framework.DesktopGL remains pinned to 3.8.6.1; the existing
+framework-free Crynxsoft.Checks.csproj references the actual game assembly.
+Project and solution files remain unchanged. The local .NET SDK is 11.0.100.
+
+PLATFORM ARCHITECTURE
+Level constructs one read-only collection of nine immutable rectangular
+platforms. It exposes spawn and world dimensions and draws platforms through
+their shared texture. Platform stores bounds and a placeholder colour; it
+contains no player input or physics response. The world is fixed at 1280x720.
+Level layout is a named group of readonly rectangles in Tuning, separate from
+movement tuning. The player neither owns nor generates level geometry.
+
+Player retains float Position/Velocity and now PreviousPosition. Rectangle
+Bounds are derived for presentation rather than fed back into movement.
+CollisionSystem reads solid bounds and has no SpriteBatch, Texture2D, keyboard,
+or graphics-device calls. Player coordinates input/gravity/support; Game1
+coordinates the lifecycle and rendering rather than containing collision math.
+
+HORIZONTAL COLLISION
+Calculate intended X displacement from velocity and elapsed seconds. Clamp
+the target to world bounds. For each solid with vertical overlap, determine
+whether the moving leading edge crosses its opposing face. Shorten movement
+to that face when it is nearer than the current target. Rightward motion
+stops at platform.Left - player.Width; leftward motion stops at platform.Right.
+Cancel X velocity when blocked. Side contact alone is never evidence of ground.
+
+VERTICAL COLLISION
+After X resolution, check horizontal overlap at the resolved X. Falling feet
+crossing a top surface stop at platform.Top - player.Height. Rising heads
+crossing an underside stop at platform.Bottom. As with horizontal movement,
+the nearest crossed face wins regardless of platform-list order. Cancel Y
+velocity when blocked. Gravity resumes after a ceiling hit because the player
+has no supporting surface beneath the feet.
+
+GROUNDED STATE AND CONTROLS
+Support requires positive horizontal foot overlap and feet in contact with a
+platform top. The 0.001-pixel contact tolerance only recognizes float contact;
+it does not snap position to another surface. Standing positions come from
+exact collision correction and do not drift. Recalculate support after X
+movement, before handling a jump, so walking beyond an edge loses support
+and enables gravity immediately. Recalculate again after Y movement.
+Upward motion, walls, and undersides cannot establish grounded state.
+
+A/Left and D/Right retain fixed 320 px/s horizontal movement. Opposite input
+cancels, key release stops motion, jump requires a fresh Space press and
+current support, gravity stays 1800 px/s^2, initial jump stays 650 px/s upward,
+and fall velocity stays capped at 1000 px/s. No new movement mechanics.
+
+LARGE DISPLACEMENTS AND LIMITS
+The algorithm checks crossed faces over each full axis path, rather than
+destination overlap alone. It uses bounded scans of the fixed solid list,
+with no displacement-dependent substep loop, LINQ, or per-update collision
+allocation. Tests specifically cover 20,000-pixel displacements against
+one-pixel walls in both directions, a one-pixel floor, and a one-pixel ceiling.
+Nearest-face tests also exercise both directions with reversed list ordering.
+
+This is horizontal-first axis-separated motion, not continuous diagonal
+time-of-impact simulation. Diagonal corner results follow that resolution
+order; a very large diagonal move follows the two axis paths. Valid initial
+non-overlapping placement and static axis-aligned solids are assumed. The
+solver does not repair arbitrary invalid spawn overlaps. Specific passing
+large-displacement tests do not promise arbitrary future dash speeds.
+Simulation still uses semi-implicit Euler gravity at fixed 60 updates/sec;
+changing the simulation timestep may slightly change jump arcs.
+
+TEMPORARY FALLING RECOVERY
+There is no bottom collision plane. If the player's top passes Y=848, set
+Position and PreviousPosition to level spawn (120,576), clear both velocity
+components, and recalculate support. Retain the already updated keyboard
+history: held Space cannot become a fresh recovery jump. A release/new press
+can jump again. This is a temporary development convenience, not defeat,
+health, lives, a restart menu, or the final restart mechanic.
+
+TEMPORARY DEBUGGING
+F3 toggles bounds once per fresh press, disabled initially. Platform outlines
+are magenta; player outline is lime when grounded and orange when airborne.
+Game1 draws outlines using the existing pixel texture; the flag does not enter
+the physics calculations. No fonts or new rendering resources are introduced.
+
+FINAL TEST-LEVEL LAYOUT (pixels; original proposal retained)
+Solid                  X      Y     Width   Height
+Starting ground        0      640   360     80
+Central ground         460    640   380     80
+Final ground           940    640   340     80
+Elevated A             170    560   150     24
+Elevated B             360    480   150     24
+Elevated C             550    400   150     24
+Elevated D             740    320   150     24
+Elevated E             950    480   180     24
+Solid obstacle         780    544   40      96
+
+Unobstructed discrete jump rise is approximately 112px at 60 updates/sec,
+leaving about 32px above each 80px ascending step. The production-controller
+route starts at actual spawn and lands on A, B, C, D, and E before walking
+off E onto final ground. It never directly sets player position or teleports
+between route steps. Each update checks for penetration, and landing checks
+require actual support and the intended surface/rectangle.
+
+Actual landing positions from restored full checks:
+A: (234.00, 496.00), surface Y=560
+B: (410.00, 416.00), surface Y=480
+C: (586.00, 336.00), surface Y=400
+D: (762.00, 256.00), surface Y=320
+E: (1028.67, 416.00), surface Y=480
+Final ground was reached while grounded, without recovery.
+
+The route approaches A from its left. A's underside is intentionally solid
+and too low to simply walk beneath from the ground. B above the central
+ground provides an accessible head-collision area. The layout remains a
+small physics test environment, not the final 2–3-minute game level.
+
+BUILD COMMAND AND ACTUAL RESULTS
+PowerShell:
+$crynxsoftDotnet = 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe'
+$crynxsoftRepository = 'C:\Users\migue\RiderProjects\Crynxsoft_Solution'
+& $crynxsoftDotnet build "$crynxsoftRepository\Crynxsoft_Solution.slnx" --nologo
+
+The initial build failed with 10 warnings and 2 errors (MSB3026 retries,
+MSB3027/MSB3021) because earlier agent-launched game process 6956 locked the
+output DLL. Verified its executable and command line before stopping that
+specific process. The next build passed. Full failure output is retained in
+verification/initial-build.txt; it is not presented as a successful build.
+
+Final build after restoring the deliberate defect:
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Crynxsoft -> C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.14
+Exit code: 0
+
+TEST COMMAND AND ACTUAL RESULTS
+& $crynxsoftDotnet run --project "$crynxsoftRepository\checks\Crynxsoft.Checks.csproj"
+
+Actual restored-suite summary:
+All 24 player physics checks passed.
+Collision cases: 20 passed, 0 failed, 0 not executed.
+Exit code: 0
+
+The 24 regression checks retain Phase 01 movement/input/gravity guarantees.
+Their fixtures now supply platform collections. The fall-cap fixture runs 40
+updates rather than 120: it still reaches capped speed but completes before
+the newly required development recovery resets its fall.
+
+The 20 new cases cover the eight requested cases plus nearest-face ordering,
+side-only contact, float precision, foot overlap, no coyote jump, ceiling
+jump gating, recovery with held Space, world-bound velocity cancellation,
+large upward movement, the continuous route, and unrelated-surface rejection.
+Several cases assert multiple outcomes. No graphics device is created.
+
+DELIBERATE FAILURE VERIFICATION
+Selected-case command:
+& $crynxsoftDotnet run --project "$crynxsoftRepository\checks\Crynxsoft.Checks.csproj" -- --collision-only '--filter=Falling onto platform'
+
+1. Correct implementation: 1 selected case passed, 0 failed, 19 collision
+   cases not executed; exit 0. The regression block is intentionally skipped
+   by --collision-only for this selected-case demonstration.
+2. Temporarily changed the actual production landing line:
+   targetY = bounds.Top - height;
+   to:
+   targetY = bounds.Top - height - 2f;
+3. Reran the same unchanged test. Actual output:
+   FAIL: Falling onto platform: Feet must align exactly with the surface; expected 236, actual 234
+   Collision cases: 0 passed, 1 failed, 19 not executed.
+   Exit code: 1
+4. Restored original source bytes in a finally block and verified matching
+   before/after SHA-256 values (see verification/deliberate-summary.txt).
+5. Rebuilt and ran the entire suite: final build succeeded; all 24 regression
+   checks and all 20 collision cases passed, exit 0. The defect is absent from
+   the final code; no expected value was changed to conceal it.
+
+GRAPHICAL VERIFICATION
+Ran and observed the restored game in a real window. Title Crynxsoft, white
+player, three ground sections, five elevated platforms, obstacle, gaps, cyan
+accents, navy background, and initially disabled debug outlines were visible.
+Used the Windows computer-use skill:
+C:/Users/migue/.codex/plugins/cache/openai-bundled/computer-use/26.1123.101703/skills/computer-use/SKILL.md
+
+F3 and Escape brief automated taps produced no observable toggle or exit,
+even after clicking to focus. Those checks are inconclusive and remain pending.
+Closed using the window close button; tracked game process exited 0 with no
+captured stdout/stderr. Closing through that button is not an Escape pass.
+
+MANUAL GAMEPLAY CHECKLIST — PENDING
+Run:
+& $crynxsoftDotnet run --project "$crynxsoftRepository\Crynxsoft.csproj" --no-build
+
+Click the game window to focus, then verify:
+[ ] A/D and Left/Right move in both directions; releasing stops movement.
+[ ] Opposite A+D, Left+Right, and mixed directions cancel.
+[ ] Both horizontal world boundaries keep the player fully in view.
+[ ] Jump from the left onto A, then B, C, D, E; land on final ground.
+[ ] Standing and repeated landings do not sink or vibrate.
+[ ] Walk off an elevated edge without jumping: falling starts immediately.
+[ ] Airborne Space presses do not double jump; held Space does not auto-jump
+    on landing; a release/new grounded press permits the next jump.
+[ ] Reach the central ground and walk into both sides of the blue obstacle:
+    stop at its side; side contact must not allow a jump while unsupported.
+[ ] Under B above the central ground, jump into the underside: upward motion
+    stops, gravity resumes, and another airborne Space press cannot jump.
+[ ] Walk into a ground gap, fall below the view, and recover at spawn with
+    zero momentum; test held Space through recovery and release/new press.
+[ ] F3 toggles outlines once per press, with magenta platforms and a player
+    outline that changes from lime grounded to orange airborne.
+[ ] Escape closes the game.
+[ ] Review the implementation and run it through Rider with the .NET 11 SDK.
+
+KNOWN BUGS AND LIMITATIONS
+No failing production collision case remains in the suite. Keyboard delivery
+and visual collision behaviour during real play are unverified, not claimed
+bug-free. The solver is static, axis-separated, and assumes valid placement;
+it has no moving platforms, one-way surfaces, slopes, depenetration system,
+or continuous diagonal sweep. F3 only visualizes bounds; it does not print
+text or diagnostic values. The level is fixed in one window, without a camera.
+The local SDK must remain available until .NET 11 is installed elsewhere.
+
+REMAINING PLACEHOLDERS
+Flat navy background; white player rectangle; dark slate ground sections;
+lighter slate elevated platforms; blue obstacle; cyan surface accents;
+magenta/lime/orange debug outlines; shared runtime 1x1 white pixel texture.
+The entire level, F3 view, and falling recovery are temporary development
+systems. There is no final artwork, environment, animation, lighting, or audio.
+
+DEVIATIONS FROM APPROVED PLAN
+No substantive deviation. Reused the existing check project without packages,
+kept the proposed nine-rectangle layout unchanged, and implemented optional F3
+without content dependencies. The fall-cap regression fixture's duration was
+shortened solely to observe capped velocity before recovery. The stale DLL
+lock was an environment issue resolved without architectural changes.
+
+GIT AND NEXT COMMIT
+Phase 01 commit fb7ce5f (Phase 01) remains preserved. No history rewrite,
+remote creation, staging, Phase 02 commit, or push was performed. Phase 01
+archive and existing project/solution configuration are not modified.
+Suggested message, after review and necessary checks:
+feat: implement Crynxsoft platform system and collision physics

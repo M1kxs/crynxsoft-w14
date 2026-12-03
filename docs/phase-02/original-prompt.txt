@@ -1,0 +1,814 @@
+# CRYNXSOFT — Phase 02: Platforms and Collision Physics
+
+## 1. Goal
+
+Expand the existing Crynxsoft MonoGame foundation by implementing a modular platform system, reliable two-dimensional collision detection and a temporary platforming test level.
+
+Transform the current single-ground environment into a playable testing environment where the player can jump between platforms, navigate different elevations, encounter solid obstacles and fall through gaps.
+
+Prepare the collision architecture for future high-speed movement, acceleration, momentum and dash mechanics without implementing those mechanics yet.
+
+Preserve all working functionality from Phase 01.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing local Git repository
+- Development stage: Phase 01 completed
+
+The existing project should already contain:
+
+- A functioning MonoGame application.
+- A main game loop.
+- A player controller.
+- Horizontal movement.
+- Jumping and gravity.
+- Basic ground collision.
+- Centralized gameplay constants.
+- Temporary rectangular graphics.
+- README.md.
+- AGENTS.md.
+
+Inspect the actual implementation before making changes. Do not assume that every file or method matches the original Phase 01 proposal exactly.
+
+Read AGENTS.md and follow its instructions.
+
+Do not recreate the project, replace the solution or unnecessarily rewrite working systems.
+
+## 3. Game design context
+
+Crynxsoft is an original 2D action platformer set in a futuristic metropolis experiencing a catastrophic energy-grid failure.
+
+The protagonist is a human speedster wearing a predominantly white futuristic suit with silver details and cyan energy accents.
+
+The final game will focus on responsive movement, momentum, speed, precision and environmental traversal.
+
+The platforming system must eventually support:
+
+- Rapid movement across industrial environments.
+- Jumping between damaged structures.
+- Traversing elevated platforms.
+- Crossing gaps.
+- Navigating solid obstacles.
+- High-speed movement without passing through solid geometry.
+
+Phase 02 focuses exclusively on establishing reliable platform physics.
+
+## 4. Project architecture
+
+Extend the existing architecture toward the following structure where appropriate:
+
+    Crynxsoft_Solution/
+        Crynxsoft/
+            Crynxsoft.csproj
+            Program.cs
+            Game1.cs
+            Core/
+                Tuning.cs
+            Entities/
+                Player.cs
+            World/
+                Platform.cs
+                Level.cs
+            Physics/
+                CollisionSystem.cs
+            Content/
+                Content.mgcb
+        Crynxsoft.Tests/
+        Assets_generated/
+        README.md
+        AGENTS.md
+        .gitignore
+
+The proposed structure is a guideline. Reuse existing classes and namespaces whenever possible.
+
+Do not create duplicate classes or unnecessary abstractions.
+
+### Game1.cs
+
+Update the main game class to coordinate the platforming environment.
+
+Responsibilities:
+
+- Initialize the temporary test level.
+- Initialize the player at the correct spawn position.
+- Update the player using the level's collision geometry.
+- Draw all platforms.
+- Draw the player.
+- Preserve the existing game window and application exit behaviour.
+
+Game1.cs must not contain detailed collision resolution algorithms.
+
+### Core/Tuning.cs
+
+Extend the existing tuning class with any new gameplay constants required by the platforming system.
+
+Preserve existing player movement values unless a verified technical issue requires modification.
+
+Centralize:
+
+- Player dimensions.
+- Movement speed.
+- Jump velocity.
+- Gravity.
+- Maximum falling speed.
+- Spawn position.
+- World dimensions.
+- Platform dimensions and positions for the temporary level.
+- Maximum collision simulation step, if required.
+- Temporary out-of-bounds recovery threshold.
+
+Clearly distinguish gameplay constants from level layout data if the existing architecture supports that distinction.
+
+Do not introduce unexplained numerical values throughout gameplay code.
+
+### Entities/Player.cs
+
+Extend the existing Player class to interact with multiple solid platforms.
+
+Preserve the current:
+
+- Position.
+- Velocity.
+- Player dimensions.
+- Horizontal movement.
+- Jump input handling.
+- Gravity.
+- Grounded state.
+- Rendering functionality.
+
+Add or improve:
+
+- Previous position tracking.
+- Collision bounds calculation.
+- Horizontal collision response.
+- Vertical collision response.
+- Grounded-state detection.
+- Support for landing on elevated platforms.
+- Support for walking off platform edges.
+- Temporary out-of-bounds recovery.
+
+Keep floating-point movement precise.
+
+Integer rectangles may be used for rendering and broad collision checks, but avoid losing movement precision during collision resolution.
+
+### World/Platform.cs
+
+Extend or reuse the existing Platform class.
+
+Each platform must represent a static solid rectangular object.
+
+Responsibilities:
+
+- Store world position.
+- Store width and height.
+- Expose collision bounds.
+- Provide temporary rectangular rendering.
+
+Platforms must support different:
+
+- Horizontal positions.
+- Vertical positions.
+- Widths.
+- Heights.
+
+Platforms should not contain player input handling or player-specific movement logic.
+
+All platforms introduced in this phase are solid from every direction.
+
+### World/Level.cs
+
+Create a Level class to manage the temporary platforming environment.
+
+Responsibilities:
+
+- Store the collection of platforms.
+- Define the player's spawn position.
+- Define world dimensions.
+- Initialize the test environment.
+- Expose collision geometry to the player or collision system.
+- Draw the platforms where appropriate.
+
+The player must not own or generate the level geometry.
+
+Avoid procedural generation, external level editors and tile-map libraries during this phase.
+
+### Physics/CollisionSystem.cs
+
+Create a dedicated collision system if it improves the readability of the existing implementation.
+
+Responsibilities:
+
+- Detect potential collisions between the player and platforms.
+- Resolve horizontal movement against solid geometry.
+- Resolve vertical movement against solid geometry.
+- Prevent the player from penetrating solid platforms.
+- Determine collision outcomes that affect player velocity and grounded state.
+
+The collision system should not depend on SpriteBatch, Texture2D or a running graphics window.
+
+Design collision logic so that it can be tested independently.
+
+Do not introduce a complete physics engine.
+
+## 5. Player movement preservation
+
+Preserve the existing keyboard controls:
+
+- A or Left Arrow: Move left.
+- D or Right Arrow: Move right.
+- Space: Jump.
+- Escape: Close the application.
+
+Preserve the following movement rules:
+
+- Horizontal movement remains responsive.
+- Opposite movement inputs cancel each other.
+- Releasing movement keys stops horizontal movement.
+- Jumping requires a grounded player.
+- Holding Space does not automatically trigger repeated jumps.
+- Double jumping remains disabled.
+- Gravity affects airborne movement.
+- Falling velocity remains limited.
+
+Do not introduce acceleration, momentum, sprinting or dash mechanics in this phase.
+
+## 6. Collision detection requirements
+
+Implement axis-aligned rectangular collision detection and resolution.
+
+The collision system must support:
+
+- Landing on platform surfaces.
+- Colliding with platform sides.
+- Hitting platform undersides.
+- Standing on platforms.
+- Walking off platform edges.
+- Falling through gaps.
+- Interacting with platforms at different elevations.
+
+Use separate horizontal and vertical movement resolution to keep collision behaviour predictable and understandable.
+
+### Horizontal collision
+
+When the player attempts to move horizontally:
+
+1. Calculate the intended horizontal displacement using delta time.
+2. Check the movement path against relevant solid platforms.
+3. Detect collisions with platform sides.
+4. Correct the player's horizontal position to the appropriate platform boundary.
+5. Set horizontal velocity to zero when movement is blocked.
+6. Prevent the player from entering or passing through the platform.
+
+When moving right into a platform, the player's right edge must stop at the platform's left edge.
+
+When moving left into a platform, the player's left edge must stop at the platform's right edge.
+
+Horizontal collisions must not incorrectly set the player as grounded.
+
+### Vertical collision
+
+When the player attempts to move vertically:
+
+1. Calculate the intended vertical displacement.
+2. Check the movement path against relevant solid platforms.
+3. Determine whether the player is moving upward or downward.
+4. Resolve the collision against the correct platform surface.
+5. Update the player's vertical velocity and grounded state appropriately.
+
+### Landing
+
+When falling onto a platform:
+
+- The player's bottom edge aligns with the platform's top edge.
+- Vertical velocity becomes zero.
+- Grounded state becomes true.
+- The player can jump again after a new jump input.
+
+### Ceiling collision
+
+When jumping into the underside of a platform:
+
+- The player's top edge aligns with the platform's bottom edge.
+- Upward vertical velocity becomes zero.
+- Gravity causes the player to fall afterward.
+- Grounded state remains false.
+
+Do not allow ceiling collisions to restore jumping ability.
+
+### Platform edges
+
+When the player walks beyond the edge of a platform:
+
+- Grounded state becomes false as soon as support is lost.
+- Gravity resumes correctly.
+- The player begins falling.
+- Jumping is unavailable until another valid landing occurs.
+
+Do not allow the grounded state to remain true after walking off a platform.
+
+Do not implement coyote time or jump buffering yet.
+
+## 7. Collision stability and future speed compatibility
+
+The final game will eventually feature significantly faster movement than the current prototype.
+
+Design the collision system with future speedster mechanics in mind.
+
+Prevent common collision problems:
+
+- Passing through thin platforms.
+- Entering solid walls.
+- Becoming stuck inside platforms.
+- Vibrating while standing still.
+- Incorrect grounded states.
+- Teleporting unexpectedly during collision resolution.
+- Snapping onto unrelated platform surfaces.
+- Losing fractional movement precision.
+
+Use an understandable approach such as movement-path collision checks or bounded movement substeps.
+
+If using movement substeps:
+
+- Divide large displacements into smaller increments.
+- Centralize the maximum step size.
+- Avoid unbounded loops.
+- Preserve the total intended displacement.
+- Explain why the selected step size is appropriate.
+
+Do not rely exclusively on checking whether the player's final rectangle overlaps a platform after a large movement.
+
+If multiple platforms can block the same movement, resolve against the nearest blocking surface in the direction of travel.
+
+Document the limitations of the chosen approach.
+
+Do not claim the collision system supports arbitrary future speeds unless that behaviour has actually been tested.
+
+## 8. Grounded-state management
+
+Grounded-state detection must be reliable and independent of visual rendering.
+
+The player should be considered grounded only when supported by a valid solid surface beneath their feet.
+
+The grounded state must correctly handle:
+
+- Standing on the ground.
+- Standing on elevated platforms.
+- Jumping.
+- Falling.
+- Walking off platform edges.
+- Landing.
+- Hitting platform undersides.
+- Colliding with platform sides.
+
+Do not use a side collision as evidence that the player is grounded.
+
+Ensure that standing still on a platform does not cause the grounded state to alternate incorrectly between true and false.
+
+Avoid introducing hidden corrections that make collision behaviour difficult to explain.
+
+## 9. Temporary test level
+
+Create a small test environment within the existing 1280 × 720 game window.
+
+The environment must contain:
+
+- A safe starting platform.
+- Multiple elevated platforms.
+- Platforms with different widths and heights.
+- At least one solid obstacle for horizontal collision testing.
+- At least one accessible platform underside for ceiling collision testing.
+- At least one gap that the player can fall through.
+- A route that can be traversed using the existing jump mechanics.
+
+The following layout is proposed:
+
+| Platform | X | Y | Width | Height |
+|---|---:|---:|---:|---:|
+| Starting ground | 0 | 640 | 360 | 80 |
+| Central ground | 460 | 640 | 380 | 80 |
+| Final ground | 940 | 640 | 340 | 80 |
+| Elevated platform A | 170 | 560 | 150 | 24 |
+| Elevated platform B | 360 | 480 | 150 | 24 |
+| Elevated platform C | 550 | 400 | 150 | 24 |
+| Elevated platform D | 740 | 320 | 150 | 24 |
+| Elevated platform E | 950 | 480 | 180 | 24 |
+| Solid obstacle | 780 | 544 | 40 | 96 |
+
+Use these coordinates as an initial design, not an inflexible specification.
+
+Check the platform distances against the existing jump velocity, gravity, player dimensions and movement speed.
+
+Ensure that the intended route is physically traversable.
+
+If the layout requires adjustments, explain the reason and document the final values.
+
+The test level is not the final Crynxsoft level.
+
+Do not attempt to achieve the assignment's final 2–3-minute playtime during this phase.
+
+## 10. World boundaries and falling recovery
+
+Preserve horizontal world boundary restrictions.
+
+Unlike Phase 01, the environment now contains gaps through which the player can fall.
+
+Do not introduce an invisible floor at the bottom of the window.
+
+If the player falls below a configurable recovery threshold:
+
+- Return the player to the starting position.
+- Reset horizontal velocity.
+- Reset vertical velocity.
+- Recalculate the grounded state.
+- Preserve the ability to continue testing.
+
+This is a temporary development recovery mechanism, not the final lose or restart system.
+
+Document this distinction in README.md.
+
+The formal defeat state and restart functionality will be implemented in a later phase.
+
+## 11. Temporary visual presentation
+
+Preserve the existing futuristic placeholder visual direction.
+
+Use simple rectangular graphics:
+
+- Background: Dark navy blue.
+- Player: White.
+- Ground platforms: Dark slate grey.
+- Elevated platforms: Slightly lighter slate grey.
+- Platform surface accents: Cyan.
+- Solid obstacles: Visually distinguishable from ordinary platforms.
+
+Reuse the existing white pixel texture and SpriteBatch.
+
+Do not create a new texture for every platform.
+
+Do not introduce external assets or generate artwork in this phase.
+
+All visual elements remain declared placeholders.
+
+## 12. Optional collision debugging
+
+If practical, introduce a small debug visualization to help inspect collision geometry.
+
+Suggested control:
+
+- F3: Toggle collision bounds.
+
+When enabled, display:
+
+- Player collision bounds.
+- Platform collision bounds.
+- A distinguishable player outline indicating whether the player is grounded.
+
+The debug feature must:
+
+- Be disabled by default.
+- Not affect collision calculations.
+- Not change gameplay behaviour.
+- Avoid additional dependencies.
+- Remain simple and easy to remove.
+
+If implementing debug visualization requires significant unrelated work, omit it and explain why.
+
+Do not introduce fonts or additional content dependencies solely for debug information.
+
+## 13. Automated testing
+
+Introduce focused automated tests for the collision system where compatible with the existing project architecture.
+
+Use an existing test project if one is available.
+
+If no test project exists, propose creating Crynxsoft.Tests using a compatible xUnit version.
+
+Obtain approval before installing additional testing dependencies.
+
+Tests must exercise real production collision code.
+
+Do not write tests that simply repeat the same calculation independently without testing the actual implementation.
+
+Keep automated tests independent of the graphics device and game window.
+
+### Required proposed test cases
+
+Test 01 — Falling onto a platform
+
+- Initialize the player above a solid platform.
+- Simulate downward movement.
+- Verify that the player stops at the platform surface.
+- Verify that vertical velocity becomes zero.
+- Verify that grounded state becomes true.
+
+Test 02 — Right-side movement obstruction
+
+- Move the player right toward a solid obstacle.
+- Verify that the player's right edge stops at the obstacle's left edge.
+- Verify that the player does not penetrate the obstacle.
+
+Test 03 — Left-side movement obstruction
+
+- Move the player left toward a solid obstacle.
+- Verify that the player's left edge stops at the obstacle's right edge.
+
+Test 04 — Ceiling collision
+
+- Simulate upward movement toward a platform underside.
+- Verify that the player's top edge stops at the platform's bottom edge.
+- Verify that upward velocity is cancelled.
+- Verify that the player is not incorrectly grounded.
+
+Test 05 — Walking off an edge
+
+- Initialize a grounded player on a platform.
+- Move the player beyond its edge.
+- Verify that grounded state becomes false.
+- Verify that downward movement subsequently occurs.
+
+Test 06 — Standing stability
+
+- Simulate multiple updates while the player stands on a platform.
+- Verify that the player's position remains stable.
+- Verify that grounded state remains true.
+
+Test 07 — Large displacement collision
+
+- Simulate a displacement larger than a thin obstacle's thickness.
+- Verify that the player cannot pass through the obstacle.
+
+Test 08 — Falling through a gap
+
+- Initialize the player above an empty region between platforms.
+- Simulate downward movement.
+- Verify that no nonexistent platform collision is detected.
+
+Adapt test cases to the actual production interfaces.
+
+Use explicit expected outcomes and suitable floating-point tolerances.
+
+Report the number of tests passed, failed or not executed.
+
+### Deliberate failure verification
+
+Select at least one implemented collision test and demonstrate that it detects a real defect.
+
+Temporarily modify one relevant production value or collision calculation.
+
+For example, introduce a nonzero landing separation value that causes the player's feet to stop above the platform surface.
+
+Requirements:
+
+1. Run the tests against the correct implementation.
+2. Record the passing result.
+3. Temporarily introduce the deliberate defect.
+4. Run the relevant test again.
+5. Confirm that the test fails for the expected reason.
+6. Restore the original production code.
+7. Run the tests again.
+8. Confirm the restored implementation passes.
+
+Do not leave the deliberate defect in the final implementation.
+
+Do not modify the test's expected result merely to make the test pass.
+
+Record actual results only.
+
+If the test does not fail when the implementation is deliberately broken, report that weakness instead of claiming the test is meaningful.
+
+The assignment's final required agent-system test will still need to be demonstrated when the patrol drone system is implemented.
+
+## 14. Documentation
+
+### README.md
+
+Update the existing README.md to reflect Phase 02.
+
+Include:
+
+- Newly implemented platforming features.
+- Collision system overview.
+- Updated project structure.
+- Temporary test-level description.
+- Player controls.
+- Debug controls, if implemented.
+- Temporary falling recovery behaviour.
+- Build and run instructions.
+- Automated test instructions, if applicable.
+- Known limitations.
+- Current placeholder list.
+
+Explain the distinction between the temporary development environment and the intended final level.
+
+Do not describe planned features as completed.
+
+### AGENTS.md
+
+Preserve existing instructions and add relevant collision development rules:
+
+- Collision resolution must remain separate from rendering.
+- Maintain floating-point position precision.
+- Use delta time for movement.
+- Preserve grounded-state correctness.
+- Avoid collision tunnelling.
+- Keep gameplay constants centralized.
+- Test actual production gameplay logic.
+- Verify existing functionality after changing collision code.
+- Document temporary debugging and recovery systems.
+- Never fabricate build results or test outcomes.
+
+Do not overwrite useful existing instructions.
+
+## 15. Constraints
+
+- Use the existing Crynxsoft project and solution.
+- Preserve MonoGame and C#.
+- Preserve the existing .NET target framework.
+- Preserve Phase 01 functionality.
+- Follow AGENTS.md.
+- Keep the implementation simple and understandable.
+- Avoid unnecessary dependencies.
+- Do not use an external physics engine.
+- Do not introduce unnecessary inheritance.
+- Keep rendering separate from collision calculations.
+- Centralize gameplay tuning.
+- Avoid unnecessary memory allocations in frequently executed gameplay code.
+- Do not change unrelated files.
+- Do not create a new Git repository.
+- Do not create a remote repository.
+- Do not push files anywhere.
+- Do not delete the Phase 01 commit or rewrite Git history.
+
+If an existing architectural decision conflicts with this prompt, explain the conflict and propose the smallest reasonable adjustment before implementing it.
+
+## 16. Workflow
+
+Begin in Plan mode, or provide a proposed implementation plan if the coding agent does not support a dedicated Plan mode.
+
+Before modifying files:
+
+1. Read AGENTS.md.
+2. Inspect the existing project structure.
+3. Inspect Game1.cs.
+4. Inspect Player.cs.
+5. Inspect Tuning.cs.
+6. Inspect Platform.cs.
+7. Inspect README.md.
+8. Inspect the current Git status and latest commit.
+9. Identify the existing collision implementation.
+10. Identify the smallest changes needed to support multiple platforms.
+11. Explain the proposed collision resolution strategy.
+12. Explain grounded-state management.
+13. Explain how large movement displacements will be handled.
+14. Evaluate the proposed test-level layout against the existing jump physics.
+15. Propose the automated testing strategy.
+16. List every file expected to be created or modified.
+17. Identify dependencies, risks and compatibility concerns.
+
+Wait for approval before proceeding.
+
+After approval, implement only the agreed plan.
+
+If unexpected problems require substantial architectural changes, stop and explain the issue before proceeding beyond the approved scope.
+
+## 17. Done — Acceptance criteria
+
+Phase 02 is complete only when the following conditions have been checked.
+
+### Application
+
+- The existing Crynxsoft solution remains intact.
+- The project builds successfully.
+- The MonoGame game window opens.
+- Existing keyboard controls remain functional.
+- Escape closes the application.
+
+### Platforms
+
+- Multiple platforms appear in the environment.
+- Platforms support different dimensions and elevations.
+- The player can jump between elevated platforms.
+- The intended platforming route is traversable.
+- Gaps exist between ground platforms.
+
+### Collision physics
+
+- The player can land on platforms.
+- The player cannot pass through platform sides during normal movement.
+- The player cannot pass through platform undersides during normal jumping.
+- Horizontal collision response works in both directions.
+- Landing correctly cancels downward velocity.
+- Ceiling collisions correctly cancel upward velocity.
+- The player cannot sink into solid platforms.
+- Standing on platforms remains stable.
+- The player falls when walking off an edge.
+- Grounded-state detection remains accurate.
+- Double jumping remains disabled.
+- Holding Space does not cause repeated automatic jumping.
+- The selected large-displacement collision test passes.
+- The player cannot leave the horizontal world boundaries.
+
+### Recovery
+
+- Falling through a gap works correctly.
+- Falling below the recovery threshold returns the player to the starting position.
+- Player velocity is correctly reset.
+- The player can continue testing after recovery.
+
+### Documentation and testing
+
+- Gameplay constants remain centralized.
+- Collision code is separate from rendering logic.
+- README.md is updated.
+- AGENTS.md is updated where necessary.
+- Automated tests are implemented where approved and compatible.
+- Actual build and test results are reported.
+- A deliberate failure check is documented if performed.
+- All new placeholders and temporary systems are declared.
+- No unrelated features are implemented.
+
+Run the appropriate build and test commands.
+
+If manual gameplay verification requires user involvement, provide a precise checklist and mark those checks as pending.
+
+Never claim that graphical behaviour has been verified unless the application was actually run and observed.
+
+## 18. Final implementation report
+
+After implementation, provide a structured report containing:
+
+- Summary of completed work.
+- Files created.
+- Files modified.
+- Dependencies added, if any.
+- Explanation of the platform architecture.
+- Explanation of horizontal collision resolution.
+- Explanation of vertical collision resolution.
+- Explanation of grounded-state detection.
+- Explanation of large-displacement collision handling.
+- Explanation of temporary falling recovery.
+- Final test-level layout.
+- Build command and actual result.
+- Test command and actual results.
+- Deliberate failure verification results, if performed.
+- Manual gameplay verification checklist.
+- Known bugs and limitations.
+- Remaining placeholders.
+- Deviations from the approved plan.
+- Suggested Git commit message.
+
+Suggested commit message:
+
+    feat: implement Crynxsoft platform system and collision physics
+
+Do not create the commit until the implementation has been reviewed and the necessary checks have been completed.
+
+## 19. Not now — Explicitly excluded features
+
+Do not implement:
+
+- Advanced acceleration.
+- Momentum mechanics.
+- Sprinting.
+- Speedster dash abilities.
+- Super-speed visual effects.
+- Camera scrolling.
+- Parallax backgrounds.
+- Enemy AI.
+- Patrol drones.
+- Combat.
+- Health systems.
+- Moving platforms.
+- One-way platforms.
+- Slopes.
+- Wall jumping.
+- Wall running.
+- Double jumping.
+- Coyote time.
+- Jump buffering.
+- Collectibles.
+- Final victory or defeat states.
+- Final restart mechanics.
+- Multiple levels.
+- Procedural level generation.
+- Main menus.
+- Save systems.
+- Audio.
+- Final artwork.
+- Sprite animations.
+- Multiplayer.
+- External physics engines.
+
+These features are reserved for later development phases.
+
+Stay strictly within Phase 02.
+
+Begin by inspecting the existing Crynxsoft implementation and presenting the proposed plan.

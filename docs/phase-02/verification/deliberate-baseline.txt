@@ -1,0 +1,3 @@
+PASS: Falling onto platform
+Collision cases: 1 passed, 0 failed, 19 not executed.
+Exit code: 0

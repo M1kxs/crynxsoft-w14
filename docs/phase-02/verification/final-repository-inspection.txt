@@ -1,0 +1,31 @@
+COMMAND: git status --short --branch
+## master
+ M AGENTS.md
+ M Core/Tuning.cs
+ M Entities/Player.cs
+ M Game1.cs
+ M README.md
+ M World/Platform.cs
+ M checks/PlayerPhysicsChecks.cs
+?? Physics/
+?? World/Level.cs
+?? checks/CollisionChecks.cs
+?? docs/phase-02/
+?? docs/prompts/002-phase-02.md
+
+COMMAND: git log -1 --oneline
+fb7ce5f Phase 01
+
+COMMAND: git diff --stat
+ AGENTS.md                     | 15 ++++++++-
+ Core/Tuning.cs                | 19 +++++++++++
+ Entities/Player.cs            | 53 +++++++++++++++--------------
+ Game1.cs                      | 33 ++++++++++++++++---
+ README.md                     | 77 ++++++++++++++++++++++++++++++++++++++-----
+ World/Platform.cs             |  9 +++--
+ checks/PlayerPhysicsChecks.cs | 49 ++++++++++++++++-----------
+ 7 files changed, 192 insertions(+), 63 deletions(-)
+
+PASS: tracked whitespace check; HEAD fb7ce5f unchanged; no staged changes.
+PASS: project, solution, check project, Program.cs, .gitignore and Phase 01 archive have no working-tree diff.
+No commit or push performed.

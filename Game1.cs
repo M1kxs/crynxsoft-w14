@@ -13,7 +13,9 @@ public sealed class Game1 : Game
     private SpriteBatch _spriteBatch = null!;
     private Texture2D _pixel = null!;
     private Player _player = null!;
-    private Platform _ground = null!;
+    private Level _level = null!;
+    private KeyboardState _previousKeyboard;
+    private bool _showCollisionBounds;
 
     public Game1()
     {
@@ -34,8 +36,9 @@ public sealed class Game1 : Game
     protected override void Initialize()
     {
         _graphics.ApplyChanges();
-        _ground = new Platform(new Rectangle(0, Tuning.GroundTop, Tuning.WindowWidth, Tuning.GroundHeight));
-        _player = new Player(new Vector2(Tuning.PlayerSpawnX, Tuning.PlayerSpawnY), _ground, Keyboard.GetState());
+        _level = new Level();
+        _previousKeyboard = Keyboard.GetState();
+        _player = new Player(_level.SpawnPosition, _level.Platforms, _previousKeyboard);
         base.Initialize();
     }
 
@@ -55,7 +58,12 @@ public sealed class Game1 : Game
             return;
         }
 
-        _player.Update((float)gameTime.ElapsedGameTime.TotalSeconds, keyboard, _ground);
+        if (keyboard.IsKeyDown(Keys.F3) && _previousKeyboard.IsKeyUp(Keys.F3))
+            _showCollisionBounds = !_showCollisionBounds;
+
+        _player.Update((float)gameTime.ElapsedGameTime.TotalSeconds, keyboard,
+            _level.Platforms, _level.Width, _level.SpawnPosition);
+        _previousKeyboard = keyboard;
         base.Update(gameTime);
     }
 
@@ -63,10 +71,25 @@ public sealed class Game1 : Game
     {
         GraphicsDevice.Clear(new Color(8, 15, 32));
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-        _ground.Draw(_spriteBatch, _pixel);
+        _level.Draw(_spriteBatch, _pixel);
         _player.Draw(_spriteBatch, _pixel);
+        if (_showCollisionBounds)
+        {
+            for (int i = 0; i < _level.Platforms.Count; i++)
+                DrawBounds(_level.Platforms[i].Bounds, Color.Magenta);
+            DrawBounds(_player.Bounds, _player.IsGrounded ? Color.Lime : Color.Orange);
+        }
         _spriteBatch.End();
         base.Draw(gameTime);
+    }
+
+    private void DrawBounds(Rectangle bounds, Color color)
+    {
+        int thickness = Tuning.DebugOutlineThickness;
+        _spriteBatch.Draw(_pixel, new Rectangle(bounds.Left, bounds.Top, bounds.Width, thickness), color);
+        _spriteBatch.Draw(_pixel, new Rectangle(bounds.Left, bounds.Bottom - thickness, bounds.Width, thickness), color);
+        _spriteBatch.Draw(_pixel, new Rectangle(bounds.Left, bounds.Top, thickness, bounds.Height), color);
+        _spriteBatch.Draw(_pixel, new Rectangle(bounds.Right - thickness, bounds.Top, thickness, bounds.Height), color);
     }
 
     protected override void Dispose(bool disposing)
