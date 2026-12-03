@@ -1,0 +1,62 @@
+PHASE 01 COMMIT REVIEW
+Date: 2026-12-03
+Repository: C:\Users\migue\RiderProjects\Crynxsoft_Solution
+Branch: master
+
+STATUS
+Records prepared; no commit created. Build and automated checks pass.
+Pending gameplay checks and source review must be completed before the commit.
+
+SUGGESTED COMMIT MESSAGE
+feat: establish Crynxsoft MonoGame foundation and player controller
+
+EXPECTED GAME AND RECORD FILES
+.gitignore
+Crynxsoft_Solution.slnx
+Crynxsoft.csproj
+Program.cs
+Game1.cs
+Core/Tuning.cs
+Entities/Player.cs
+World/Platform.cs
+checks/Crynxsoft.Checks.csproj
+checks/PlayerPhysicsChecks.cs
+README.md
+AGENTS.md
+docs/prompts/001-phase-01.md
+docs/phase-01/ (prompt, response, report, verification, and review records)
+
+STAGING CONSIDERATIONS
+There are no existing commits on master. Initial files were already staged,
+including these IDE files:
+  .idea/.idea.Crynxsoft_Solution/.idea/.gitignore
+  .idea/.idea.Crynxsoft_Solution/.idea/indexLayout.xml
+They remain staged, unchanged by this task. Review whether they belong in the
+first commit; the new .idea/ ignore rule does not remove them from the index.
+The initial staged versions of .gitignore, Crynxsoft.csproj, and Program.cs
+predate the implementation. A commit using the current index alone would
+omit important implementation changes. No files have been staged/unstaged
+as part of this preparation. Review the full final index before committing.
+
+PENDING MANUAL ACCEPTANCE
+Run the game with the local .NET 11 SDK path documented in the root README,
+click the game window to focus, and verify:
+[ ] A/D and Left/Right move in the expected directions.
+[ ] Releasing keys stops horizontal movement.
+[ ] A+D, Left+Right, and A+Right cancel horizontal movement.
+[ ] The player cannot leave the left or right window boundary.
+[ ] A fresh grounded Space press jumps; gravity returns the player to ground.
+[ ] Extra Space presses in the air cannot double jump.
+[ ] Holding Space through landing does not start another jump.
+[ ] Releasing and pressing Space after landing permits another jump.
+[ ] Standing and repeated landings show no sinking or vibration.
+[ ] Escape closes the game.
+[ ] Review source and run the existing project through Rider with .NET 11.
+
+Record who performed these checks and their actual results. Do not mark the
+checks complete based solely on a screenshot's statement about completion.
+
+AFTER REVIEW
+Stage the reviewed game and record files, inspect the staged diff, then create
+the dedicated Phase 01 commit when explicitly requested. Do not push or create
+a remote as part of Phase 01.

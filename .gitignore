@@ -1,0 +1,19 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# Machine-specific Rider and IDE state. Existing staged IDE files remain untouched.
+.idea/
+*.sln.iml
+*.DotSettings.user
+.vs/
+
+# Temporary files and diagnostic output
+*.tmp
+*.temp
+*.log
+*.user
+*.suo
+TestResults/

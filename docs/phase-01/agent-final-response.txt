@@ -1,0 +1,11 @@
+Implemented Phase 01 in the existing Crynxsoft repository, preserving the solution, project name, `net11.0`, and Git state.
+
+- **Build:** succeeded with 0 warnings and 0 errors using locally installed .NET SDK 11.0.100.
+- **Physics checks:** all 24 passed.
+- **Visual check:** game window, title, player, ground, background, and cursor verified.
+- **Pending:** real keyboard gameplay and Escape verification. Automated taps were inconclusive.
+- **Git:** no commit or push created.
+
+The README includes exact build/run commands and a manual checklist.
+
+[Full implementation report](outputs/Crynxsoft-Phase-01-report.txt) · [Build output](outputs/Crynxsoft-build.log) · [Physics results](outputs/Crynxsoft-physics-checks.log)

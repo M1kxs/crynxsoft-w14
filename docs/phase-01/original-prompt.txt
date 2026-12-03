@@ -1,0 +1,488 @@
+# CRYNXSOFT — Phase 01: Core Game Foundation
+
+## 1. Goal
+
+Establish the technical foundation of Crynxsoft, an original 2D side-scrolling speedster action platformer developed using MonoGame and C#.
+
+Transform the existing C# console application into a functioning MonoGame game with a controllable player, basic movement, jumping, gravity and ground collision.
+
+Prioritize clean architecture, maintainability, performance, future scalability and code that a game development student can understand and explain.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing local Git repository
+- Current branch: master
+- Current project state: Basic C# console application containing Program.cs.
+- Remote repository: None currently configured.
+
+Work inside the existing solution and project.
+
+Do not create a replacement solution, rename the project, downgrade the target framework or delete the existing Git repository.
+
+Inspect the existing project files before making changes. Verify that the selected MonoGame package is compatible with the project's target framework. If compatibility problems exist, report them before changing the framework.
+
+## 3. Game design context
+
+**Title:** Crynxsoft
+
+**Genre:** 2D action platformer.
+
+**Perspective:** Side-scrolling 2D.
+
+**Visual direction:** Futuristic, atmospheric pixel art with dark environments, neon lighting and strong visual contrast.
+
+### Protagonist
+
+An original human speedster wearing a predominantly white futuristic suit, with silver details and subtle cyan energy accents.
+
+The character should eventually communicate speed, agility and precision through movement, animation and visual effects.
+
+The character must have an original visual identity rather than directly copying an existing superhero.
+
+### Story
+
+Crynxsoft takes place in a technologically advanced metropolis powered by an experimental energy network.
+
+Following a catastrophic malfunction within the central energy core, the city's infrastructure begins to collapse. Transportation systems become unusable, automated security drones malfunction and entire districts lose power.
+
+The protagonist is a human speedster whose extraordinary abilities allow him to traverse environments that ordinary humans cannot reach.
+
+With the city approaching a complete blackout, he must race through abandoned industrial sectors, damaged infrastructure and malfunctioning security systems to reach an emergency energy relay capable of stabilizing the network.
+
+### Final vertical slice vision
+
+The intended final vertical slice will contain:
+
+- One complete playable level.
+- Approximately 2–3 minutes of gameplay.
+- Responsive platforming.
+- Acceleration and momentum-based movement.
+- A speedster dash ability.
+- Environmental obstacles.
+- Patrolling security drones.
+- Futuristic city environments.
+- An emergency energy relay serving as the final objective.
+- Victory and defeat states.
+- A restart mechanism.
+
+This phase only establishes the foundations.
+
+## 4. Project architecture
+
+Use the following initial structure, adapting it to the existing project when necessary:
+
+    Crynxsoft_Solution/
+        Crynxsoft/
+            Crynxsoft.csproj
+            Program.cs
+            Game1.cs
+            Core/
+                Tuning.cs
+            Entities/
+                Player.cs
+            World/
+                Platform.cs
+            Content/
+                Content.mgcb
+        Assets_generated/
+        README.md
+        AGENTS.md
+        .gitignore
+
+Do not create unnecessary empty classes or directories.
+
+### Program.cs
+
+Replace the existing console application entry point with the MonoGame entry point.
+
+Responsibilities:
+
+- Instantiate the main game class.
+- Start the MonoGame game loop.
+- Ensure game resources are disposed correctly.
+
+### Game1.cs
+
+Responsible for managing the application and coordinating game systems.
+
+Implement the standard MonoGame lifecycle:
+
+- Constructor
+- Initialize()
+- LoadContent()
+- Update(GameTime gameTime)
+- Draw(GameTime gameTime)
+
+Responsibilities:
+
+- Initialize the graphics device.
+- Configure the game window.
+- Initialize SpriteBatch.
+- Create the player.
+- Create the ground platform.
+- Update the player.
+- Draw the player and ground.
+- Handle application exit.
+
+Keep detailed player movement logic outside Game1.cs.
+
+### Core/Tuning.cs
+
+Create a centralized static class containing configurable gameplay constants.
+
+Use descriptive names for every constant.
+
+Initial proposed values:
+
+- WindowWidth: 1280
+- WindowHeight: 720
+- PlayerWidth: 32 pixels
+- PlayerHeight: 64 pixels
+- PlayerMoveSpeed: 320 pixels per second
+- PlayerJumpSpeed: 650 pixels per second
+- Gravity: 1800 pixels per second squared
+- MaxFallSpeed: 1000 pixels per second
+- PlayerSpawnX: 120 pixels
+- GroundHeight: 80 pixels
+- GroundTop: Derived from window height and ground height
+- PlayerSpawnY: Derived from ground position and player height
+
+These are initial tuning values, not final balancing decisions.
+
+Do not scatter gameplay numbers throughout the codebase.
+
+### Entities/Player.cs
+
+Create a Player class that encapsulates the player's state and behaviour.
+
+The player should contain:
+
+- Position using Vector2.
+- Velocity using Vector2.
+- Width.
+- Height.
+- Bounding rectangle.
+- Grounded state.
+- Previous keyboard state, if needed for jump input.
+- Initialization or spawn logic.
+- Update logic.
+- Draw logic.
+
+Keep the player's floating-point position separate from its integer collision rectangle to preserve movement precision.
+
+### World/Platform.cs
+
+Create a minimal Platform class.
+
+Responsibilities:
+
+- Store platform position and dimensions.
+- Expose its collision bounds.
+- Draw a temporary rectangular representation.
+
+For this phase, create only one ground platform.
+
+Do not implement complex platform systems yet.
+
+## 5. MonoGame configuration
+
+Configure the project to use MonoGame DesktopGL.
+
+Install only the dependencies genuinely necessary to initialize and run MonoGame.
+
+Requirements:
+
+- Preserve the existing project name.
+- Preserve the existing .NET target framework if compatible.
+- Use the existing Git repository.
+- Configure MonoGame content management where required.
+- Do not introduce third-party physics engines.
+- Do not introduce unnecessary external libraries.
+
+Configure the initial game window as follows:
+
+- Window title: Crynxsoft
+- Resolution: 1280 × 720
+- Windowed mode
+- Target update rate: 60 updates per second
+- Visible mouse cursor
+
+Ensure the project can run through JetBrains Rider.
+
+## 6. Player controls
+
+Implement the following keyboard controls:
+
+- A or Left Arrow: Move left.
+- D or Right Arrow: Move right.
+- Space: Jump.
+- Escape: Close the game.
+
+Horizontal movement should initially use a fixed movement speed.
+
+Requirements:
+
+- Movement must be responsive.
+- Releasing the movement keys stops horizontal movement.
+- Pressing both directions simultaneously produces neutral horizontal movement.
+- The player cannot leave the horizontal boundaries of the game window.
+- Holding the jump button must not produce repeated automatic jumps.
+- Jumping must only be possible when the player is grounded.
+
+Advanced speedster momentum will be implemented in a later phase.
+
+## 7. Physics requirements
+
+Implement simple custom 2D physics.
+
+### Delta time
+
+Use elapsed game time in seconds for movement and gravity calculations.
+
+Movement must not depend directly on rendering frame rate.
+
+### Gravity
+
+Apply downward acceleration when the player is airborne.
+
+Limit falling velocity using MaxFallSpeed from Tuning.cs.
+
+### Jumping
+
+When a new jump input is detected and the player is grounded:
+
+- Apply an upward vertical velocity.
+- Set the grounded state to false.
+- Allow gravity to bring the player back down.
+
+Prevent double jumping and unintended repeated jumping.
+
+### Ground collision
+
+Implement basic axis-aligned rectangular collision against the ground platform.
+
+When the player lands:
+
+- Correct the player's vertical position.
+- Set vertical velocity to zero.
+- Set grounded state to true.
+
+Ensure the player cannot sink into the ground, continuously vibrate while standing or fall through the ground during normal gameplay.
+
+Use the previous player position and movement direction where necessary to determine whether a landing occurred.
+
+Avoid unnecessary collision complexity during this phase.
+
+## 8. Temporary visual presentation
+
+No final artwork is required yet.
+
+Create a reusable 1 × 1 white Texture2D using MonoGame and use SpriteBatch to draw temporary rectangles.
+
+Use the following placeholder visual direction:
+
+- Background: Dark navy blue.
+- Player: White rectangle.
+- Ground: Dark slate grey.
+- Optional ground accent: Cyan.
+
+The player should be clearly visible against the background.
+
+Declare all temporary visuals as placeholders in README.md.
+
+Do not download or generate external artwork during this phase.
+
+## 9. Documentation
+
+### README.md
+
+Create or update a README.md at the repository root containing:
+
+- Game title: Crynxsoft.
+- Game description.
+- Story summary.
+- Selected starting point: Original game.
+- Development environment.
+- Required dependencies.
+- Exact build and run instructions.
+- Player controls.
+- Current implemented features.
+- Planned features.
+- Project structure.
+- Known limitations.
+- List of all placeholders.
+
+Do not describe unimplemented features as completed.
+
+### AGENTS.md
+
+Create AGENTS.md at the repository root.
+
+Include the following development rules:
+
+1. Always inspect existing project files before editing.
+2. Use MonoGame and C#.
+3. Preserve the existing solution and project names.
+4. Use Crynxsoft as the official game title throughout the project.
+5. Centralize gameplay constants in Tuning.cs.
+6. Use delta time for movement.
+7. Keep individual gameplay systems in separate classes.
+8. Prefer small, incremental implementations.
+9. Do not add unnecessary dependencies.
+10. Do not introduce unrelated features.
+11. Build the project after every significant implementation.
+12. Report errors and limitations honestly.
+13. Explain every important implementation decision.
+14. Add meaningful automated tests when introducing gameplay systems that can be tested independently.
+15. Preserve existing functionality unless instructed otherwise.
+16. Maintain chronological prompt documentation and Git commits.
+17. Never fabricate successful builds, test results or commits.
+18. Follow the Goal, Context, Constraints, Done and Not now format for future development tasks.
+
+### Git configuration
+
+Inspect the existing .gitignore.
+
+Ensure generated build files, temporary files and machine-specific Rider configuration files are excluded appropriately.
+
+Do not overwrite existing useful ignore rules.
+
+Do not initialize another Git repository.
+
+Do not create a remote repository.
+
+Do not push files anywhere.
+
+## 10. Code quality requirements
+
+- Use clear and descriptive class, method and variable names.
+- Follow standard C# naming conventions.
+- Prefer readable code over unnecessary abstraction.
+- Add short comments where the reasoning is not immediately obvious.
+- Avoid duplicated logic.
+- Avoid unused variables and unused imports.
+- Avoid hardcoded gameplay constants outside Tuning.cs.
+- Avoid unnecessary inheritance.
+- Avoid premature optimization.
+- Properly dispose of manually created graphics resources.
+- Keep the implementation understandable for a student.
+
+Do not hide compilation warnings or errors.
+
+## 11. Workflow
+
+Begin in Plan mode, or provide a proposed plan before editing if the coding agent does not support a dedicated Plan mode.
+
+Before implementing anything:
+
+1. Inspect the existing solution and project.
+2. Inspect the .csproj file.
+3. Inspect Program.cs.
+4. Inspect the installed .NET SDK.
+5. Inspect the current Git status.
+6. Determine the appropriate MonoGame installation method.
+7. Identify any compatibility concerns.
+8. List all files that will be created or modified.
+9. Explain the proposed architecture.
+10. Explain how movement, gravity and collision will work.
+
+Wait for approval before proceeding with implementation.
+
+After approval, implement only the agreed plan.
+
+## 12. Done — Acceptance criteria
+
+The phase is complete only when the following conditions have been checked:
+
+- The existing Crynxsoft_Solution remains intact.
+- The existing Crynxsoft project remains intact.
+- MonoGame is configured successfully.
+- The project compiles successfully.
+- The game opens in a window titled Crynxsoft.
+- A white rectangular player appears.
+- A ground platform appears.
+- A and D move the player.
+- Left and Right Arrow keys move the player.
+- Simultaneous opposite movement inputs cancel each other.
+- Space makes the player jump.
+- Gravity returns the player to the ground.
+- The player lands without visibly sinking into the ground.
+- The player cannot repeatedly jump in mid-air.
+- Holding Space does not automatically trigger another jump upon landing.
+- The player cannot move beyond the horizontal screen boundaries.
+- Escape closes the game.
+- Gameplay tuning values are centralized.
+- README.md exists.
+- AGENTS.md exists.
+- No unrelated features have been implemented.
+
+Run the appropriate build command and report its actual output.
+
+If manual gameplay verification requires the user's involvement, provide a precise checklist and mark those checks as pending rather than claiming they passed.
+
+## 13. Final implementation report
+
+After implementation, provide a structured report containing:
+
+- Summary of completed work.
+- Files created.
+- Files modified.
+- Dependencies installed and their versions.
+- Explanation of the game loop.
+- Explanation of player movement.
+- Explanation of gravity.
+- Explanation of jumping.
+- Explanation of ground collision.
+- Build command and actual result.
+- Manual verification checklist.
+- Known bugs or limitations.
+- Remaining placeholders.
+- Any deviations from the approved plan.
+- Suggested Git commit message.
+
+Suggested commit message:
+
+    feat: establish Crynxsoft MonoGame foundation and player controller
+
+Do not create the commit until the implementation has been reviewed and the user has completed the necessary checks.
+
+## 14. Not now — Explicitly excluded features
+
+Do not implement:
+
+- Advanced acceleration or momentum.
+- Speedster dash abilities.
+- Super-speed visual effects.
+- Enemy AI.
+- Patrol drones.
+- Combat.
+- Health systems.
+- Collectibles.
+- Multiple levels.
+- Moving platforms.
+- Camera scrolling.
+- Parallax backgrounds.
+- Win and lose states.
+- Restart mechanics.
+- Main menus.
+- Pause menus.
+- Save systems.
+- Audio.
+- Final character sprites.
+- Sprite animations.
+- Multiplayer.
+- Unnecessary automated test infrastructure.
+
+These features will be introduced through separate development prompts and Git commits.
+
+Stay strictly within Phase 01.
+
+Begin by inspecting the existing Crynxsoft project and presenting the implementation plan.

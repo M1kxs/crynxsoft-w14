@@ -1,0 +1,174 @@
+CRYNXSOFT — PHASE 01 IMPLEMENTATION REPORT
+Date: 2026-12-03
+
+STATUS
+Implementation is complete. Build and automated controller checks passed.
+Visual startup was observed. Real keyboard gameplay acceptance remains pending.
+No Git commit was created.
+
+COMPLETED WORK
+Converted the existing console entry point into a MonoGame DesktopGL game.
+Preserved Crynxsoft_Solution.slnx, Crynxsoft.csproj, net11.0, the existing Git
+repository, master branch, and pre-existing staged entries. The solution file
+was not changed. No remote was created and nothing was pushed.
+
+Implemented a windowed game titled Crynxsoft, a 1280 x 720 backbuffer, fixed
+60 updates per second, visible mouse cursor, one controllable player, one
+ground platform, gravity, jumping, horizontal bounds, and runtime rectangles.
+
+FILES CREATED (relative to C:\Users\migue\RiderProjects\Crynxsoft_Solution)
+Game1.cs
+Core/Tuning.cs
+Entities/Player.cs
+World/Platform.cs
+checks/Crynxsoft.Checks.csproj
+checks/PlayerPhysicsChecks.cs
+README.md
+AGENTS.md
+docs/prompts/001-phase-01.md
+
+FILES MODIFIED
+Crynxsoft.csproj — net11.0 retained, WinExe output, pinned MonoGame reference,
+                   check sources excluded from game compilation.
+Program.cs — instantiate, run, and dispose Game1.
+.gitignore — original rules retained; machine-specific IDE/temp rules added.
+
+DEPENDENCIES AND TOOLS
+Direct: MonoGame.Framework.DesktopGL 3.8.6.1.
+Resolved transitive packages:
+  MonoGame.Library.OpenAL 1.24.3.4
+  MonoGame.Library.SDL 2.32.10.2
+  NVorbis 0.10.4
+Local SDK: Microsoft .NET SDK 11.0.100, installed from Microsoft's official feed.
+SDK path:
+C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe
+
+The system's other dotnet installation still has only SDKs 8.0.427, 9.0.100,
+and 10.0.404. Use the local SDK path below or install .NET 11 globally. Point
+Rider's .NET CLI toolset to the local executable if using this installation.
+No third-party test framework, physics engine, or artwork was installed.
+
+IMPLEMENTATION DECISIONS
+Game loop: Program uses a using declaration to dispose the game. Game1 sets
+up graphics and creates the world in Initialize, creates SpriteBatch and a
+white pixel texture in LoadContent, forwards elapsed seconds and keyboard
+state to Player in Update, and draws rectangles in Draw. Owned texture and
+SpriteBatch resources are explicitly disposed; base Game owns graphics.
+
+Movement: Player keeps Vector2 position and velocity. A/Left count as left,
+D/Right count as right. Subtracting these booleans produces -1, 0, or 1, so
+opposite inputs cancel. Horizontal velocity is fixed speed times direction;
+releasing keys sets it to zero. Position advances by velocity times elapsed
+seconds and clamps to the window width minus player width. Integer Bounds
+are derived from floating position rather than used as the movement state.
+
+Gravity: Airborne vertical velocity increases by Gravity times elapsed
+seconds and is capped at MaxFallSpeed. MonoGame's fixed updates keep the
+normal physics timestep consistent, independently of rendering frequency.
+
+Jumping: Current and previous keyboard states detect a new Space press.
+Only a grounded player receives negative PlayerJumpSpeed and loses grounded
+state. Airborne presses do not jump; holding Space through landing does not
+create a fresh press. Initial keyboard state avoids treating an already held
+startup key as a new press.
+
+Ground collision: While moving downward, check horizontal overlap and whether
+the previous feet position was at/above the ground and the next feet position
+reached/passed it. Snap the player's feet to the platform top, clear vertical
+velocity, and set grounded. Standing at the surface also satisfies this
+check with zero vertical movement, preventing sinking or rounding jitter.
+This is intentionally a single static ground-top collision implementation.
+
+BUILD COMMAND AND ACTUAL RESULT
+From PowerShell:
+$crynxsoftDotnet = 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe'
+& $crynxsoftDotnet build 'C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft_Solution.slnx' --nologo
+
+Actual relevant output:
+  Determining projects to restore...
+  Restored C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft.csproj (in 144 ms).
+  Crynxsoft -> C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.35
+Exit code: 0.
+
+AUTOMATED CONTROLLER CHECKS
+Command:
+& $crynxsoftDotnet run --project 'C:\Users\migue\RiderProjects\Crynxsoft_Solution\checks\Crynxsoft.Checks.csproj'
+
+Actual final output: All 24 player physics checks passed.
+Exit code: 0. Complete output is supplied in Crynxsoft-physics-checks.log.
+Checks cover 600-update standing stability, standing height, A/Left/D/Right,
+release stopping for each key, A+D/Left+Right/A+Right cancellation, both
+boundaries, jump start, double-jump prevention, held Space through landing,
+landing height, jumping again after release, large downward-step landing,
+no tunnelling, maximum fall speed, and equal horizontal travel over equal
+elapsed time using 30 and 120 update intervals.
+
+VISUAL STARTUP VERIFICATION
+Observed a window titled Crynxsoft with a white rectangular player standing
+on a dark slate ground against a navy background; mouse cursor was visible.
+Windows scaling enlarges the physical screenshot relative to the configured
+1280 x 720 backbuffer. The MonoGame/native libraries successfully initialized.
+
+The Windows computer-use skill was used for this observation:
+C:/Users/migue/.codex/plugins/cache/openai-bundled/computer-use/26.1123.101703/skills/computer-use/SKILL.md
+
+Brief automated d, Space, Escape and Alt+F4 taps produced no observable game
+response. These checks are inconclusive; the input API has no documented
+key-hold duration. The tracked runtime process was stopped after inspection.
+Its forced stop exit code was 1 and is not a game crash diagnosis or an
+Escape acceptance pass. Do not treat controller unit checks as confirmation
+of real keyboard delivery. The initial detached launch also produced no
+observable window; a tracked direct launch produced the observed window.
+
+MANUAL GAMEPLAY CHECKLIST — PENDING
+Run:
+& $crynxsoftDotnet run --project 'C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft.csproj' --no-build
+
+Click the game window to focus it, then check:
+[ ] Hold A, then D: move left/right; release each: stop immediately.
+[ ] Hold Left, then Right: same movement as A/D.
+[ ] Hold A+D, Left+Right, and A+Right: remain still horizontally.
+[ ] Hold left until the edge, then right until the edge: stay fully in view.
+[ ] Tap Space while grounded: jump, rise, fall, and land on the surface.
+[ ] Tap Space again in the air: no second jump.
+[ ] Hold Space throughout a jump and landing: remain grounded afterward.
+[ ] Release Space and press again: jump again.
+[ ] Stand still after repeated landings: no visible sinking or vibration.
+[ ] Press Escape: window closes.
+[ ] Review the implementation and confirm Rider runs it with the .NET 11 SDK.
+
+KNOWN LIMITATIONS
+No confirmed controller failure was found by automated checks. Real keyboard
+behavior remains unverified. Ground collision is not a general platform
+system. Window resizing and camera scrolling are absent. Horizontal speed
+is fixed. Simple semi-implicit Euler gravity can produce slightly different
+jump arcs if the simulation timestep is deliberately changed. The local SDK
+must remain available until .NET 11 is installed elsewhere. Existing staged
+Rider files remain staged even though new machine-specific files are ignored.
+Git diff --check passed; Git emitted its normal LF-to-CRLF conversion notices.
+
+PLACEHOLDERS
+Dark navy flat background; white player rectangle; dark slate ground
+rectangle; shared runtime-generated 1 x 1 white texture. No final art,
+animation, city environment, lighting, or audio. No artwork was downloaded.
+
+DEVIATIONS AND SCOPE
+Added checks/Crynxsoft.Checks.csproj alongside the proposed check source to
+make checks reproducible without an external testing framework. It is not a
+replacement game project or solution and is not added to the existing slnx.
+The existing flat project layout is preserved as approved. Content.mgcb,
+content-builder dependencies, and empty Assets_generated directories were
+deferred as approved because rectangles use no pipeline assets. No gameplay
+scope was added beyond Phase 01.
+
+GIT REVIEW
+Original staged entries are preserved. Implementation changes remain unstaged
+or untracked for review. There are still no commits or remotes. No push.
+Suggested commit message (only after review and necessary gameplay checks):
+feat: establish Crynxsoft MonoGame foundation and player controller

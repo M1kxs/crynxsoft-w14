@@ -1,0 +1,25 @@
+PASS: Ground remains stable for 600 updates
+PASS: Standing position does not sink
+PASS: A moves
+PASS: A release stops movement
+PASS: Left moves
+PASS: Left release stops movement
+PASS: D moves
+PASS: D release stops movement
+PASS: Right moves
+PASS: Right release stops movement
+PASS: Opposite input cancels: A+D
+PASS: Opposite input cancels: Left+Right
+PASS: Opposite input cancels: A+Right
+PASS: Left boundary clamps
+PASS: Right boundary clamps
+PASS: Fresh Space jumps
+PASS: Fresh airborne Space does not double jump
+PASS: Held Space lands without automatic jumping
+PASS: Landing corrects position
+PASS: Release and press permits next grounded jump
+PASS: Large downward step crosses and lands on ground
+PASS: Swept landing prevents tunnelling
+PASS: Fall velocity is capped
+PASS: Horizontal movement uses elapsed seconds
+All 24 player physics checks passed.

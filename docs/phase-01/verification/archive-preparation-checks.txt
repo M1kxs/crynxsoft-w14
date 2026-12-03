@@ -1,0 +1,9 @@
+Archive preparation verification — 2026-12-03
+PASS: original-prompt.txt matches original attachment SHA-256.
+PASS: original implementation report and logs copied unchanged.
+PASS: fresh build exited 0 with 0 warnings and 0 errors.
+PASS: fresh controller runner exited 0; all 24 checks passed.
+Git index hash is checked before and after archive publication.
+Archive file hashes are checked after publication.
+Manual keyboard gameplay and Escape remain pending.
+No commit, stage, unstage, push, or remote mutation is performed.
