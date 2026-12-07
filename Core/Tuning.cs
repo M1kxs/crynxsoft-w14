@@ -63,6 +63,38 @@ public static class Tuning
     public const float CameraSafeMarginY = 48f;
     public const int CameraDebugMarkerSize = 8;
 
+    public const int DroneWidth = 48;
+    public const int DroneHeight = 40;
+    public const float DronePatrolSpeed = 150f;
+    public const float DroneObstacleProbeDistance = 12f;
+    public const float DroneEdgeProbeDistance = 10f;
+    public const float DroneSupportProbeDepth = 4f;
+    public const float DroneBoundaryTolerance = 0.1f;
+    public const float DroneContactIndicatorDuration = 0.20f;
+    public const int DroneArmourInset = 4;
+    public const int DronePanelWidth = 6;
+    public const int DroneSensorWidth = 12;
+    public const int DroneSensorHeight = 6;
+    public const int DroneAccentHeight = 2;
+    public const int DroneDebugProbeWidth = 2;
+    public const int DroneDebugOffset = 8;
+    public const int DroneDirectionMarkerLength = 14;
+    public static readonly Color DroneBodyColor = new(28, 38, 53);
+    public static readonly Color DroneOutlineColor = Color.SlateGray;
+    public static readonly Color DronePanelColor = Color.Silver;
+    public static readonly Color DroneSensorColor = Color.Crimson;
+    public static readonly Color DroneDebugBoundsColor = Color.Red;
+    public static readonly Rectangle DroneContactIndicator = new(WindowWidth - 116, 16, 100, 8);
+
+    // Positions/ranges are level data. Every tuple produces an independent drone instance.
+    public static IReadOnlyList<(Vector2 Position, int Direction, float MinX, float MaxX)> DroneSpawns { get; }
+        = Array.AsReadOnly(new[]
+        {
+            (new Vector2(2050, GroundTop - DroneHeight), 1, 1980f, 2240f),
+            (new Vector2(3760, GroundTop - DroneHeight), -1, 3600f, 4000f),
+            (new Vector2(5900, 872 - DroneHeight), 1, 5840f, 5972f)
+        });
+
     // Explicit, hand-authored development layout. Camera movement never changes this data.
     public static IReadOnlyList<Rectangle> LevelGeometry { get; } = Array.AsReadOnly(new[]
     {

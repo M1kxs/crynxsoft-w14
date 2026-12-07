@@ -3,6 +3,7 @@ using Crynxsoft.Camera;
 using Crynxsoft.Entities;
 using Crynxsoft.Effects;
 using Crynxsoft.World;
+using Crynxsoft.Physics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -21,6 +22,8 @@ public sealed class Game1 : Game
     private readonly SpeedTrail _speedTrail = new();
     private Camera2D _camera = null!;
     private bool _showCameraDebug;
+    private bool _showDroneDebug;
+    private DroneContactSystem _droneContacts = null!;
 
     public Game1()
     {
@@ -42,6 +45,7 @@ public sealed class Game1 : Game
     {
         _graphics.ApplyChanges();
         _level = new Level();
+        _droneContacts = new DroneContactSystem(_level.Drones.Count);
         _previousKeyboard = Keyboard.GetState();
         _player = new Player(_level.SpawnPosition, _level.Platforms, _previousKeyboard);
         _camera = new Camera2D(_level.Bounds, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
@@ -69,9 +73,22 @@ public sealed class Game1 : Game
             _showCollisionBounds = !_showCollisionBounds;
         if (keyboard.IsKeyDown(Keys.F4) && _previousKeyboard.IsKeyUp(Keys.F4))
             _showCameraDebug = !_showCameraDebug;
+        if (keyboard.IsKeyDown(Keys.F5) && _previousKeyboard.IsKeyUp(Keys.F5))
+            _showDroneDebug = !_showDroneDebug;
 
         _player.Update((float)gameTime.ElapsedGameTime.TotalSeconds, keyboard,
             _level.Platforms, _level.Width, _level.SpawnPosition);
+        if (_player.WasRecoveredThisUpdate)
+        {
+            _level.ResetDrones();
+            _droneContacts.Reset();
+        }
+        else
+        {
+            _level.UpdateDrones((float)gameTime.ElapsedGameTime.TotalSeconds);
+            _droneContacts.Update((float)gameTime.ElapsedGameTime.TotalSeconds,
+                _player.PreviousPosition, _player.Position, new Vector2(_player.Width, _player.Height), _level.Drones);
+        }
         if (_player.WasRecoveredThisUpdate) _camera.Reset(_player.Center);
         else _camera.Update((float)gameTime.ElapsedGameTime.TotalSeconds, _player.Center,
             _player.Velocity.X, new Vector2(_player.Width, _player.Height));
@@ -85,6 +102,7 @@ public sealed class Game1 : Game
         GraphicsDevice.Clear(new Color(8, 15, 32));
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.TransformMatrix);
         _level.Draw(_spriteBatch, _pixel);
+        _level.DrawDrones(_spriteBatch, _pixel);
         _speedTrail.Draw(_spriteBatch, _pixel);
         _player.Draw(_spriteBatch, _pixel);
         if (_showCollisionBounds)
@@ -93,10 +111,12 @@ public sealed class Game1 : Game
                 DrawBounds(_level.Platforms[i].Bounds, Color.Magenta);
             DrawBounds(_player.Bounds, _player.IsGrounded ? Color.Lime : Color.Orange);
         }
+        if (_showDroneDebug)
+            for (int i = 0; i < _level.Drones.Count; i++) _level.Drones[i].DrawDebug(_spriteBatch, _pixel);
         _spriteBatch.End();
 
         // HUD/debug bars stay fixed in screen space, independent of world scrolling.
-        if (_showCollisionBounds || _showCameraDebug)
+        if (_showCollisionBounds || _showCameraDebug || _droneContacts.IndicatorRemainingSeconds > 0f)
         {
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             if (_showCollisionBounds)
@@ -108,6 +128,8 @@ public sealed class Game1 : Game
                     _player.AirDashesRemaining > 0 ? Color.Lime : Color.Orange);
             }
             if (_showCameraDebug) DrawCameraDebug();
+            if (_droneContacts.IndicatorRemainingSeconds > 0f)
+                _spriteBatch.Draw(_pixel, Tuning.DroneContactIndicator, Tuning.DroneSensorColor);
             _spriteBatch.End();
         }
         base.Draw(gameTime);

@@ -57,3 +57,17 @@ Phase 01 establishes the window, controls, gravity, placeholders, and basic grou
 - Preserve existing speedster mechanics and rerun production gameplay checks after camera changes.
 - Test actual camera logic without a graphics device; preserve independent failure-test expectations.
 - Never fabricate successful builds, gameplay observations or automated outcomes.
+
+## Enemy development rules
+
+- Keep enemy simulation separate from rendering and graphics initialization.
+- Sentinel-01 uses simple reflex rules from current environmental percepts; no planning, player tracking or pathfinding.
+- Keep movement delta-time based and enemy tuning centralized in Core/Tuning.cs.
+- Patrol limits consistently constrain the left edge in world space; keep the complete body supported and inside permitted limits.
+- Camera movement must never alter enemy simulation; off-screen drones keep updating.
+- Preserve player and camera functionality and all earlier phase records.
+- Player-contact detection must account for supported high-speed movement of both bodies; document path assumptions and limitations.
+- Test actual production agents, including observable travel and both patrol reversals.
+- Verify a production-value mutation produces a genuine failing patrol test; restore exact source before committing.
+- Reset existing drones and contact state on recovery without duplicating objects.
+- Never fabricate build/test outcomes, mutation failures, gameplay verification or AI mistakes.

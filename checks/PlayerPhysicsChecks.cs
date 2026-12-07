@@ -4,6 +4,8 @@ using Crynxsoft.World;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
+if (args.Contains("--drone-only")) { Environment.ExitCode = PatrolDroneChecks.Run(args); return; }
+if (args.Contains("--contact-only")) { Environment.ExitCode = DroneContactChecks.Run(args); return; }
 if (args.Contains("--camera-only")) { Environment.ExitCode = CameraChecks.Run(args); return; }
 if (args.Contains("--world-only")) { Environment.ExitCode = WorldTraversalChecks.Run(args); return; }
 if (args.Contains("--collision-only")) { Environment.ExitCode = CollisionChecks.Run(args); return; }
@@ -82,4 +84,7 @@ int collisionResult = CollisionChecks.Run(args);
 int movementResult = SpeedsterChecks.Run(args);
 int cameraResult = CameraChecks.Run(args);
 int worldResult = WorldTraversalChecks.Run(args);
-Environment.ExitCode = collisionResult == 0 && movementResult == 0 && cameraResult == 0 && worldResult == 0 ? 0 : 1;
+int droneResult = PatrolDroneChecks.Run(args);
+int contactResult = DroneContactChecks.Run(args);
+Environment.ExitCode = collisionResult == 0 && movementResult == 0 && cameraResult == 0 && worldResult == 0
+    && droneResult == 0 && contactResult == 0 ? 0 : 1;

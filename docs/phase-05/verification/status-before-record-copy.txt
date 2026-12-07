@@ -1,0 +1,11 @@
+ M AGENTS.md
+ M Core/Tuning.cs
+ M Game1.cs
+ M Physics/CollisionSystem.cs
+ M README.md
+ M World/Level.cs
+ M checks/PlayerPhysicsChecks.cs
+?? Entities/PatrolDrone.cs
+?? Physics/DroneContactSystem.cs
+?? checks/DroneContactChecks.cs
+?? checks/PatrolDroneChecks.cs

@@ -1,0 +1,37 @@
+Crynxsoft Phase 05 — approved implementation plan
+
+The user supplied the Phase 05 prompt and four conceptual reference images, then approved the proposed implementation with: "I approve and if needed ask for my approval."
+This file preserves a summary of the approved plan, not a verbatim transcript of the chat.
+
+Goal
+Add three independent Sentinel-01 simple reflex patrol drones to the existing Phase 04 world. Preserve all earlier player, collision, camera and recovery behaviour.
+
+Context
+Inspected the existing flat solution, root instructions, actual player/collision/camera/world/effect code, tuning, tests, README and Git history. Starting HEAD: abacf55 (Phase 04), clean master, no remote.
+
+Constraints
+Use existing MonoGame DesktopGL, C#, net11.0 and framework-free checks. No new dependencies, enemy hierarchy, planning, combat, health, final art, world redesign, commit, staging, remote or push.
+
+Implementation
+- Add Entities/PatrolDrone.cs with validated instance configuration, float world position, direction, left-edge patrol limits, environmental percepts, explicit actions/reasons, deterministic reset and procedural drawing.
+- Reuse CollisionSystem.MoveHorizontal; add small support-span and solid-overlap queries. Preserve old player collision methods.
+- Find the current connected coplanar support interval without caching a world model. Respect obstacle clearance and leading-edge support lookahead.
+- At most one reversal per update; discard unused movement time at the first limit. This bounds update work but permits timestep-dependent patrol phase at reversals.
+- Add Physics/DroneContactSystem.cs separate from the reflex rules. Use float overlap and relative swept AABB between update endpoints, accounting for both bodies. Exact boundary touch is not contact.
+- Document that endpoint interpolation assumes linear movement for each body during the update. It cannot reconstruct intra-update bends, reversals or piecewise dash/collision paths.
+- Track begin/continue/end per drone; crossing can begin and end in one update. No damage, blocking or recovery from contact; show a static 0.20-second red screen indicator.
+- Level owns three independently configured drones, updates off-screen instances and resets existing objects. Game1 coordinates player, drones, contact, recovery, camera and effects.
+- Drones A/B on wide ground supports at (2050,1080), (3760,1080); C on the existing elevated support at (5900,832). Ranges 1980..2240, 3600..4000, 5840..5972, all left-edge X.
+- Use the existing world drawing pass and shared white pixel. Add initially disabled F5 bounds/range/probe/direction graphics. Preserve F3/F4.
+
+Done
+Production patrol and contact checks, existing regressions, configuration and reset checks, actual build, genuine default-speed patrol-cycle mutation, exact source restoration, documentation and archived evidence. Graphical checks requiring user gameplay remain explicitly pending.
+
+Mandatory mutation
+Run the full patrol suite at production defaults. Set only DronePatrolSpeed from 150f to 0f, run the selected complete-cycle test with independent movement and both-endpoint expectations, preserve its real failure, restore source bytes in finally, compare SHA256, then rerun patrol and all regression checks.
+
+Expected files
+New PatrolDrone.cs, DroneContactSystem.cs, PatrolDroneChecks.cs, DroneContactChecks.cs and phase records; modify Game1.cs, Tuning.cs, Level.cs, CollisionSystem.cs additively, check runner, README.md, AGENTS.md. Do not edit Player.cs, Camera2D.cs, SpeedTrail.cs, Platform.cs or project configuration.
+
+Not now
+All excluded Phase 05 features in the original prompt, including combat, pursuit, planning, final defeat/restart, final artwork, new abilities, menus and audio.

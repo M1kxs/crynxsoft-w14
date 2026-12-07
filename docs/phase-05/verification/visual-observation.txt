@@ -1,0 +1,9 @@
+Crynxsoft Phase 05 actual startup observation — 7 December 2026
+
+Launched local dotnet with repository bin/Debug/net11.0/Crynxsoft.dll.
+Selected the sole returned native window titled Crynxsoft and captured its actual state.
+Observed title Crynxsoft, navy background, white player standing on ground, cyan platform tops and elevated slate platforms in the spawn camera view. Debug overlays were hidden.
+Clicked the observed close button; tracked launch process exited0 with no output/error.
+
+The three drones are outside the spawn view. Live patrol drawing, sensor facing, F5 toggle, contact indicator, scrolling feel and full player traversal were NOT verified by this startup inspection. See README/implementation-report pending manual checklist.
+No reference illustration is represented as an implemented screenshot.

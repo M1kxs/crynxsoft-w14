@@ -1,0 +1,15 @@
+PASS: Player overlap begins contact
+PASS: Nearby and exact-edge touch are not contact
+PASS: High-speed transient crossing
+PASS: Moving drone contact uses relative movement
+PASS: Equal parallel movement stays separated
+PASS: Vertical jumping path contact
+PASS: Real dash has no contact immunity
+PASS: Begin continue end and reentry remain stable
+PASS: Independent per-drone contact states
+PASS: Contact indicator expires and reset clears
+PASS: Recovery resets drones contact camera and trails
+PASS: Placed drones admit a jumping avoidance route
+ELEVATED AVOIDANCE: landed {X:6042.3335 Y:728}; drone {X:5942 Y:832}.
+PASS: Elevated drone admits a jumping avoidance route
+Drone contact cases: 13 passed, 0 failed, 0 not executed.

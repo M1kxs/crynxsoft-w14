@@ -43,6 +43,7 @@ In Rider, open the existing solution and select the .NET 11 executable under **S
 | Left Shift / Right Shift | Fresh dash press when eligible |
 | F3 | Toggle bounds and development bars; initially off |
 | F4 | Toggle camera overlays; initially off |
+| F5 | Toggle drone bounds, patrol range, probes and direction markers; initially off |
 | Escape | Close the game |
 
 Opposite directions are neutral input and apply deceleration. Holding Space through landing does not repeat jumps. Holding Shift does not repeat dashes or queue one during cooldown. Directional input updates facing; neutral input retains it.
@@ -59,6 +60,7 @@ Opposite directions are neutral input and apply deceleration. Holding Space thro
 - Temporary falling recovery, bounded fading speed afterimages, and optional F3 indicators.
 - Shared 1 × 1 white texture; manually owned texture and SpriteBatch are disposed.
 - Gameplay tuning and temporary geometry centralized in `Core/Tuning.cs`.
+- Three independently patrolling Sentinel-01 drones, environment probes, swept player contact, temporary screen feedback and recovery reset.
 
 ## Architecture
 
@@ -71,8 +73,10 @@ Crynxsoft_Solution/
   Core/Tuning.cs
   Camera/Camera2D.cs
   Entities/Player.cs
+  Entities/PatrolDrone.cs
   Effects/SpeedTrail.cs
   Physics/CollisionSystem.cs
+  Physics/DroneContactSystem.cs
   World/Platform.cs
   World/Level.cs
   checks/
@@ -82,20 +86,24 @@ Crynxsoft_Solution/
     SpeedsterChecks.cs
     CameraChecks.cs
     WorldTraversalChecks.cs
+    PatrolDroneChecks.cs
+    DroneContactChecks.cs
   docs/prompts/001-phase-01.md
   docs/prompts/002-phase-02.md
   docs/prompts/003-phase-03.md
   docs/prompts/004-phase-04.md
+  docs/prompts/005-phase-05.md
   docs/phase-01/
   docs/phase-02/
   docs/phase-03/
   docs/phase-04/
+  docs/phase-05/
   README.md
   AGENTS.md
   .gitignore
 ```
 
-Program starts/disposes the game. Game1 coordinates input sampling, player/camera/effect updates and separate world/UI drawing. Level owns geometry/spawn. Player owns momentum, support, dash timers/counters and recovery; Camera2D only reads resolved center/velocity. CollisionSystem is unchanged from Phase 02 and has no graphics calls. SpeedTrail reads player state without modifying gameplay. There is no complex state machine: existing support plus an explicit dash flag/timers distinguish movement conditions.
+Program starts/disposes the game. Game1 coordinates input sampling, player/drone/contact/camera/effect updates and separate world/UI drawing. Level owns geometry, spawn and drones. Player owns momentum, support, dash timers/counters and recovery; Camera2D only reads resolved center/velocity. CollisionSystem retains its existing player solver and adds reusable support-span/solid-overlap queries without graphics calls. PatrolDrone owns reflex decisions and movement; DroneContactSystem owns contact history and feedback. SpeedTrail reads player state without modifying gameplay.
 
 ## Movement and final initial tuning
 
@@ -139,7 +147,7 @@ After smoothing, a minimum correction keeps the player's full bounds inside the 
 
 World drawing applies exactly one matrix translation by negative camera position. Platforms, trails, player and collision outlines share this pass. If debug UI is enabled, a separate pass without that matrix draws bars and camera overlays. PointClamp and existing alpha blending are preserved. Float translation is intentional: gameplay stays precise, but fractional camera motion can still require manual pixel-art shimmer review. There is no zoom, rotation or extra gameplay rounding.
 
-Update order is player simulation/recovery, camera update or immediate reset, then trails. On `WasRecoveredThisUpdate`, Reset clears base lag and both lookahead values, recalculates/clamps spawn-relative camera position, and shows the recovered player immediately. Trails clear through the same existing signal.
+Update order is player simulation/recovery, drone movement and contact evaluation (or reset on recovery), camera update or immediate reset, then trails. On `WasRecoveredThisUpdate`, drone objects return to configured spawn/direction, contact tracking and feedback clear, and camera Reset clears base lag and both lookahead values. Trails clear through the same existing signal. No contact sweep is evaluated across the recovery teleport.
 
 F4 toggles a yellow rectangle for the persistent base dead zone, cyan nominal-anchor crosshair, white player-center marker, and orange current-lookahead line. It is initially off and independent of F3. Overlays only read camera data. The rectangle can shift relative to the nominal anchor while lookahead/smoothing is active.
 
@@ -206,7 +214,7 @@ Bars and bounds are disabled initially and never enter physics calculations. The
 
 Use the existing build/run commands above. The framework-free runner invokes actual production methods without graphics initialization or physical keyboard input.
 
-Final result: **24 player regressions, 20 collision cases, 29 speedster cases, 25 camera cases, and 4 world cases passed**. Old one-screen regression fixtures now use explicit fixture dimensions/spawn instead of depending on the expanded playable layout. The previous narrow-platform route remains a fixture; the new full-world route is tested separately.
+Phase 05 result: **139 passed, 0 failed**: 24 player regressions, 20 collision, 29 speedster, 25 camera, 4 world, 24 patrol and 13 drone-contact cases. Old one-screen regression fixtures use explicit fixture dimensions/spawn; the full-world route remains separate.
 
 Camera coverage includes initialization, both dead zones, no drift/overshoot, isolated fixed-target smoothing at 30/60/120 updates, lookahead/reversal/blocked dash, all boundaries, smaller/nonzero-origin worlds, coordinate conversion/round trips, matrix consistency, visibility and immediate reset. World checks cover geometry, X>1280 movement, actual world boundaries, the continuous route and recovery of player/trails/camera.
 
@@ -226,11 +234,11 @@ The right-boundary case passed, then failed after production maximum X was tempo
 - The solver assumes static axis-aligned solids and valid initial placement. It does not repair initial overlaps or provide continuous diagonal time-of-impact physics; corner behaviour follows horizontal-first resolution.
 - At configured rates, running/dash move 12/25 pixels per 60 Hz update. Controller tests cover both against thin walls; prior solver tests cover specific 20,000-pixel single-axis displacements. These are not guarantees of arbitrary future speeds.
 - Gravity is semi-implicit Euler; changed simulation timesteps can slightly change jump arcs and support-transition timing.
-- The window is fixed; no final level, moving/one-way platforms, slopes, enemies, health, combat, victory/defeat, menus, final restart, audio, animation, or final art.
+- The window is fixed; no final level, moving/one-way platforms, slopes, health, combat, victory/defeat, menus, final restart, audio, animation, or final art.
 - All visuals remain placeholders: navy background, white player, slate platforms, blue obstacle, cyan accents, running/dash afterimages, debug outlines/bars, and the shared white pixel.
 - Camera-relative startup was observed. Brief automated F4 input was inconclusive; scrolling feel, trails/UI during scrolling, F3/F4 and Escape remain pending manual verification.
 
-## Phase 04 manual acceptance checklist — pending
+## Existing manual acceptance checklist — retained pending
 
 - [x] Observe title Crynxsoft, camera-relative player/ground/raised platforms at spawn, visible cursor, and initially hidden debug graphics.
 - [ ] A/D and Left/Right accelerate progressively; release brakes to rest; reversal brakes before moving the other way.
@@ -258,6 +266,84 @@ The right-boundary case passed, then failed after production maximum X was tempo
 
 ## Records and planned work
 
-Phase 01: fb7ce5f; Phase 02: 9a4c606; Phase 03: f68116c. The user confirmed Phase 03 complete. Previous archives retain historical pre-commit statements. Phase 04's original request, approved plan, report and outputs are in docs/phase-04/; its chronological record is docs/prompts/004-phase-04.md. No Phase 04 commit has been created; review and required checks precede a commit.
+Phase 01: fb7ce5f; Phase 02: 9a4c606; Phase 03: f68116c; Phase 04: abacf55. The user confirmed Phases 01–04 complete. Earlier archives retain their historical pre-commit statements. Phase 05's original request, approved-plan summary, response/report and genuine verification evidence are in docs/phase-05/; its chronological record is docs/prompts/005-phase-05.md. Phase 05 changes are uncommitted for review.
 
-Later phases may add drones, final artwork/animation, an emergency relay, victory/defeat and restart. Those remain planned; momentum, dash, camera and the expanded development world are implemented.
+Later phases may add final artwork/animation, an emergency relay, victory/defeat and restart. Momentum, dash, camera, expanded development world and simple reflex patrol drones are implemented.
+
+## Sentinel-01 — Phase 05
+
+Industrial security drones continue their patrols during the city's energy-grid malfunction. They are predictable platform-supported units with dark metallic armour, silver panels, a directional red sensor and cyan accent, drawn procedurally with the shared white texture. These are placeholders, not final artwork or any of the assignment's five AI-generated images.
+
+Sentinel-01 is a simple reflex agent because it selects its patrol actions from current environmental percepts using predefined condition-action rules, without planning, learning or maintaining an internal model of the environment.
+
+Each instance owns spawn, initial/current direction, float current/previous position, velocity, dimensions, speed, left-edge limits and selected action/reason. Simulation needs only platform geometry; drawing is separate and owns no resources. Player positions and contact history never enter patrol decisions. Direction is ordinary locomotion state.
+
+Current percepts are remaining patrol distance, nearest solid obstruction in the intended path plus a 12px probe, and connected coplanar foot support with a 10px leading-edge lookahead and 4px downward probe. Condition-action rules:
+
+1. Evaluate the current direction against patrol limits, obstacles, then support; the closest allowed distance wins, with that order breaking equal-distance ties.
+2. Move through available space. On reaching a limit, reverse if the opposite direction is available.
+3. If already blocked, evaluate the opposite direction before moving; reverse once if valid.
+4. If both directions are blocked, remain still with stable direction and reevaluate next update.
+5. Zero speed or zero range stays still.
+
+PatrolMinX/PatrolMaxX constrain the **left edge**, never the center. Movement clamps to those limits and uses the existing horizontal path solver. Obstacle clearance stops 12px short of the nearest blocking face. Floors and ceilings with no vertical interior overlap are not walls. The support query expands only the current coplanar connected platform interval, tolerating seams up to 0.1px; lower distant surfaces and disconnected ground across gaps are excluded. It checks full-body support and bounds the leading edge before a gap, even for a displacement crossing the whole gap.
+
+There is at most one reversal per update; unused movement time at the first limit is discarded. Free travel is time based and tested at 30/60/120 updates, but endpoint phase/travel around reversals can vary with timestep. Tested large updates include 10-second boundary clamping and 2-second gap approach; this is not an arbitrary-delta guarantee. Configuration rejects invalid/nonfinite values, nonpositive dimensions, negative speed, unordered/out-of-world limits, out-of-range spawn, initial solid overlap, floating spawn and incomplete support. Static horizontal supports are required.
+
+| Drone tuning | Value |
+| --- | ---: |
+| Width / height | 48 / 40 px |
+| Patrol speed | 150 px/s |
+| Obstacle / edge probe | 12 / 10 px |
+| Support probe depth / boundary tolerance | 4 / 0.1 px |
+| Contact indicator duration | 0.20 s |
+
+Defaults match the proposed values; existing player tuning and all 27 solids are unchanged. Visual settings and immutable spawn definitions also live in Tuning.
+
+| Instance | Spawn (left, top) | Initial direction | Left-edge range | Actual support |
+| --- | --- | --- | --- | --- |
+| A — introduction | (2050,1080) | Right | 1980..2240 | B ground: (1760,1120,840,80) |
+| B — momentum | (3760,1080) | Left | 3600..4000 | C ground: (3440,1120,660,80) |
+| C — edge patrol | (5900,832) | Right | 5840..5972 | E step: (5840,872,180,24) |
+
+C turns at effective left-edge X5850 and X5962 because support lookahead reserves 10px inside each platform edge. A/B have safe approaches and tested running-jump bypasses. A focused real-controller fixture jumps over C onto the next step, landing at approximately (6042.33,728). These fixtures prove local avoidance; they are not a manual no-contact run from spawn.
+
+Level updates every drone, including off-screen units. All positions, limits, queries and bounds stay in world space; drones use the same camera matrix once when drawing. No camera data enters the AI and no simulation culling is added. Repeated recovery resets existing objects instead of duplicating them.
+
+### Contact contract
+
+DroneContactSystem uses float gameplay bounds and strict positive-area overlap: exact edge/corner touch is not contact. Relative swept AABB compares both bodies' previous/current endpoints, detecting running, jumping and dash crossings with separated final rectangles. Trails and decorative graphics are excluded; dash has no immunity. Contact never blocks, damages, defeats or resets either body in this phase.
+
+Per-drone results distinguish Began, Continuing, Ended and final IsOverlapping. A transient crossing sets Began and Ended together; sustained overlap begins only once. CrossedThisUpdate means the swept interval intersects, including continuous overlap. On recovery all history clears before further evaluation.
+
+**Supported path model:** both bodies move linearly between update endpoints. This catches the tested straight crossings and actual dash fixture, but does not reconstruct piecewise acceleration reversals, dash-expiry segments, horizontal/vertical collision bends or exact arrival/stop timing. Such paths can cause missed or extra contacts. Full continuous contact would require production movement-segment recording in a later change.
+
+Contact refreshes a small static red 100×8px indicator at viewport (1164,16) for 0.20s after the last contact update. It stays fixed in the separate screen pass. It is development feedback, not health or a defeat state.
+
+F5 adds red drone bounds, yellow range, orange immediate obstacle probe, cyan support probe and direction marker. The probe outlines show local sensing, not the entire swept query. Debugging is initially off and only reads simulation state; action and reversal reason remain available to checks without a font dependency.
+
+### Patrol verification and genuine mutation
+
+```powershell
+& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --drone-only
+& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --contact-only
+& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --drone-only "--filter=Complete patrol cycle production defaults"
+```
+
+The complete-cycle test uses the real production default speed, fixed 600 updates at 60Hz, range [100,300], independent minimum travel/departure expectations and both endpoint reversals. Original: 24 patrol cases passed; cycle travelled 1500px. Changing only production DronePatrolSpeed from 150f to 0f produced exit 1 and "Drone must move away from its starting position" (0 passed, 1 failed, 23 not executed). Original source bytes were restored in finally and SHA256 matched. Restored: 24 patrol cases passed; final full suite: 139 passed. Build: zero warnings/errors. Logs are in docs/phase-05/verification/.
+
+For assessment, use the archived original/pass/fail/restored logs and restoration hashes. The local verification script initially named the solution incorrectly for its final build; the corrected actual solution build passed. That command error is archived too. No gameplay defect or inadequate mutation test was observed; no mistake is invented for the assignment.
+
+### Phase 05 manual gameplay checklist — pending
+
+- [x] Actual game launched; title, white player, ground and raised platforms rendered at spawn, debug overlays hidden; window closed normally with exit 0.
+- [ ] Traverse to A/B; observe independent movement and both reversals, jump past them, and review readability at running/dash speed.
+- [ ] Reach C via ascent; watch several edge reversals and jump to the next step without contact.
+- [ ] Cross a drone while running, jumping and dashing; check the short red indicator, with no damage, blocking or automatic reset.
+- [ ] Remain overlapping, separate and reenter; feedback stays stable and renews appropriately.
+- [ ] Toggle F3/F4/F5 separately; check alignment, hidden defaults, bounds/probes/ranges and sensor facing.
+- [ ] Scroll horizontally/vertically; drones stay aligned with supports and contact feedback stays fixed in the viewport.
+- [ ] Fall far from spawn; player/camera/trails recover together, all drones return to initial positions/directions, no stale feedback or duplicated drones.
+- [ ] Confirm Escape and both movement/Shift controls in Rider; review the retained earlier manual checklist.
+
+Startup does not expose drones because their placements are off-screen. No claim is made that their live visuals, F5 keyboard toggle, contact feedback or full traversal were manually verified. No performance benchmark was performed.

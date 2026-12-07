@@ -1,0 +1,1493 @@
+# CRYNXSOFT — Phase 05: Reflex-Based Patrol Drone AI
+
+## 1. Goal
+
+Introduce the first autonomous enemy system into Crynxsoft by implementing a configurable security drone capable of independently patrolling designated areas of the expanded world.
+
+Implement deterministic patrol movement, environmental awareness, direction reversal, platform-edge detection, obstacle detection and player-contact detection.
+
+The enemy must operate as a simple reflex agent, making decisions using current environmental conditions and predefined condition-action rules.
+
+Support multiple independently operating drone instances.
+
+Integrate the drones into the existing world-space rendering architecture and preserve all working functionality from Phases 01, 02, 03 and 04.
+
+Create meaningful automated tests that exercise the actual production enemy behaviour.
+
+Prioritize reliability, maintainability, gameplay readability and code that a game development student can understand and explain.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing local Git repository
+- Development stage: Phases 01–04 completed.
+
+The existing project should already contain:
+
+- A functioning MonoGame application.
+- A main game loop.
+- A player controller.
+- Multiple solid platforms.
+- Horizontal and vertical collision resolution.
+- Grounded-state detection.
+- Progressive acceleration.
+- Ground and airborne deceleration.
+- Directional braking.
+- Momentum-based jumping.
+- Horizontal dash abilities.
+- Dash cooldown.
+- Airborne dash restrictions.
+- High-speed collision handling.
+- Temporary speed trails and afterimages.
+- An expanded side-scrolling world.
+- Smooth camera tracking.
+- Camera dead zones.
+- Velocity-based camera lookahead.
+- World boundaries.
+- World-space and screen-space rendering passes.
+- Temporary falling recovery.
+- Centralized gameplay constants.
+- README.md.
+- AGENTS.md.
+- Existing automated tests.
+
+Inspect the actual implementation before making changes.
+
+Do not assume the previous development prompts were implemented exactly as written.
+
+Read AGENTS.md and follow its instructions.
+
+Do not recreate the project, replace the solution or unnecessarily rewrite working systems.
+
+## 3. Game design context
+
+Crynxsoft is an original 2D action platformer set in a futuristic metropolis experiencing a catastrophic energy-grid failure.
+
+The protagonist is a human speedster wearing a predominantly white futuristic suit with silver details and cyan energy accents.
+
+Following the central energy-core malfunction, automated security units have become unreliable and now obstruct access to critical infrastructure.
+
+The protagonist must eventually navigate the damaged city and reach an emergency energy relay capable of preventing a complete blackout.
+
+The introduction of autonomous security units should create challenges that reward:
+
+- Timing.
+- Controlled acceleration.
+- Momentum management.
+- Precision jumping.
+- Environmental awareness.
+- Strategic use of the existing dash ability.
+
+The player should be able to understand and anticipate enemy behaviour.
+
+Enemies must provide meaningful platforming challenges without introducing unnecessary randomness or complexity.
+
+## 4. Enemy concept — Sentinel-01
+
+Name: Sentinel-01.
+
+Classification: Autonomous industrial security drone.
+
+Agent type: Simple reflex agent.
+
+Original purpose: Patrol and protect critical energy infrastructure.
+
+Current behaviour: Continues its programmed security patrols despite the city's malfunctioning energy network.
+
+Visual identity:
+
+- Compact robotic body.
+- Dark metallic armour.
+- Silver mechanical components.
+- Red optical sensor.
+- Subtle cyan mechanical lighting.
+- Recognizable silhouette.
+- Strong visual contrast against the environment.
+
+Sentinel-01 should initially behave as a grounded patrol unit.
+
+Its eventual artwork may communicate hovering or mechanical locomotion, but the underlying gameplay system should remain a predictable platform-supported patrol.
+
+Do not introduce a full flight simulation.
+
+Do not implement final artwork or animation during this phase.
+
+## 5. Agent classification
+
+Implement Sentinel-01 as a simple reflex agent.
+
+A simple reflex agent selects actions based on its current percepts and predefined condition-action rules.
+
+The drone should evaluate its immediate environment during each simulation update.
+
+### Percepts
+
+The drone should be able to determine:
+
+- Whether it has reached its permitted patrol boundary.
+- Whether a solid obstacle blocks its intended movement.
+- Whether valid platform support exists ahead.
+- Whether continued movement would leave its permitted patrol area.
+
+### Actions
+
+The drone should be capable of:
+
+- Moving left.
+- Moving right.
+- Reversing its movement direction.
+- Remaining stationary when movement is impossible.
+
+### Core condition-action rules
+
+- If the patrol boundary is reached, reverse direction.
+- If a solid obstacle blocks movement, reverse direction.
+- If valid platform support is unavailable ahead, reverse direction.
+- If neither direction is available, remain stationary.
+- Otherwise, continue moving in the current patrol direction.
+
+The agent must not require:
+
+- A map of the entire world.
+- Knowledge of previous player positions.
+- A player-tracking history.
+- A planning algorithm.
+- Pathfinding.
+- Utility scoring.
+- Machine learning.
+- Neural networks.
+- External AI services.
+
+The current movement direction is ordinary locomotion state and must not be used to construct an internal model of the environment.
+
+Document the following classification in README.md:
+
+"Sentinel-01 is a simple reflex agent because it selects its patrol actions from current environmental percepts using predefined condition-action rules, without planning, learning or maintaining an internal model of the environment."
+
+## 6. Project architecture
+
+Extend the existing architecture toward the following structure where appropriate:
+
+    Crynxsoft_Solution/
+        Crynxsoft/
+            Crynxsoft.csproj
+            Program.cs
+            Game1.cs
+            Core/
+                Tuning.cs
+            Camera/
+                Camera2D.cs
+            Entities/
+                Player.cs
+                PatrolDrone.cs
+            Physics/
+                CollisionSystem.cs
+            World/
+                Platform.cs
+                Level.cs
+            Effects/
+                SpeedTrail.cs
+            Content/
+                Content.mgcb
+        Crynxsoft.Tests/
+            PatrolDroneTests.cs
+        Assets_generated/
+        README.md
+        AGENTS.md
+        .gitignore
+
+The proposed structure is a guideline.
+
+Reuse existing files, classes and namespaces.
+
+Only create additional classes when they provide meaningful separation of responsibilities.
+
+Avoid introducing a complex enemy hierarchy for a single enemy type.
+
+### Game1.cs
+
+Preserve Game1.cs as the coordinator of the application.
+
+Update it to:
+
+- Initialize the level's patrol drones.
+- Update active drones.
+- Detect or receive player-contact events.
+- Render drones using the existing world-space rendering pass.
+- Render optional development-only contact indicators.
+- Reset drones when the existing temporary recovery mechanism occurs.
+
+Detailed patrol decision logic must remain outside Game1.cs.
+
+### Core/Tuning.cs
+
+Extend the existing tuning class with drone-related configuration.
+
+Centralize all configurable enemy movement speeds, collision dimensions, sensor distances and contact-feedback parameters.
+
+Do not scatter enemy-related gameplay numbers throughout the codebase.
+
+### Entities/PatrolDrone.cs
+
+Create a PatrolDrone class that encapsulates the enemy's behaviour.
+
+Responsibilities:
+
+- Store world position.
+- Store movement velocity or intended movement speed.
+- Store movement direction.
+- Store patrol boundaries.
+- Store collision dimensions.
+- Expose collision bounds.
+- Evaluate current environmental conditions.
+- Select an appropriate reflex action.
+- Resolve movement against the environment.
+- Reverse direction when necessary.
+- Reset to its configured initial state.
+- Render its temporary visual representation.
+
+Where practical, keep the production patrol simulation independent of graphics resources.
+
+### World/Level.cs
+
+Extend the Level class to manage the collection of patrol drones.
+
+Responsibilities:
+
+- Store or instantiate drone spawn definitions.
+- Expose the collection of drones.
+- Associate drones with valid patrol areas.
+- Provide environmental geometry for drone movement.
+- Reset drones to their original configuration where appropriate.
+
+The level should remain independent of camera position.
+
+### Physics/CollisionSystem.cs
+
+Reuse the existing collision architecture wherever practical.
+
+Modify it only if necessary to support reliable drone movement and environmental sensing.
+
+Potential additions include:
+
+- Generic rectangular movement queries.
+- Solid-obstacle checks.
+- Platform-support checks.
+- Movement-boundary queries.
+
+Do not duplicate the entire collision system inside PatrolDrone.cs.
+
+Do not modify existing player collision behaviour without a demonstrated reason.
+
+### Crynxsoft.Tests/PatrolDroneTests.cs
+
+Create automated tests for the actual production patrol implementation.
+
+Tests must be executable without opening a MonoGame graphics window.
+
+Reuse the existing test project and testing framework.
+
+## 7. Drone tuning
+
+Introduce the following initial proposed tuning values:
+
+| Constant | Initial value |
+|---|---:|
+| DroneWidth | 48 pixels |
+| DroneHeight | 40 pixels |
+| DronePatrolSpeed | 150 pixels/second |
+| DroneObstacleProbeDistance | 12 pixels |
+| DroneEdgeProbeDistance | 10 pixels |
+| DroneSupportProbeDepth | 4 pixels |
+| DroneBoundaryTolerance | 0.1 pixels |
+| DroneContactIndicatorDuration | 0.20 seconds |
+
+Additional visual parameters may include:
+
+- DroneBodyColor.
+- DroneSensorColor.
+- DroneOutlineColor.
+- DroneDebugBoundsColor.
+
+These values are starting points rather than final balancing requirements.
+
+Evaluate them against the actual platform geometry, player dimensions, movement speeds and collision implementation.
+
+The drone should move significantly slower than the speedster.
+
+Do not modify existing player movement tuning merely to accommodate enemy behaviour.
+
+If the proposed values are adjusted, explain why and report the final values.
+
+Patrol positions and ranges belong to level configuration rather than being duplicated throughout drone behaviour code.
+
+## 8. Drone instance configuration
+
+Each drone must support independent configuration.
+
+At minimum, a drone should have:
+
+- Initial world position.
+- Initial movement direction.
+- Minimum permitted patrol X coordinate.
+- Maximum permitted patrol X coordinate.
+- Collision dimensions.
+- Movement speed.
+
+Use centralized default values where appropriate.
+
+Allow the level to specify different patrol ranges for different instances.
+
+Define a consistent patrol-boundary convention.
+
+Recommended convention:
+
+- PatrolMinX represents the minimum permitted left edge of the drone.
+- PatrolMaxX represents the maximum permitted left edge of the drone.
+
+Under this convention, ensure the drone's complete collision bounds remain supported by its designated platform.
+
+Do not mix drone-center coordinates with left-edge coordinates.
+
+Validate drone configuration before simulation begins.
+
+Requirements:
+
+- Patrol minimum must not exceed patrol maximum.
+- Dimensions must be positive.
+- Movement speed must not be negative.
+- Initial position must be within its configured patrol range.
+- The initial position must have valid platform support.
+- The drone must not spawn inside a solid obstacle.
+
+Handle invalid configurations explicitly.
+
+Do not silently place drones inside invalid geometry.
+
+A zero-speed or zero-length patrol should remain stationary without entering an unstable update loop.
+
+## 9. Basic patrol movement
+
+Implement autonomous horizontal patrol movement.
+
+The drone should:
+
+1. Read its current movement direction.
+2. Evaluate relevant current environmental conditions.
+3. Select an appropriate reflex action.
+4. Calculate its intended displacement using delta time.
+5. Resolve movement against patrol boundaries and solid geometry.
+6. Update its position.
+7. Update its movement direction when necessary.
+
+Use elapsed game time in seconds.
+
+Drone movement must not depend directly on rendering frame rate.
+
+Represent movement direction consistently, such as:
+
+- Left: -1
+- Right: 1
+
+Use floating-point world positions.
+
+Do not directly increment integer rectangles as the primary movement representation.
+
+The drone must move without receiving player input.
+
+Its movement speed must remain predictable.
+
+## 10. Patrol boundary behaviour
+
+The drone must remain within its configured patrol range.
+
+When moving right toward its maximum permitted position:
+
+- Detect when the boundary would be reached or crossed.
+- Resolve the movement to the valid patrol boundary.
+- Reverse movement direction.
+- Continue patrolling on subsequent simulation updates.
+
+When moving left toward its minimum permitted position:
+
+- Detect when the boundary would be reached or crossed.
+- Resolve the movement to the valid patrol boundary.
+- Reverse movement direction.
+- Continue patrolling on subsequent simulation updates.
+
+Requirements:
+
+- Patrol boundaries must not be exceeded.
+- The drone must reverse at both ends.
+- The drone must not remain permanently stuck at an endpoint.
+- Direction reversal must not depend on exact floating-point equality.
+- Large movement displacements must not bypass patrol limits.
+- Movement must remain deterministic.
+
+For ordinary updates, avoid unnecessarily complex reflection calculations.
+
+If unused movement time is discarded at reversal, document this choice and its impact on delta-time consistency.
+
+If remaining movement time is processed, ensure the implementation cannot enter an unbounded reversal loop.
+
+## 11. Solid-obstacle detection
+
+The drone must recognize when a solid obstacle prevents continued movement in its current direction.
+
+Reuse the existing collision system or appropriate environment queries.
+
+Obstacle detection should evaluate the drone's intended movement path or a small region immediately ahead of it.
+
+When an obstacle is detected:
+
+- Prevent penetration into the obstacle.
+- Resolve any permitted movement.
+- Reverse movement direction when the opposite direction is available.
+- Continue the patrol.
+
+Requirements:
+
+- The drone must detect obstacles on both sides.
+- The drone must not pass through solid geometry.
+- The drone must not repeatedly penetrate and exit the same obstacle.
+- A ceiling must not be incorrectly classified as a horizontal obstacle.
+- Normal platform support must not incorrectly block horizontal movement.
+
+Do not classify the supporting platform beneath the drone as a wall.
+
+Avoid exact-edge comparison errors.
+
+If the drone is blocked in both directions, it must remain stationary until a valid direction becomes available.
+
+Do not allow multiple conflicting direction changes within a single decision cycle.
+
+## 12. Platform-edge detection
+
+The drone must remain supported by its designated platform.
+
+Before continuing movement, evaluate whether adequate solid support exists beneath its leading edge.
+
+For rightward movement, inspect the region beneath the drone's right leading edge.
+
+For leftward movement, inspect the region beneath the drone's left leading edge.
+
+The support query should use a small configurable downward distance.
+
+When valid support is unavailable ahead:
+
+- Prevent the drone from walking off the platform.
+- Reverse movement direction when possible.
+- Continue its patrol along the supported surface.
+
+Requirements:
+
+- The drone must not fall through gaps.
+- The drone must detect both left and right platform edges.
+- A small seam between adjacent connected platforms must not automatically be treated as a dangerous gap.
+- The drone must not reverse unnecessarily while standing on a continuous solid surface.
+- Platform-edge detection must remain independent of camera position.
+- The support query must not incorrectly detect distant platforms far below the drone as immediate support.
+
+The drone should remain on a horizontal supported patrol surface.
+
+Do not implement drone jumping, slope traversal or autonomous movement between disconnected platforms.
+
+If the current collision architecture does not provide suitable support queries, introduce the smallest reusable addition.
+
+## 13. Reflex decision priority
+
+Use a deterministic decision order to prevent conflicting reactions.
+
+Recommended sequence:
+
+1. Determine whether movement in the current direction is available.
+2. Check configured patrol boundaries.
+3. Check solid obstacles.
+4. Check platform support.
+5. If the current direction is valid, continue moving.
+6. Otherwise, evaluate movement in the opposite direction.
+7. If the opposite direction is valid, reverse.
+8. If neither direction is valid, remain stationary.
+
+The precise implementation may differ according to the existing architecture.
+
+Requirements:
+
+- Multiple simultaneous conditions must not cause repeated direction toggling.
+- The drone must make a predictable decision for a given current environment and locomotion state.
+- The decision logic must remain easy to explain.
+- The same inputs and initial state should produce the same behaviour.
+
+Avoid unnecessary behaviour trees, hierarchical state machines and complex rule engines.
+
+A small set of explicit condition-action rules is sufficient.
+
+Where practical, expose the selected reflex action or reason for reversal to automated tests or optional debugging.
+
+## 14. Multiple independent drones
+
+Support multiple instances of PatrolDrone.
+
+Each instance must maintain its own:
+
+- Position.
+- Movement direction.
+- Initial spawn position.
+- Patrol boundaries.
+- Current movement state.
+
+Requirements:
+
+- Drones must update independently.
+- One drone reversing direction must not reverse every other drone.
+- Resetting one drone must not accidentally modify another drone's state.
+- Drone configuration must not be stored in shared mutable static fields.
+- Shared immutable tuning values are acceptable.
+
+Drones do not need to collide with one another during this phase.
+
+Do not implement coordinated behaviour or swarm intelligence.
+
+Document the absence of drone-to-drone collision as a known limitation.
+
+## 15. Player-contact detection
+
+Implement reliable detection of contact between the player and a drone.
+
+Use the actual gameplay collision bounds rather than temporary visual effects.
+
+When player contact occurs:
+
+- Expose a contact event, result or state that the main game can observe.
+- Provide temporary visual feedback indicating contact.
+- Preserve the existing player and drone simulation.
+
+The formal defeat state will be implemented during Phase 07.
+
+Do not implement a health system, combat system or player attacks.
+
+Do not automatically kill or reset the player solely because of drone contact during this phase.
+
+Instead, display a short development-only contact indicator.
+
+### Contact rules
+
+- Mere proximity must not count as contact.
+- Speed trails and afterimages must not trigger contact.
+- Drone decorative graphics must not change its collision bounds.
+- Contact detection must work during ordinary running.
+- Contact detection must work during jumping.
+- Contact detection must work during dashing.
+- Dashing must not grant immunity to drone contact.
+
+Use a documented overlap convention for exact boundary contact.
+
+### High-speed contact detection
+
+The player can move substantially faster than the drones.
+
+Checking only the player's final rectangle may miss a drone crossed during a high-speed update.
+
+Reuse movement-path information or existing collision substeps where practical to detect intermediate overlaps.
+
+Account for movement of both the player and the drone during the simulation interval.
+
+Do not introduce a separate full physics engine.
+
+If complete continuous contact detection cannot be achieved with the current architecture, document the supported conditions and remaining limitations honestly.
+
+### Contact event semantics
+
+Clearly distinguish between:
+
+- Contact beginning.
+- Contact continuing.
+- Contact ending.
+
+Where an event is used, avoid repeatedly reporting a new contact event during every update of the same continuous overlap.
+
+Reset contact tracking when the player or drones recover.
+
+This architecture should prepare for the future defeat-state system.
+
+## 16. Temporary drone visual presentation
+
+Use existing MonoGame graphics resources to create a recognizable procedural placeholder.
+
+Suggested visual composition:
+
+- Main body: Dark metallic rectangle.
+- Outer armour: Lighter slate-grey panels.
+- Front sensor: Red illuminated rectangle.
+- Mechanical accents: Muted silver.
+- Lower supports or thrusters: Small dark shapes.
+
+The optical sensor should face the current patrol direction where practical.
+
+The drone must be distinguishable from ordinary platforms and the white player placeholder.
+
+Render the drone using the existing world-space SpriteBatch pass.
+
+Requirements:
+
+- Reuse the existing white pixel texture.
+- Do not create a new Texture2D for every drone.
+- Do not allocate graphics resources every update.
+- Keep visual dimensions aligned with the actual collision bounds.
+- Avoid full-screen flashes.
+- Avoid distracting rapid brightness changes.
+- Preserve visual readability during high-speed traversal.
+
+A small static red contact indicator may appear when the player overlaps a drone.
+
+All drone visuals remain temporary procedural placeholders.
+
+They do not count toward the assignment's five required AI-generated images.
+
+Final artwork and animation will be integrated during a later phase.
+
+## 17. Camera integration
+
+Integrate the drones into the existing Phase 04 camera architecture.
+
+Requirements:
+
+- Drone positions must remain in world space.
+- Drone collision bounds must remain in world space.
+- Patrol boundaries must remain in world space.
+- Platform-edge queries must remain independent of camera position.
+- Drone rendering must use the existing camera transformation.
+- Camera movement must not modify drone movement or simulation.
+- Off-screen drones must continue to patrol.
+- Screen-space contact indicators must remain fixed relative to the viewport.
+
+If the existing project implements visibility culling, apply it only to drone rendering.
+
+Do not stop drone simulation merely because a drone is outside the visible viewport.
+
+Do not introduce camera tracking of drones.
+
+The camera must continue following the player.
+
+## 18. Temporary enemy placement
+
+Introduce a small number of patrol drones into the existing expanded test world.
+
+Recommended initial quantity: Three drones.
+
+Use the actual Phase 04 level geometry rather than assuming the proposed blueprint was implemented exactly.
+
+### Drone A — Basic patrol introduction
+
+Suggested area: Precision platforming section.
+
+Purpose:
+
+- Introduce the enemy visually.
+- Demonstrate predictable horizontal patrol behaviour.
+- Allow the player to observe and jump past the drone.
+
+Placement requirements:
+
+- A sufficiently wide platform.
+- A safe approach.
+- A reachable avoidance route.
+
+### Drone B — Momentum challenge
+
+Suggested area: Momentum traversal section.
+
+Purpose:
+
+- Introduce an obstacle to uninterrupted high-speed running.
+- Encourage deliberate timing and controlled jumping.
+
+Placement requirements:
+
+- Enough approach distance to observe the drone.
+- A clearly traversable route.
+- Sufficient room to avoid contact using existing movement mechanics.
+
+### Drone C — Platform-edge behaviour
+
+Suggested area: Vertical traversal section.
+
+Purpose:
+
+- Demonstrate reliable edge detection.
+- Test independent patrol behaviour on an elevated platform.
+
+Placement requirements:
+
+- Valid platform support throughout the permitted patrol area.
+- An accessible player route.
+- No impossible mandatory encounter.
+
+Do not place drones immediately at the player's spawn location.
+
+Do not place drones inside solid geometry.
+
+Do not create encounters that require unimplemented combat mechanics.
+
+Do not redesign the entire test environment.
+
+Make only minimal level changes necessary to introduce and verify drone behaviour.
+
+Document the final drone spawn positions and patrol ranges.
+
+## 19. Drone reset and temporary recovery
+
+Integrate the drones with the existing temporary player-recovery system.
+
+When the player falls below the recovery threshold:
+
+- Restore the player using the existing recovery rules.
+- Reset each drone to its configured initial position.
+- Restore each drone's initial movement direction.
+- Clear temporary drone contact indicators.
+- Reset player-contact tracking.
+- Preserve the existing camera recovery behaviour.
+- Preserve the existing speed-trail reset behaviour.
+
+The drone reset operation must be deterministic.
+
+Prefer a clear reset method such as:
+
+    drone.Reset();
+
+Adapt the method to the actual existing architecture.
+
+Do not recreate the entire graphics system during recovery.
+
+Do not create duplicate drone instances during repeated resets.
+
+The number of active drones must remain stable after recovery.
+
+This reset architecture will later be reused by the formal restart system.
+
+## 20. Update and rendering order
+
+Maintain a predictable game-loop sequence.
+
+Recommended update order:
+
+1. Sample player input.
+2. Record relevant pre-update positions where required.
+3. Update player movement.
+4. Resolve player collisions.
+5. Update drone environmental percepts and patrol decisions.
+6. Resolve drone movement.
+7. Evaluate player-drone contact over the update interval.
+8. Process temporary falling recovery where required.
+9. Update or reset the camera using the final player state.
+10. Update visual effects and temporary contact indicators.
+
+Adapt this order to the existing architecture.
+
+Avoid updating player or drone movement multiple times unintentionally.
+
+If recovery occurs during the update, do not report stale contact events from the previous positions.
+
+Recommended rendering order:
+
+1. Clear the graphics device.
+2. Begin the world-space SpriteBatch.
+3. Draw existing world backgrounds.
+4. Draw platforms and obstacles.
+5. Draw drones.
+6. Draw player speed trails.
+7. Draw the player.
+8. Draw optional world-space debug geometry.
+9. End the world-space SpriteBatch.
+10. Begin the screen-space SpriteBatch.
+11. Draw existing development indicators.
+12. Draw temporary drone contact feedback.
+13. End the screen-space SpriteBatch.
+
+Preserve the existing texture filtering and blending behaviour.
+
+## 21. Optional drone debugging
+
+Extend existing development debugging tools where practical.
+
+Suggested control:
+
+- F5: Toggle drone debugging.
+
+If F5 is already assigned, select another unused key and document it.
+
+Drone debugging may display:
+
+- Collision bounds.
+- Current movement direction.
+- Configured patrol boundaries.
+- Obstacle-detection probe.
+- Platform-support probe.
+- Contact status.
+- Current reflex decision.
+- Most recent reversal reason.
+
+If the project does not support text rendering, use simple graphical overlays.
+
+Suggested graphical representation:
+
+- Red outline: Drone collision bounds.
+- Yellow line: Configured patrol range.
+- Cyan rectangle: Support-detection region.
+- Small arrow: Current movement direction.
+
+Requirements:
+
+- Debugging must be disabled by default.
+- Debugging must not modify enemy decisions.
+- Debugging must not modify collision geometry.
+- Debugging must not affect player movement.
+- Existing F3 and F4 functionality must remain intact where implemented.
+
+Do not introduce unnecessary fonts or content dependencies solely for debugging.
+
+If the optional feature requires substantial unrelated work, omit it and explain why.
+
+## 22. Automated testing
+
+Implement focused automated tests for the actual production drone behaviour.
+
+Reuse the existing test project and framework.
+
+Tests must not require a graphics device, physical keyboard or active MonoGame window.
+
+Do not reproduce the patrol implementation independently inside tests.
+
+The test fixtures should instantiate and update the real production drone or its actual production simulation component.
+
+Use explicit expected outcomes and suitable floating-point tolerances.
+
+### Test 01 — Autonomous movement
+
+Initialize a drone on a valid platform facing right.
+
+Simulate several ordinary updates.
+
+Verify that:
+
+- The drone moves right.
+- The movement occurs without player input.
+- The drone remains within its patrol range.
+
+### Test 02 — Movement speed
+
+Initialize a drone in a long unobstructed patrol area.
+
+Simulate a known elapsed duration.
+
+Verify that the drone travels the expected nonzero distance within an appropriate tolerance.
+
+Ensure the test cannot pass when the drone never moves.
+
+### Test 03 — Right boundary reversal
+
+Initialize a drone near its maximum patrol position facing right.
+
+Simulate movement.
+
+Verify that:
+
+- The drone does not exceed its maximum position.
+- Its movement direction reverses.
+- A subsequent update moves the drone away from the boundary.
+
+### Test 04 — Left boundary reversal
+
+Initialize a drone near its minimum patrol position facing left.
+
+Simulate movement.
+
+Verify that:
+
+- The drone does not exceed its minimum position.
+- Its movement direction reverses.
+- A subsequent update moves the drone away from the boundary.
+
+### Test 05 — Complete patrol cycle
+
+Initialize a drone within a sufficiently short valid patrol range.
+
+Simulate enough updates for the drone to reach both patrol boundaries.
+
+Verify that:
+
+- The drone moves away from its starting position.
+- The drone reaches or approaches both endpoints.
+- The drone reverses at both ends.
+- The drone never exceeds its permitted patrol area.
+
+This is the recommended primary agent-system test for the assignment.
+
+### Test 06 — Right-side obstacle detection
+
+Place a solid obstacle within the drone's permitted rightward patrol path.
+
+Verify that the drone does not penetrate the obstacle and reacts by reversing direction when possible.
+
+### Test 07 — Left-side obstacle detection
+
+Repeat the obstacle test for leftward movement.
+
+Verify that the reaction is symmetrical and reliable.
+
+### Test 08 — Right platform-edge detection
+
+Create a platform whose right edge occurs before the drone's configured patrol limit.
+
+Simulate rightward movement toward the edge.
+
+Verify that the drone detects the missing support and reverses before leaving the platform.
+
+### Test 09 — Left platform-edge detection
+
+Repeat the platform-edge test for leftward movement.
+
+Verify that the drone remains supported.
+
+### Test 10 — Continuous platform support
+
+Create two adjoining solid platforms forming a continuous horizontal surface.
+
+Verify that the drone does not incorrectly reverse at the seam when movement is otherwise valid.
+
+### Test 11 — Both directions blocked
+
+Create a valid fixture in which neither movement direction is available.
+
+Verify that:
+
+- The drone remains stationary.
+- It does not enter solid geometry.
+- The update completes normally.
+- Repeated updates do not cause unstable direction oscillation.
+
+### Test 12 — Independent drone instances
+
+Initialize two drones with different positions, directions and patrol ranges.
+
+Simulate both drones.
+
+Verify that:
+
+- Each drone maintains its own position.
+- Each drone responds to its own environmental conditions.
+- Reversing one drone does not reverse the other.
+
+### Test 13 — Player contact
+
+Place the player's collision bounds within the drone's collision bounds.
+
+Verify that the production contact-detection logic reports contact.
+
+### Test 14 — No false contact
+
+Place the player close to the drone without overlapping its collision bounds.
+
+Verify that contact is not reported.
+
+### Test 15 — High-speed player contact
+
+Create a fixture in which the player's movement path crosses a drone but the final player rectangle does not overlap it.
+
+Verify that contact is detected under the supported movement-path or substep implementation.
+
+If this test cannot pass with the existing architecture, report the limitation and implement the smallest reliable correction.
+
+### Test 16 — Contact event stability
+
+Simulate multiple consecutive updates during continuous player-drone overlap.
+
+Verify that the system does not repeatedly generate new contact-begin events for the same overlap.
+
+Separate the player and verify that the contact state resets.
+
+### Test 17 — Drone reset
+
+Move a drone away from its initial position and reverse its direction.
+
+Call its production reset method.
+
+Verify that:
+
+- Position returns to the configured spawn position.
+- Movement direction returns to its configured initial direction.
+- Subsequent updates produce the expected patrol behaviour.
+
+### Test 18 — Large delta-time boundary safety
+
+Simulate a valid update containing a larger-than-normal intended displacement.
+
+Verify that the drone remains within its permitted patrol range.
+
+Do not claim arbitrary delta-time support beyond the actual simulation contract.
+
+### Test 19 — Stationary drone configuration
+
+Initialize a valid drone with zero movement speed or a zero-length patrol range.
+
+Verify that it remains stationary without producing invalid positions or unstable update behaviour.
+
+### Test 20 — Existing gameplay regression
+
+Run all previously implemented automated tests.
+
+Verify that Phase 05 has not broken:
+
+- Progressive player acceleration.
+- Ground and airborne deceleration.
+- Directional braking.
+- Momentum-based jumping.
+- Dash activation.
+- Dash duration.
+- Dash cooldown.
+- Airborne dash restrictions.
+- High-speed player collision handling.
+- Platform collision resolution.
+- Grounded-state detection.
+- Camera tracking.
+- Camera boundaries.
+- Coordinate transformations.
+- Falling recovery.
+
+Adapt the proposed tests to the actual production interfaces.
+
+Prioritize meaningful coverage rather than producing redundant tests simply to reach a numerical target.
+
+If a test cannot be implemented without substantial unrelated refactoring, explain the limitation and propose an appropriate alternative.
+
+## 23. Mandatory deliberate failure verification
+
+This section directly addresses the assignment's requirement for an automated test that fails when a production number is deliberately changed.
+
+Use the real Sentinel-01 patrol system.
+
+Recommended production constant:
+
+    DronePatrolSpeed
+
+Recommended deliberate mutation:
+
+    DronePatrolSpeed = 0
+
+The primary patrol-cycle test must explicitly require observable movement and direction reversal at both patrol endpoints.
+
+The test must use the production default patrol-speed configuration rather than overriding the mutated value with an independent test-only speed.
+
+Do not write a test that merely verifies the drone stays within its patrol boundaries.
+
+A completely stationary drone would incorrectly pass such a test.
+
+### Verification procedure
+
+1. Build the correct production implementation.
+2. Run the complete patrol test suite.
+3. Record the actual passing result.
+4. Identify the primary patrol-cycle test.
+5. Temporarily change the production DronePatrolSpeed value to zero.
+6. Run the primary patrol-cycle test again.
+7. Confirm that the test fails because the drone does not perform its expected patrol.
+8. Record the actual failing result and assertion message.
+9. Restore the original DronePatrolSpeed value.
+10. Run the patrol tests again.
+11. Confirm that the restored implementation passes.
+12. Run the complete regression test suite.
+13. Verify that no deliberate defect remains in the final source code.
+
+The test must contain an independent expected gameplay outcome.
+
+Do not derive all expected outcomes from the same production value being mutated.
+
+Do not modify the test's expected result merely to make it pass.
+
+Do not fake a failing test by throwing an unrelated exception.
+
+Do not deliberately damage unrelated source files.
+
+If the test remains green when the patrol speed is zero:
+
+- Report that the test failed to detect the defect.
+- Identify the reason.
+- Propose a meaningful correction.
+- Record the original inadequate result honestly.
+- Preserve the correction prompt as separate assessment evidence if another prompt is needed.
+
+This is an opportunity to demonstrate critical evaluation of AI-generated code.
+
+Do not manufacture an AI mistake or rejection if none occurred.
+
+Record only genuine test outcomes and corrections.
+
+## 24. Performance and stability
+
+The drone system must remain lightweight.
+
+Requirements:
+
+- Avoid unnecessary per-frame memory allocations.
+- Avoid recreating drone instances every update.
+- Avoid creating graphics resources during simulation.
+- Reuse existing platform collections.
+- Avoid unnecessary full-world scans where a simple existing query is sufficient.
+- Keep environmental probes small and understandable.
+- Avoid recursive patrol updates.
+- Avoid unbounded direction-reversal loops.
+- Preserve deterministic behaviour.
+- Preserve floating-point movement precision.
+- Ensure all drone instances remain independently configurable.
+
+Do not introduce unnecessary spatial partitioning, multithreading or entity-component-system architecture.
+
+Do not introduce external AI services or libraries.
+
+Do not claim a specific performance improvement unless it has actually been measured.
+
+## 25. Documentation
+
+### README.md
+
+Update the existing README.md to reflect Phase 05.
+
+Include:
+
+- Introduction of Sentinel-01.
+- Enemy story and purpose.
+- Agent type: Simple reflex agent.
+- One-line justification of the agent classification.
+- Current environmental percepts.
+- Condition-action rules.
+- Patrol boundary behaviour.
+- Obstacle detection.
+- Platform-edge detection.
+- Multiple independent drone instances.
+- Player-contact detection.
+- Temporary contact feedback.
+- Drone reset behaviour.
+- Updated project structure.
+- Final drone tuning values.
+- Drone placements and patrol ranges.
+- Existing player controls.
+- Drone debugging controls, if implemented.
+- Build and run instructions.
+- Automated test instructions.
+- Deliberate failure verification procedure and actual outcomes.
+- Known limitations.
+- Current placeholders.
+
+Clearly distinguish temporary contact feedback from the formal future defeat state.
+
+Do not describe planned features as completed.
+
+Declare procedural drone graphics as placeholders.
+
+### AGENTS.md
+
+Preserve existing instructions and add relevant enemy-development rules:
+
+- Enemy behaviour must remain separate from rendering.
+- Sentinel-01 must use simple reflex behaviour.
+- Drone decisions must depend on current environmental conditions.
+- Do not introduce unnecessary pathfinding or planning.
+- Drone movement must remain delta-time based.
+- Enemy tuning values must remain centralized.
+- Patrol boundaries must use a consistent coordinate convention.
+- Drones must not leave their permitted supported patrol areas.
+- Drone positions must remain in world space.
+- Camera movement must not modify enemy simulation.
+- Player-contact detection must account for supported high-speed movement.
+- Tests must exercise real production agent behaviour.
+- At least one production-value mutation must produce a genuine failing patrol test.
+- Restore all deliberate mutations before committing.
+- Preserve existing player and camera functionality.
+- Never fabricate successful builds, gameplay verification or automated test outcomes.
+
+Do not overwrite existing useful instructions.
+
+## 26. Constraints
+
+- Use the existing Crynxsoft solution and project.
+- Preserve MonoGame and C#.
+- Preserve the existing .NET target framework.
+- Preserve working functionality from Phases 01–04.
+- Follow AGENTS.md.
+- Implement Sentinel-01 as a simple reflex agent.
+- Keep enemy behaviour simple and understandable.
+- Keep enemy logic separate from rendering.
+- Keep gameplay constants centralized.
+- Use delta time for movement.
+- Maintain floating-point world positions.
+- Preserve reliable collision resolution.
+- Preserve existing camera architecture.
+- Avoid unnecessary dependencies.
+- Avoid unnecessary inheritance.
+- Avoid duplicated gameplay systems.
+- Avoid unbounded simulation loops.
+- Do not introduce external AI libraries.
+- Do not introduce external physics engines.
+- Do not introduce unrelated features.
+- Do not create a new Git repository.
+- Do not create a remote repository.
+- Do not push files anywhere.
+- Do not delete previous commits.
+- Do not rewrite Git history.
+
+If an existing architectural decision conflicts with this prompt, explain the conflict and propose the smallest reasonable adjustment before implementing it.
+
+## 27. Workflow
+
+Begin in Plan mode, or provide a proposed implementation plan if the coding agent does not support a dedicated Plan mode.
+
+Before modifying files:
+
+1. Read AGENTS.md.
+2. Inspect the existing project structure.
+3. Inspect Game1.cs.
+4. Inspect Player.cs.
+5. Inspect Tuning.cs.
+6. Inspect Level.cs.
+7. Inspect Platform.cs.
+8. Inspect the existing collision implementation.
+9. Inspect Camera2D.cs.
+10. Inspect the temporary recovery implementation.
+11. Inspect the current automated tests.
+12. Inspect README.md.
+13. Inspect Git status and the latest commit.
+14. Identify the existing reusable movement and collision interfaces.
+15. Explain the proposed PatrolDrone architecture.
+16. Explain why Sentinel-01 qualifies as a simple reflex agent.
+17. Identify the agent's environmental percepts and possible actions.
+18. Explain the condition-action rules.
+19. Explain the patrol-boundary convention.
+20. Explain obstacle detection.
+21. Explain platform-edge detection.
+22. Explain how conflicting conditions will be resolved.
+23. Explain independent drone configuration.
+24. Explain player-contact detection during normal and high-speed movement.
+25. Explain drone reset behaviour.
+26. Identify appropriate drone placements in the actual level.
+27. Explain camera and rendering integration.
+28. Propose the automated testing strategy.
+29. Explain the deliberate production-value mutation procedure.
+30. List every file expected to be created or modified.
+31. Identify dependencies, risks and limitations.
+
+Wait for approval before proceeding.
+
+After approval, implement only the agreed plan.
+
+If unexpected problems require substantial changes to the existing architecture, stop and explain the issue before proceeding beyond the approved scope.
+
+## 28. Done — Acceptance criteria
+
+Phase 05 is complete only when the following conditions have been checked.
+
+### Application
+
+- The existing Crynxsoft solution remains intact.
+- The project builds successfully.
+- The MonoGame game window opens.
+- Existing player controls remain functional.
+- Escape closes the application.
+
+### Agent behaviour
+
+- Sentinel-01 exists as an independently operating drone.
+- The drone moves without player input.
+- Patrol movement is delta-time based.
+- The drone responds to its current environmental conditions.
+- The drone uses understandable condition-action rules.
+- The drone is correctly classified as a simple reflex agent.
+- The drone does not use unnecessary planning or learning systems.
+
+### Patrol mechanics
+
+- The drone moves left and right.
+- Patrol boundaries are respected.
+- Direction reversal works at both patrol endpoints.
+- The drone reacts to solid obstacles.
+- The drone detects platform edges.
+- The drone remains on supported patrol surfaces.
+- The drone does not penetrate solid geometry.
+- The drone does not become permanently stuck at a valid patrol endpoint.
+- Conflicting environmental conditions do not cause unstable behaviour.
+- Multiple drone instances operate independently.
+
+### Player contact
+
+- Player-drone overlap is detected.
+- Nearby non-overlapping objects do not trigger contact.
+- Contact works during running.
+- Contact works during jumping.
+- Contact works during supported high-speed dash movement.
+- Speed trails do not trigger contact.
+- Temporary contact feedback is visible.
+- Continuous overlap does not generate repeated contact-begin events.
+- Formal defeat and combat systems have not been implemented.
+
+### World and camera integration
+
+- Drones are placed in valid world locations.
+- Drone encounters are avoidable using existing player movement.
+- Drone graphics use world-space rendering.
+- Drone collision bounds remain independent of the camera.
+- Off-screen drones continue updating.
+- The existing camera continues following the player.
+- Screen-space indicators remain fixed on screen.
+
+### Recovery
+
+- Existing falling recovery remains functional.
+- Drones reset to their original positions.
+- Drones restore their original movement directions.
+- Contact state resets.
+- Temporary contact indicators clear.
+- Recovery does not create duplicate drones.
+- Camera recovery remains functional.
+- Existing player movement state resets correctly.
+
+### Automated testing
+
+- Production patrol tests have been implemented.
+- The primary patrol-cycle test requires actual movement.
+- The primary patrol-cycle test verifies direction reversal.
+- The primary patrol-cycle test verifies patrol boundaries.
+- Obstacle-detection tests pass.
+- Platform-edge tests pass.
+- Multiple-instance tests pass.
+- Contact-detection tests pass under documented supported conditions.
+- Drone reset tests pass.
+- Existing regression tests pass.
+
+### Mandatory failure demonstration
+
+- The correct patrol implementation has been tested.
+- One production number has been deliberately broken.
+- The selected production patrol test fails for the expected reason.
+- The original production value has been restored.
+- The restored patrol implementation passes.
+- The deliberate defect is absent from the final source code.
+- Actual passing, failing and restored test outputs have been preserved.
+
+### Documentation
+
+- README.md is updated.
+- AGENTS.md is updated where necessary.
+- Agent classification is documented.
+- Agent percepts and condition-action rules are documented.
+- Drone tuning values are centralized.
+- Temporary drone visuals are declared as placeholders.
+- Actual build and test results are reported.
+- Genuine limitations and corrections are reported.
+- No unrelated features are implemented.
+
+Run the appropriate build and test commands.
+
+If manual gameplay verification requires user involvement, provide a precise checklist and mark those checks as pending.
+
+Never claim that graphical gameplay behaviour has been verified unless the application was actually run and observed.
+
+## 29. Final implementation report
+
+After implementation, provide a structured report containing:
+
+- Summary of completed work.
+- Files created.
+- Files modified.
+- Dependencies added, if any.
+- Final drone tuning values.
+- Explanation of the PatrolDrone architecture.
+- Explanation of the simple reflex agent classification.
+- List of environmental percepts.
+- List of condition-action rules.
+- Explanation of patrol-boundary handling.
+- Explanation of obstacle detection.
+- Explanation of platform-edge detection.
+- Explanation of decision priority.
+- Explanation of multiple independent drone instances.
+- Explanation of player-contact detection.
+- Explanation of high-speed contact handling.
+- Explanation of camera integration.
+- Explanation of drone recovery and reset.
+- Final drone placements and patrol ranges.
+- Build command and actual result.
+- Test command and actual results.
+- Original passing patrol test results.
+- Deliberate mutation performed.
+- Actual failing test result and assertion.
+- Restored passing test results.
+- Existing regression test results.
+- Manual gameplay verification checklist.
+- Known bugs or limitations.
+- Remaining placeholders.
+- Genuine AI-generated mistakes or corrections, if any.
+- Deviations from the approved plan.
+- Suggested Git commit message.
+
+Suggested commit message:
+
+    feat: implement Crynxsoft Sentinel-01 reflex patrol AI
+
+Do not create the commit until the implementation has been reviewed and the necessary checks have been completed.
+
+## 30. Not now — Explicitly excluded features
+
+Do not implement:
+
+- Player attacks.
+- Combat systems.
+- Weapons.
+- Health systems.
+- Damage systems.
+- Enemy projectiles.
+- Enemy chasing.
+- Enemy pursuit.
+- Player detection cones.
+- Stealth systems.
+- Advanced pathfinding.
+- A* navigation.
+- Behaviour trees.
+- Utility-based AI.
+- Goal-based AI.
+- Machine learning.
+- Neural networks.
+- Enemy communication.
+- Coordinated enemy groups.
+- Swarm intelligence.
+- Boss encounters.
+- Drone flight simulation.
+- Drone jumping.
+- Complex enemy animation.
+- New speedster abilities.
+- Time manipulation.
+- Moving platforms.
+- Collectibles.
+- Energy systems.
+- Final victory states.
+- Final defeat states.
+- Final restart mechanics.
+- Multiple levels.
+- Procedural level generation.
+- Main menus.
+- Save systems.
+- Audio.
+- Final AI-generated artwork.
+- Advanced shaders.
+- External AI services.
+- Multiplayer.
+
+These features are reserved for later development phases or excluded from the final vertical slice.
+
+Stay strictly within Phase 05.
+
+Begin by inspecting the existing Crynxsoft implementation and presenting the proposed plan.

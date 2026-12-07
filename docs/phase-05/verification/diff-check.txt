@@ -1,0 +1,7 @@
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Core/Tuning.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Game1.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Physics/CollisionSystem.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'World/Level.cs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'checks/PlayerPhysicsChecks.cs', LF will be replaced by CRLF the next time Git touches it
