@@ -386,8 +386,22 @@ internal static class SpeedsterChecks
         float start = running.Position.X;
         Tick(running, Step, new KeyboardState(Keys.D, Keys.Space));
         Tick(stationary, Step, new KeyboardState(Keys.Space));
-        for (int i = 0; i < 120 && !running.IsGrounded; i++) Tick(running, Step, Idle);
-        for (int i = 0; i < 120 && !stationary.IsGrounded; i++) Tick(stationary, Step, Idle);
+        float FollowJump(Player player)
+        {
+            float highest = player.Position.Y;
+            for (int i = 0; i < 120 && !player.IsGrounded; i++)
+            {
+                Tick(player, Step, Idle);
+                Require(!player.WasRecoveredThisUpdate, "Jump fixture must land without recovery");
+                highest = MathF.Min(highest, player.Position.Y);
+            }
+            Require(player.IsGrounded, "Jump must actually land within the fixture duration");
+            Near(player.Position.Y, 236, "Jump lands on the original floor");
+            return 236 - highest;
+        }
+        float runningRise = FollowJump(running), stationaryRise = FollowJump(stationary);
+        Near(stationaryRise, 112, "Expected configured 60Hz jump rise", 0.1f);
+        Near(runningRise, stationaryRise, "Running momentum must not increase jump height");
         Require(running.Position.X - start > 100 && stationary.Position.X == Spawn.X, "Running jump must travel farther");
     }
 }

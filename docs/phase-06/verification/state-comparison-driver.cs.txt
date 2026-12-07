@@ -1,0 +1,53 @@
+using System.Security.Cryptography;
+using System.Text;
+using Crynxsoft.Camera;
+using Crynxsoft.Entities;
+using Crynxsoft.Effects;
+using Crynxsoft.World;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
+
+var states = new StringBuilder();
+int updates = 0, recoveries = 0;
+void Float(float value) => states.Append(BitConverter.SingleToInt32Bits(value)).Append(',');
+void Vector(Vector2 value) { Float(value.X); Float(value.Y); }
+foreach (int rate in new[] { 30, 60, 120 })
+{
+    var level = new Level();
+    var player = new Player(level.SpawnPosition, level.Platforms);
+    var camera = new Camera2D(level.Bounds, 1280, 720); camera.Reset(player.Center);
+    var trail = new SpeedTrail();
+    uint seed = 5381;
+    for (int i = 0; i < 7200; i++)
+    {
+        seed = unchecked(seed * 1664525 + 1013904223);
+        var keys = new List<Keys>();
+        int direction = (i / 80) % 4;
+        if (direction == 0) keys.Add(Keys.D);
+        if (direction == 1) keys.Add(Keys.A);
+        if (direction == 2) { keys.Add(Keys.A); keys.Add(Keys.D); }
+        if ((seed & 31) == 0 || i % 53 < 3) keys.Add(Keys.Space);
+        if ((seed & 63) == 0 || i % 71 < 2) keys.Add(Keys.LeftShift);
+        float dt = 1f / rate;
+        player.Update(dt, new KeyboardState(keys.ToArray()), level.Platforms, level.Width, level.SpawnPosition);
+        if (player.WasRecoveredThisUpdate) { level.ResetDrones(); camera.Reset(player.Center); recoveries++; }
+        else { level.UpdateDrones(dt); camera.Update(dt, player.Center, player.Velocity.X, new Vector2(32, 64)); }
+        trail.Update(dt, player);
+        Vector(player.Position); Vector(player.PreviousPosition); Vector(player.Velocity);
+        states.Append(player.IsGrounded).Append(player.IsDashing).Append(player.WasRecoveredThisUpdate);
+        states.Append(player.FacingDirection).Append(player.DashDirection).Append(player.AirDashesRemaining);
+        Float(player.DashRemainingSeconds); Float(player.CooldownRemainingSeconds);
+        Vector(camera.Position); Vector(camera.BaseFollowTarget); Float(camera.LookAhead); Float(camera.TargetLookAhead);
+        states.Append(trail.Count); for (int j = 0; j < trail.Count; j++) Float(trail.GetOpacity(j));
+        foreach (var drone in level.Drones)
+        {
+            Vector(drone.Position); Vector(drone.PreviousPosition); Vector(drone.Velocity);
+            states.Append(drone.Direction).Append((int)drone.Action).Append((int)drone.Reason);
+        }
+        states.AppendLine();
+        updates++;
+    }
+}
+Console.WriteLine($"ContactPath API present: {typeof(Player).GetProperty("ContactPath") is not null}");
+Console.WriteLine($"Compared updates: {updates}; recovery occurrences: {recoveries}; rates: 30/60/120.");
+Console.WriteLine("Gameplay state SHA256: " + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(states.ToString()))));

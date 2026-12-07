@@ -25,6 +25,10 @@ internal static class DroneContactChecks
     {
         var cases = new (string Name, Action Run)[]
         {
+            ("Reversal excursion is not lost between endpoints", ReversalExcursion),
+            ("Solid wall occludes the resolved dash path", WallOcclusion),
+            ("Moving drone stop uses the shared update clock", MovingStop),
+            ("Resolved running and falling contact at supported rates", RunningAndFalling),
             ("Player overlap begins contact", Overlap),
             ("Nearby and exact-edge touch are not contact", NoFalseContact),
             ("High-speed transient crossing", FastCrossing),
@@ -50,12 +54,101 @@ internal static class DroneContactChecks
         Console.WriteLine($"Drone contact cases: {passed} passed, {failed} failed, {skipped} not executed.");
         return failed == 0 && passed > 0 ? 0 : 1;
     }
+    private static void UpdatePlayer(DroneContactSystem system, Player player, PatrolDrone drone, float seconds) =>
+        system.Update(seconds, player, new[] { drone });
+
+    private static void ReversalExcursion()
+    {
+        var player = new Player(new Vector2(120, 236), Floor);
+        var atTurn = new Player(new Vector2(120, 236), Floor);
+        player.Update(Step, new KeyboardState(Keys.D), Floor, 1000, new Vector2(120, 236));
+        atTurn.Update(Step, new KeyboardState(Keys.D), Floor, 1000, new Vector2(120, 236));
+        var drone = Drone(x: 152.5f);
+        Vector2 start = player.Position;
+        atTurn.Update(player.Velocity.X / Tuning.DirectionChangeDeceleration,
+            new KeyboardState(Keys.A), Floor, 1000, new Vector2(120, 236));
+        player.Update(Step, new KeyboardState(Keys.A), Floor, 1000, new Vector2(120, 236));
+        drone.Update(Step, Floor);
+        Require(start.X + 32 < 152.5f && player.Position.X + 32 < 152.5f,
+            "Regression fixture must have separated update endpoints");
+        Require(atTurn.Position.X + 32 > 152.5f, "Production braking excursion must genuinely overlap");
+        var system = new DroneContactSystem(1);
+        UpdatePlayer(system, player, drone, Step);
+        Require(system.GetState(0).Began && system.GetState(0).Ended,
+            "Reversing player must report the intermediate contact despite separated endpoints");
+    }
+
+    private static void RunningAndFalling()
+    {
+        foreach (int rate in new[] { 30, 60, 120 })
+        {
+            float dt = 1f / rate;
+            var running = new Player(new Vector2(100, 236), Floor);
+            var movingDrone = Drone(x: 300, speed: 150);
+            var runningContacts = new DroneContactSystem(1);
+            bool runningHit = false;
+            for (int i = 0; i < rate; i++)
+            {
+                running.Update(dt, new KeyboardState(Keys.D), Floor, 1000, new Vector2(100, 236));
+                movingDrone.Update(dt, Floor);
+                UpdatePlayer(runningContacts, running, movingDrone, dt);
+                runningHit |= runningContacts.AnyContactBegan;
+            }
+            Require(runningHit && running.Position.X > movingDrone.Position.X + movingDrone.Width,
+                "Real accelerating/running player must cross a moving drone and report contact");
+            var falling = new Player(new Vector2(210, 100), Floor);
+            var stationary = Drone();
+            var fallingContacts = new DroneContactSystem(1);
+            bool fallingHit = false;
+            for (int i = 0; i < rate; i++)
+            {
+                falling.Update(dt, new KeyboardState(), Floor, 1000, new Vector2(210, 236));
+                stationary.Update(dt, Floor);
+                UpdatePlayer(fallingContacts, falling, stationary, dt);
+                fallingHit |= fallingContacts.AnyContactBegan;
+            }
+            Require(fallingHit && falling.IsGrounded && !falling.WasRecoveredThisUpdate,
+                "Real falling movement must contact the drone and land without recovery");
+        }
+    }
+
     private static void Overlap()
     {
         var d = Drone(); var system = new DroneContactSystem(1);
         Update(system, d, new Vector2(210, 240), new Vector2(210, 240));
         Require(system.GetState(0).Began && system.GetState(0).IsOverlapping && system.AnyContactBegan,
             "Actual gameplay overlap must begin contact");
+    }
+
+    private static void WallOcclusion()
+    {
+        var solids = new[] { Floor[0], new Platform(new Rectangle(200, 100, 8, 200)) };
+        var player = new Player(new Vector2(120, 236), solids);
+        var drone = new PatrolDrone(new Vector2(260, 260), 1, 240, 700, solids, 1000, 0);
+        player.Update(0.16f, new KeyboardState(Keys.LeftShift), solids, 1000, new Vector2(120, 236));
+        drone.Update(0.16f, solids);
+        Require(player.Position.X == 168 && !player.IsDashing, "Actual dash must stop at the solid wall");
+        var system = new DroneContactSystem(1);
+        UpdatePlayer(system, player, drone, 0.16f);
+        Require(!system.HasContactThisUpdate, "Resolved path must never contact a drone behind the blocking wall");
+        for (float time = 0f; time <= 0.16f; time += 0.001f)
+            Require(player.ContactPath.PositionAt(time).X <= 168, "Trace must contain resolved positions, not intended penetration");
+    }
+
+    private static void MovingStop()
+    {
+        var player = new Player(new Vector2(257, 236), Floor);
+        var drone = new PatrolDrone(new Vector2(200, 260), 1, 100, 210, Floor, 1000);
+        player.Update(0.2f, new KeyboardState(Keys.Space), Floor, 1000, new Vector2(257, 236));
+        drone.Update(0.2f, Floor);
+        Require(drone.Position.X == 210 && drone.Direction == -1, "Drone must reach its limit early and hold");
+        Require(!DroneContactSystem.HasContact(player.PreviousPosition, player.Position, PlayerSize,
+            drone.PreviousPosition, drone.Position, new Vector2(48, 40)),
+            "Fixture must distinguish actual early arrival from one whole-update endpoint line");
+        var system = new DroneContactSystem(1);
+        UpdatePlayer(system, player, drone, 0.2f);
+        Require(system.GetState(0).Began && system.GetState(0).Ended,
+            "Early drone arrival must contact the jumping player before vertical separation");
     }
     private static void NoFalseContact()
     {
@@ -108,7 +201,7 @@ internal static class DroneContactChecks
         Require(!DroneContactSystem.Overlaps(p.Position, PlayerSize, d.Position, new Vector2(48, 40)),
             "Dash fixture must finish beyond drone");
         var system = new DroneContactSystem(1);
-        Update(system, d, p.PreviousPosition, p.Position, 0.16f);
+        UpdatePlayer(system, p, d, 0.16f);
         Require(system.HasContactThisUpdate && system.GetState(0).Began, "Actual dash must not bypass contact");
     }
     private static void EventStability()
@@ -172,6 +265,8 @@ internal static class DroneContactChecks
             "Recovery must not sweep contacts across the spawn teleport");
         Require(trail.Count == 0 && camera.LookAhead == 0 && p.Position == level.SpawnPosition,
             "Player, trails and camera recover together");
+        Require(p.ContactPath.Count == 1 && p.ContactPath.PositionAt(0f) == level.SpawnPosition
+            && p.ContactPath.PositionAt(Step) == level.SpawnPosition, "Recovery clears the previous contact path");
         for (int i = 0; i < 3; i++) Require(ReferenceEquals(identities[i], level.Drones[i])
             && level.Drones[i].Position == Tuning.DroneSpawns[i].Position, "Recovery preserves and resets original drones");
     }
@@ -189,7 +284,7 @@ internal static class DroneContactChecks
             player.Update(Step, frame == 0 ? new KeyboardState(Keys.D, Keys.Space)
                 : new KeyboardState(Keys.D), level.Platforms, level.Width, level.SpawnPosition);
             drone.Update(Step, level.Platforms);
-            system.Update(Step, player.PreviousPosition, player.Position, PlayerSize, drones);
+            system.Update(Step, player, drones);
             Require(!system.HasContactThisUpdate && !player.WasRecoveredThisUpdate,
                 "Elevated jumping route must avoid contact and recovery");
             if (frame > 0 && player.IsGrounded)
@@ -218,7 +313,7 @@ internal static class DroneContactChecks
             {
                 p.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
                 drone.Update(Step, level.Platforms);
-                system.Update(Step, p.PreviousPosition, p.Position, PlayerSize, drones);
+                system.Update(Step, p, drones);
                 Require(!system.HasContactThisUpdate && !p.WasRecoveredThisUpdate, "Avoidance route must not touch or recover");
             }
             for (int i = 0; i < 18; i++) Tick(new KeyboardState(Keys.D));

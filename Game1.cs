@@ -86,8 +86,7 @@ public sealed class Game1 : Game
         else
         {
             _level.UpdateDrones((float)gameTime.ElapsedGameTime.TotalSeconds);
-            _droneContacts.Update((float)gameTime.ElapsedGameTime.TotalSeconds,
-                _player.PreviousPosition, _player.Position, new Vector2(_player.Width, _player.Height), _level.Drones);
+            _droneContacts.Update((float)gameTime.ElapsedGameTime.TotalSeconds, _player, _level.Drones);
         }
         if (_player.WasRecoveredThisUpdate) _camera.Reset(_player.Center);
         else _camera.Update((float)gameTime.ElapsedGameTime.TotalSeconds, _player.Center,

@@ -1,0 +1,1661 @@
+# CRYNXSOFT — Phase 06: Automated Testing, Critical Evaluation and AI Corrections
+
+## 1. Goal
+
+Conduct a comprehensive technical audit of the existing Crynxsoft implementation developed during Phases 01–05.
+
+Evaluate the reliability, correctness, maintainability and integration of all existing gameplay systems.
+
+Identify genuine implementation defects, insufficient automated tests, inconsistent behaviour, architectural weaknesses and unnecessary complexity.
+
+Correct confirmed problems using the smallest reasonable changes.
+
+Strengthen automated testing so that tests exercise actual production gameplay behaviour rather than duplicated calculations or superficial assertions.
+
+Verify that the Sentinel-01 reflex agent satisfies the assignment's requirement for an automated test that fails when a production number is deliberately changed.
+
+Preserve all intended gameplay functionality.
+
+Do not introduce new gameplay mechanics during this phase.
+
+Prioritize reliability, critical evaluation, transparent documentation and code that a game development student can understand and explain.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing local Git repository
+- Development stage: Phases 01–05 completed.
+
+The existing project should contain:
+
+- A functioning MonoGame application.
+- Player movement and jumping.
+- Multiple solid platforms.
+- Horizontal and vertical collision resolution.
+- Grounded-state detection.
+- Progressive acceleration.
+- Ground and airborne deceleration.
+- Directional braking.
+- Momentum-based jumping.
+- Horizontal dash abilities.
+- Dash cooldown.
+- Airborne dash restrictions.
+- High-speed collision handling.
+- Temporary speed trails and afterimages.
+- An expanded side-scrolling world.
+- Smooth camera tracking.
+- Camera dead zones.
+- Velocity-based camera lookahead.
+- World boundaries.
+- World-space and screen-space rendering passes.
+- Sentinel-01 reflex-based patrol drones.
+- Patrol-boundary detection.
+- Obstacle detection.
+- Platform-edge detection.
+- Player-drone contact detection.
+- Multiple independent drone instances.
+- Temporary falling recovery.
+- Centralized gameplay constants.
+- README.md.
+- AGENTS.md.
+- Existing automated tests.
+
+Inspect the actual implementation before making changes.
+
+Do not assume the previous development prompts were implemented exactly as written.
+
+Read AGENTS.md and follow its instructions.
+
+Do not recreate the project, replace the solution or unnecessarily rewrite working systems.
+
+## 3. Assignment context
+
+Crynxsoft is being developed as an individual game development assignment focused on demonstrating effective collaboration with AI tools.
+
+The assessment prioritizes:
+
+- A functioning playable vertical slice.
+- Meaningful interaction with coding agents.
+- Clear and specific development prompts.
+- Genuine iteration.
+- Critical evaluation of AI-generated outputs.
+- Automated testing.
+- Honest documentation.
+- The ability to explain implemented systems.
+
+The assignment specifically requires:
+
+- At least one gameplay system developed with a coding agent.
+- Identification and justification of its agent type.
+- At least one automated test for that system.
+- Demonstration that the test fails when a production number is deliberately broken.
+- At least five coding prompts with corresponding Git commits.
+- At least one genuine correction or rejection of AI-generated output.
+
+Phase 06 must strengthen the technical and documentary evidence supporting these requirements.
+
+Do not fabricate an AI mistake, test failure, prompt, commit or correction to satisfy an assessment criterion.
+
+A deliberate mutation used to verify a test is not automatically evidence of an original AI mistake.
+
+Clearly distinguish intentional testing experiments from genuine implementation defects.
+
+## 4. Audit principles
+
+Follow these principles throughout Phase 06:
+
+1. Inspect before modifying.
+2. Establish a baseline before correcting problems.
+3. Reproduce suspected defects.
+4. Distinguish confirmed defects from hypothetical risks.
+5. Prioritize gameplay-critical problems.
+6. Prefer small and understandable corrections.
+7. Test actual production code.
+8. Preserve existing functionality.
+9. Avoid unnecessary architectural changes.
+10. Record actual results.
+11. Explain the reason for every correction.
+12. Never hide unsuccessful verification.
+
+Do not rewrite a working system simply because an alternative implementation exists.
+
+Do not introduce additional design patterns without a demonstrated need.
+
+Do not attempt to maximize test count or code coverage at the expense of meaningful verification.
+
+## 5. Initial project audit
+
+Before changing any production code, inspect:
+
+- Solution files.
+- Project files.
+- Target framework configuration.
+- MonoGame dependencies.
+- Program.cs.
+- Game1.cs.
+- Tuning.cs.
+- Player.cs.
+- Platform.cs.
+- Level.cs.
+- CollisionSystem.cs, or its equivalent.
+- Camera2D.cs.
+- SpeedTrail.cs, or its equivalent.
+- PatrolDrone.cs.
+- Player-contact detection.
+- Temporary recovery logic.
+- Existing test projects.
+- Existing test files.
+- README.md.
+- AGENTS.md.
+- .gitignore.
+- Current Git status.
+- Recent Git commit history.
+
+Adapt the audit to the actual project structure.
+
+Identify:
+
+- Implemented systems.
+- Existing automated tests.
+- Missing important tests.
+- Potential gameplay defects.
+- Confirmed gameplay defects.
+- Duplicated logic.
+- Hardcoded gameplay values.
+- Unnecessary dependencies.
+- Rendering and simulation coupling.
+- Documentation inconsistencies.
+- Known placeholders.
+- Uncommitted changes.
+
+Do not delete or overwrite existing user changes.
+
+If the working tree already contains changes, report them and preserve them.
+
+## 6. Baseline verification
+
+Establish the current technical baseline before making corrections.
+
+Run the appropriate commands from the solution root.
+
+Suggested commands:
+
+    dotnet --info
+    dotnet restore
+    dotnet build
+    dotnet test
+    git status --short
+    git log -10 --oneline
+
+Adapt the commands to the actual solution configuration.
+
+Record:
+
+- Installed .NET SDK version.
+- Target framework.
+- MonoGame package version.
+- Build success or failure.
+- Compilation errors.
+- Compilation warnings.
+- Test projects discovered.
+- Total tests executed.
+- Tests passed.
+- Tests failed.
+- Tests skipped.
+- Existing uncommitted changes.
+
+Do not suppress warnings or failing tests.
+
+Do not treat a successful build as proof that gameplay works.
+
+Do not treat a passing test suite as proof that every gameplay system is correct.
+
+If the initial build or tests fail, investigate the cause before making unrelated changes.
+
+## 7. Issue classification
+
+Classify every identified issue according to its actual impact.
+
+### Critical
+
+Problems that prevent the game from running or make essential gameplay impossible.
+
+Examples:
+
+- Compilation failures.
+- Application crashes.
+- Player movement becoming unusable.
+- Recovery failing completely.
+- Player passing through essential solid geometry.
+- Invalid simulation states that prevent continued gameplay.
+
+### High
+
+Problems that significantly compromise intended gameplay or assessment requirements.
+
+Examples:
+
+- Dash cooldown not functioning.
+- Incorrect airborne dash restrictions.
+- Patrol drones failing to reverse direction.
+- High-speed player-drone contact being missed.
+- Camera preventing the player from seeing essential gameplay.
+- Automated patrol tests that pass despite a broken production patrol value.
+
+### Medium
+
+Problems that affect consistency, maintainability or secondary functionality.
+
+Examples:
+
+- Inconsistent grounded-state detection.
+- Incorrect speed-trail cleanup.
+- Camera jitter under specific conditions.
+- Duplicated movement calculations.
+- Poorly structured or insufficiently descriptive tests.
+
+### Low
+
+Minor improvements that do not significantly affect gameplay.
+
+Examples:
+
+- Unused imports.
+- Outdated comments.
+- Inconsistent naming.
+- Minor documentation formatting problems.
+
+Prioritize critical and high-severity issues.
+
+Address medium-severity issues when the corrections are small and relevant.
+
+Do not spend excessive time on low-severity cosmetic improvements.
+
+## 8. Player movement audit
+
+Evaluate the actual production player controller.
+
+Verify:
+
+- Horizontal movement input.
+- Progressive acceleration.
+- Maximum running speed.
+- Ground deceleration.
+- Airborne deceleration.
+- Directional braking.
+- Opposite input handling.
+- Facing direction.
+- Floating-point position precision.
+- Delta-time-based movement.
+- Horizontal world boundaries.
+
+Investigate the following potential problems:
+
+- Velocity exceeding its configured maximum.
+- Instantaneous full-speed reversal.
+- Unintended movement when both directions are pressed.
+- Velocity overshooting zero during braking.
+- Inconsistent behaviour at different update-step durations.
+- Invalid positions after world-boundary contact.
+- Movement state becoming inconsistent after recovery.
+
+Do not alter established movement tuning without a demonstrated gameplay or technical reason.
+
+If the existing implementation behaves correctly, preserve it.
+
+## 9. Jumping and grounded-state audit
+
+Evaluate jumping, gravity and grounded-state behaviour.
+
+Verify:
+
+- Jumping is possible when grounded.
+- Jumping is unavailable when airborne.
+- Holding Space does not produce repeated jumps.
+- Double jumping remains disabled.
+- Gravity affects airborne movement.
+- Falling velocity is limited correctly.
+- Horizontal momentum carries into jumps.
+- Running jumps travel farther than stationary jumps under equivalent conditions.
+- Landing restores the grounded state.
+- Walking off a platform removes the grounded state.
+- Ceiling collisions do not restore jumping ability.
+- Side collisions do not incorrectly establish grounded status.
+
+Investigate edge cases:
+
+- Jumping immediately after landing.
+- Walking off a platform while holding jump.
+- Standing exactly on a platform boundary.
+- Standing across adjoining platforms.
+- Landing close to a platform corner.
+- Reversing direction during a jump.
+- Falling while horizontal input is neutral.
+
+Verify that automated tests exercise real production movement and collision logic.
+
+Do not introduce coyote time, jump buffering or additional jumping abilities.
+
+## 10. Collision-system audit
+
+Evaluate the collision system developed during Phase 02 and extended during subsequent phases.
+
+Verify:
+
+- Horizontal collision resolution.
+- Vertical collision resolution.
+- Landing.
+- Ceiling collisions.
+- Solid wall collisions.
+- Platform-edge behaviour.
+- Collision stability.
+- Floating-point movement precision.
+- World boundary handling.
+- Large-displacement movement.
+
+Investigate potential collision defects:
+
+- Tunnelling through thin obstacles.
+- Penetration into solid platforms.
+- Incorrect collision resolution order.
+- Snapping onto unrelated surfaces.
+- Grounded-state flickering.
+- Collision detection depending on camera position.
+- Loss of fractional movement precision.
+- Incorrect behaviour when two platforms can block the same movement.
+
+Test representative supported movement speeds:
+
+- Ordinary running speed.
+- Maximum configured running speed.
+- Maximum configured dash speed.
+
+Use the actual tuning values from the repository.
+
+Do not assume that the previously proposed values were implemented unchanged.
+
+Where appropriate, test several supported update-step durations.
+
+Do not claim arbitrary-speed or arbitrary-delta-time support beyond the actual simulation contract.
+
+Avoid rewriting the existing collision architecture unless a confirmed defect requires it.
+
+## 11. Dash-system audit
+
+Evaluate the speedster dash mechanics introduced during Phase 03.
+
+Verify:
+
+- New-press dash activation.
+- Correct dash direction.
+- Dash speed.
+- Dash duration.
+- Gravity suspension during active dash, if implemented.
+- Ordinary movement suspension during active dash.
+- Dash completion.
+- Dash exit velocity.
+- Dash cooldown.
+- Held-key restrictions.
+- Airborne dash allowance.
+- Landing-based allowance restoration.
+- Obstacle interruption.
+- World-boundary interruption.
+- Recovery resets.
+
+Investigate edge cases:
+
+- Pressing dash and jump during the same update.
+- Pressing dash while both movement directions are held.
+- Reversing direction during an active dash.
+- Holding Shift beyond the cooldown period.
+- Pressing dash shortly before cooldown completion.
+- Dashing off a platform edge.
+- Attempting a second airborne dash.
+- Colliding with a thin obstacle during a dash.
+- Recovering while a dash is active.
+- Crossing the end of the dash duration within a simulation update.
+
+Verify that timers cannot become invalid or remain permanently active.
+
+Verify that active dash movement always uses the existing collision architecture.
+
+Do not introduce additional dash abilities or change the intended dash design without approval.
+
+## 12. Camera-system audit
+
+Evaluate the Phase 04 camera implementation.
+
+Verify:
+
+- Horizontal player tracking.
+- Vertical player tracking.
+- Camera smoothing.
+- Horizontal dead zone.
+- Vertical dead zone.
+- Velocity-based lookahead.
+- Maximum lookahead limits.
+- Direction-change behaviour.
+- World boundary clamping.
+- Player visibility safeguards.
+- Immediate camera recovery.
+- World-to-screen coordinate conversion.
+- Screen-to-world coordinate conversion.
+- Separation between world-space and screen-space rendering.
+
+Investigate potential camera defects:
+
+- Camera jitter while standing still.
+- Camera drift without meaningful player movement.
+- Camera movement affecting gameplay physics.
+- Player disappearance during ordinary high-speed movement.
+- Incorrect framing after dash interruption.
+- Lookahead exceeding its configured maximum.
+- Camera movement outside the world.
+- Invalid clamp ranges when the world is smaller than the viewport.
+- Double application of camera transformations.
+- Incorrect speed-trail alignment.
+- Screen-space indicators moving with the world.
+- Delayed camera recovery after player respawning.
+
+Do not introduce zoom, rotation, camera shaking or cinematic camera systems.
+
+Preserve the existing camera architecture when its behaviour is correct.
+
+## 13. Sentinel-01 reflex-agent audit
+
+Evaluate the autonomous enemy system introduced during Phase 05.
+
+Sentinel-01 must remain a simple reflex agent.
+
+Its behaviour should depend on current environmental percepts and predefined condition-action rules.
+
+Verify:
+
+- Autonomous movement.
+- Delta-time-based patrol movement.
+- Positive configured patrol speed.
+- Leftward movement.
+- Rightward movement.
+- Patrol-boundary detection.
+- Direction reversal at both endpoints.
+- Solid-obstacle detection.
+- Platform-edge detection.
+- Supported patrol movement.
+- Predictable decision priority.
+- Independent drone instances.
+- Drone reset behaviour.
+- Camera-independent simulation.
+
+Investigate potential defects:
+
+- Drone becoming permanently stuck at a patrol endpoint.
+- Drone exceeding its configured patrol limits.
+- Drone falling from its supporting platform.
+- Drone penetrating obstacles.
+- Incorrectly detecting its supporting platform as a wall.
+- Repeated direction toggling.
+- Invalid behaviour when both directions are blocked.
+- Shared mutable state between drone instances.
+- Off-screen drones incorrectly stopping their simulation.
+- Duplicate drones appearing after recovery.
+- Incorrect initial direction after reset.
+- Invalid behaviour with zero-length patrol ranges.
+- Invalid behaviour with zero movement speed.
+
+Verify that the implementation genuinely matches its documented simple reflex-agent classification.
+
+Do not introduce planning, learning, chasing, pathfinding or advanced enemy behaviour.
+
+## 14. Player-drone contact audit
+
+Evaluate the existing player-contact detection architecture.
+
+Verify that player-drone contact is detected during:
+
+- Ordinary movement.
+- Jumping.
+- Falling.
+- Maximum normal running speed.
+- Active dash movement.
+
+Verify that contact is not incorrectly detected through:
+
+- Speed trails.
+- Afterimages.
+- Decorative drone graphics.
+- Camera transformations.
+- Non-overlapping nearby objects.
+
+Investigate high-speed contact detection carefully.
+
+A player may cross an enemy's collision bounds during a simulation update without overlapping it at the final position.
+
+Verify that the production implementation handles this case under its documented supported movement conditions.
+
+If movement-path or swept collision checks are used, verify that:
+
+- Previous and current positions are recorded correctly.
+- Movement direction is handled correctly.
+- Movement of both entities is considered where required.
+- The implementation does not falsely detect contact behind solid obstacles.
+- Intermediate contact is not lost when the final positions no longer overlap.
+
+Verify contact-event stability:
+
+- Contact beginning.
+- Contact continuing.
+- Contact ending.
+- Contact state clearing after recovery.
+
+Correct confirmed contact defects using the existing collision architecture where practical.
+
+Do not introduce the formal defeat state yet.
+
+Phase 07 will consume the reliable contact result and implement the final gameplay consequences.
+
+## 15. Recovery and reset audit
+
+Evaluate the existing temporary falling-recovery mechanism.
+
+When recovery occurs, verify that the following return to their intended initial conditions:
+
+### Player
+
+- Position.
+- Horizontal velocity.
+- Vertical velocity.
+- Grounded state.
+- Facing direction.
+- Dash state.
+- Dash duration.
+- Dash cooldown.
+- Airborne dash allowance.
+
+### Camera
+
+- Camera position.
+- Camera follow target.
+- Current lookahead.
+- Target lookahead.
+- World boundary clamping.
+
+### Drones
+
+- Spawn positions.
+- Initial movement directions.
+- Patrol configurations.
+- Contact tracking.
+
+### Visual effects
+
+- Existing speed trails.
+- Afterimages.
+- Temporary contact indicators.
+
+Verify that repeated recovery:
+
+- Does not create duplicate entities.
+- Does not accumulate graphics resources.
+- Does not preserve stale contact events.
+- Does not leave the camera in its previous distant location.
+- Does not produce inconsistent player movement.
+
+Prepare the reset architecture for future reuse by the Phase 07 restart mechanism.
+
+Do not implement the formal restart key or defeat screen during this phase.
+
+## 16. Automated-test quality audit
+
+Inspect all existing automated tests.
+
+Evaluate each test according to its actual effectiveness.
+
+A meaningful test should:
+
+- Exercise production code.
+- Establish a known initial state.
+- Provide controlled inputs.
+- Simulate relevant behaviour.
+- Assert an independently meaningful expected outcome.
+- Fail when the tested behaviour is broken.
+- Remain deterministic.
+- Remain understandable.
+
+Identify weak tests that:
+
+- Duplicate production calculations.
+- Only assert that no exception occurred.
+- Only assert that an object exists.
+- Check boundaries without verifying actual movement.
+- Derive every expected result from the production constant being tested.
+- Test mock implementations instead of real gameplay logic.
+- Depend on physical keyboard input.
+- Require a graphics window unnecessarily.
+- Depend on real-world timing.
+- Depend on execution order.
+- Use unexplained tolerances.
+- Pass regardless of the relevant gameplay behaviour.
+
+Do not remove an existing test solely because it fails.
+
+Investigate whether the failure indicates:
+
+- A production defect.
+- An incorrect test expectation.
+- An invalid fixture.
+- A configuration problem.
+- A previously undocumented gameplay change.
+
+Explain the distinction before correcting the relevant code or test.
+
+## 17. Test architecture
+
+Reuse the existing automated test project and framework.
+
+Where appropriate, organize tests according to the actual production systems:
+
+    Crynxsoft.Tests/
+        PlayerMovementTests.cs
+        PlayerJumpTests.cs
+        CollisionSystemTests.cs
+        DashTests.cs
+        CameraTests.cs
+        PatrolDroneTests.cs
+        PlayerDroneContactTests.cs
+        RecoveryTests.cs
+
+The proposed structure is a guideline.
+
+Do not reorganize an already understandable test project unnecessarily.
+
+Use existing naming conventions.
+
+Prefer descriptive test names.
+
+Example:
+
+    PatrolDrone_ReversesAtBothBoundaries_WithoutLeavingPatrolRange
+
+Tests should follow a clear arrangement:
+
+- Arrange.
+- Act.
+- Assert.
+
+Avoid unnecessary test frameworks, mocking libraries or infrastructure.
+
+If no functional test project exists, propose the smallest compatible test setup and obtain approval before adding dependencies.
+
+Keep gameplay simulation tests independent of graphics resources wherever possible.
+
+## 18. Priority regression tests
+
+Identify missing or ineffective tests using the audit findings.
+
+Prioritize the following production behaviours:
+
+### Player movement
+
+- Player accelerates from rest.
+- Maximum running speed is respected.
+- Ground deceleration stops the player.
+- Direction reversal is controlled.
+
+### Jumping
+
+- Valid grounded jumps activate.
+- Airborne jumps are rejected.
+- Landing restores grounded status.
+- Walking off a platform causes falling.
+
+### Collision
+
+- Falling onto a platform resolves correctly.
+- Horizontal movement stops at solid obstacles.
+- Ceiling collision cancels upward movement.
+- High-speed movement cannot tunnel through supported solid geometry.
+
+### Dash
+
+- Dash activates with a valid new input.
+- Dash expires after its intended duration.
+- Cooldown prevents immediate reuse.
+- Airborne dash restrictions are enforced.
+- Obstacle collision cancels dash.
+- Recovery resets dash state.
+
+### Camera
+
+- Tracking responds to player movement.
+- Lookahead respects maximum limits.
+- World boundaries are respected.
+- Coordinate conversion is correct.
+- Camera recovery is immediate.
+
+### Sentinel-01
+
+- Drone moves autonomously.
+- Drone reaches both patrol boundaries.
+- Drone reverses at both boundaries.
+- Drone remains supported.
+- Drone reacts to obstacles.
+- Drone instances remain independent.
+
+### Player contact
+
+- Overlapping collision bounds trigger contact.
+- Nearby non-overlapping objects do not trigger contact.
+- Supported high-speed movement detects intermediate contact.
+- Contact tracking resets correctly.
+
+### Recovery
+
+- Player state resets.
+- Drone state resets.
+- Camera state resets.
+- Temporary effects are cleared.
+
+Do not introduce redundant tests merely to increase the total number.
+
+Prioritize the quality of assertions and the importance of the behaviour being tested.
+
+## 19. Mandatory agent-system test
+
+This section directly addresses the assignment's requirement for an automated test that fails when a production number is deliberately changed.
+
+The required agent system is Sentinel-01.
+
+Inspect the existing production patrol-cycle test from Phase 05.
+
+Determine whether it actually verifies:
+
+1. The drone moves away from its starting position.
+2. The drone reaches or approaches the right patrol endpoint.
+3. The drone reverses direction.
+4. The drone travels toward the left endpoint.
+5. The drone reaches or approaches the left endpoint.
+6. The drone reverses direction again.
+7. The drone remains within its permitted patrol boundaries.
+
+The test must use the actual production patrol implementation.
+
+It must exercise the production default patrol-speed configuration.
+
+Do not override the production speed with an independent test-only value if the mutation is intended to change the production default.
+
+Use a fixed, finite simulation duration and a suitable deterministic update step.
+
+The duration must allow the correctly configured drone to complete the expected patrol cycle.
+
+Do not calculate the test duration by dividing by a production speed that may be deliberately set to zero.
+
+A stationary drone must fail the test.
+
+A test that only verifies patrol boundaries is insufficient because a stationary drone would still satisfy that assertion.
+
+If the existing test already meets these requirements, preserve it.
+
+If the existing test is inadequate, document its weakness and propose the smallest meaningful correction.
+
+## 20. Mandatory green-red-green verification
+
+Perform or verify the actual production-value mutation experiment.
+
+Recommended production value:
+
+    DronePatrolSpeed
+
+Recommended deliberate mutation:
+
+    DronePatrolSpeed = 0
+
+Use the actual constant or configuration property from the repository.
+
+Do not assume its original value is 150 if the actual implementation uses a different value.
+
+### Stage A — Green
+
+Run the selected patrol test against the correct production implementation.
+
+Record:
+
+- Original production value.
+- Test name.
+- Command executed.
+- Actual result.
+- Relevant test output.
+
+The test must pass before introducing the mutation.
+
+### Stage B — Red
+
+Temporarily change only the selected production patrol-speed value to zero.
+
+Rebuild and run the selected production patrol test.
+
+Record:
+
+- Deliberately changed value.
+- Command executed.
+- Actual result.
+- Actual assertion failure.
+- Explanation of why the test failed.
+
+The failure should demonstrate that the drone no longer performs its required patrol behaviour.
+
+A compilation error, unrelated exception or invalid test fixture does not establish a meaningful behavioural test failure.
+
+### Stage C — Green
+
+Restore the exact original production value.
+
+Rebuild and rerun the selected test.
+
+Record:
+
+- Restored production value.
+- Command executed.
+- Actual result.
+
+Then run the complete automated test suite.
+
+Verify that no deliberate mutation remains.
+
+### If the test unexpectedly passes
+
+Do not claim that the experiment succeeded.
+
+Instead:
+
+- Record the actual unexpected passing result.
+- Inspect the test's assertions and fixture.
+- Determine why the stationary drone was accepted.
+- Explain the weakness.
+- Propose a corrected test.
+- Preserve the original finding as genuine critical-evaluation evidence.
+- Rerun the green-red-green sequence after the correction is approved.
+
+If a separate correction prompt is required, preserve it as a new chronological prompt-log entry with its corresponding commit.
+
+Do not manufacture this failure if the existing test already works correctly.
+
+## 21. Additional mutation checks
+
+Where useful, verify the effectiveness of selected existing gameplay tests through small temporary production-value mutations.
+
+Possible candidates:
+
+### Dash cooldown
+
+Temporarily change the production cooldown to zero.
+
+Expected result:
+
+A test requiring immediate dash reuse to be rejected should fail.
+
+### Player gravity
+
+Temporarily change the production gravity value to zero.
+
+Expected result:
+
+A test requiring an airborne player to fall under gravity should fail.
+
+### Maximum camera position
+
+Temporarily introduce an incorrect boundary offset.
+
+Expected result:
+
+A test requiring the camera to stop at the correct world boundary should fail.
+
+### Collision landing response
+
+Temporarily introduce a small incorrect landing-position offset.
+
+Expected result:
+
+A test requiring correct alignment with the platform surface should fail.
+
+These additional mutation checks are optional.
+
+Prioritize the mandatory Sentinel-01 agent test.
+
+Do not conduct unnecessary mutation experiments that significantly increase development time.
+
+For every experiment:
+
+- Record the original value or calculation.
+- Run the correct implementation first.
+- Introduce one controlled mutation.
+- Record the actual result.
+- Restore the implementation.
+- Verify restoration.
+- Rerun the relevant tests.
+
+Never leave deliberate defects in the final implementation.
+
+## 22. Genuine AI correction workflow
+
+When a genuine implementation mistake or inadequate AI-generated test is discovered, use the following process.
+
+### Step 1 — Identify
+
+Describe the actual problem.
+
+Reference the relevant file, class or method.
+
+### Step 2 — Reproduce
+
+Provide a reproducible scenario or automated test demonstrating the problem.
+
+Record the observed result.
+
+### Step 3 — Explain
+
+Identify why the existing implementation behaves incorrectly.
+
+Distinguish confirmed causes from assumptions.
+
+### Step 4 — Propose
+
+Present the smallest reasonable correction.
+
+Explain which files would change and why.
+
+### Step 5 — Record
+
+Before applying a correction that requires a new coding-agent prompt, preserve the complete correction prompt in the chronological coding log.
+
+The correction prompt should contain:
+
+- Goal.
+- Context.
+- Constraints.
+- Done.
+- Not now.
+
+### Step 6 — Correct
+
+Apply the approved correction.
+
+Do not introduce unrelated features.
+
+### Step 7 — Verify
+
+Run the targeted test.
+
+Run relevant regression tests.
+
+Confirm that the original problem no longer occurs.
+
+### Step 8 — Document
+
+Record:
+
+- Original AI output.
+- What was wrong.
+- How the problem was detected.
+- Why the correction was necessary.
+- Exact correction prompt, if applicable.
+- Files changed.
+- Actual test results.
+- Corresponding Git commit.
+
+Do not claim that a defect originated from AI unless that origin is known.
+
+Do not invent a rejection, mistake or correction to satisfy the assignment.
+
+If no genuine defect is found, report that honestly and preserve evidence of the review.
+
+## 23. Code-quality audit
+
+Inspect the existing implementation for maintainability and clarity.
+
+Evaluate:
+
+- Descriptive naming.
+- Class responsibilities.
+- Method responsibilities.
+- Duplication.
+- Unused code.
+- Unused imports.
+- Hardcoded gameplay values.
+- Excessively long methods.
+- Unnecessary inheritance.
+- Unnecessary abstractions.
+- Rendering and physics coupling.
+- Mutable shared state.
+- Resource ownership.
+- Resource disposal.
+- Input handling.
+- Error handling.
+- Comments and documentation.
+
+Make changes only when they provide a clear benefit.
+
+Avoid broad formatting changes that obscure meaningful Git differences.
+
+Do not rename entire systems without justification.
+
+Do not introduce enterprise-style architecture into a small student game.
+
+Preserve code that the user can reasonably explain during the final presentation.
+
+## 24. Performance and resource audit
+
+Inspect frequently executed gameplay and rendering code.
+
+Check for:
+
+- Unnecessary per-frame allocations.
+- Repeated Texture2D creation.
+- Unbounded afterimage collections.
+- Duplicate entity creation.
+- Repeated level initialization.
+- Unnecessary full-world geometry scans.
+- Unbounded movement or reversal loops.
+- Graphics resources that are never disposed.
+- Debugging code that unnecessarily affects normal gameplay.
+
+Correct confirmed resource-management problems where practical.
+
+Do not introduce premature optimization.
+
+Do not introduce multithreading, advanced spatial partitioning, object pooling frameworks or complex optimization architecture without a demonstrated need.
+
+Do not claim a performance improvement unless it has actually been measured.
+
+Record observations separately from measured results.
+
+## 25. Manual gameplay verification
+
+Prepare a practical manual verification checklist.
+
+If the development environment can launch and observe the game, perform the available checks.
+
+Otherwise, provide the checklist for the user to complete in Rider.
+
+### Basic functionality
+
+- Launch Crynxsoft.
+- Verify the game window opens.
+- Move left and right.
+- Jump.
+- Exit the game.
+
+### Speedster movement
+
+- Accelerate along an unobstructed corridor.
+- Release movement input.
+- Reverse direction at high speed.
+- Perform stationary and running jumps.
+- Perform grounded and airborne dashes.
+- Attempt to dash during cooldown.
+- Attempt repeated airborne dashes.
+
+### Collision physics
+
+- Jump onto elevated platforms.
+- Walk off platform edges.
+- Jump into platform undersides.
+- Run into solid walls.
+- Dash into solid obstacles.
+- Fall through a gap.
+
+### Camera
+
+- Move through the expanded world.
+- Observe camera tracking.
+- Reverse direction.
+- Dash at high speed.
+- Navigate elevated platforms.
+- Approach world boundaries.
+- Trigger falling recovery.
+
+### Sentinel-01
+
+- Observe autonomous patrol movement.
+- Observe reversal at both endpoints.
+- Observe platform-edge behaviour.
+- Approach multiple drones.
+- Verify independent patrol behaviour.
+- Contact a drone while walking.
+- Contact a drone while dashing.
+- Observe temporary contact feedback.
+- Trigger recovery and verify drone reset behaviour.
+
+### Visual effects
+
+- Observe speed trails during running.
+- Observe dash afterimages.
+- Verify effects expire.
+- Verify recovery clears temporary effects.
+- Verify screen-space indicators remain fixed.
+
+Record the actual outcome of every performed check.
+
+Use the following statuses:
+
+- Passed.
+- Failed.
+- Partial.
+- Not executed.
+
+Never claim that graphical gameplay behaviour was verified unless the game was actually run and observed.
+
+## 26. Documentation and technical audit report
+
+Create a concise technical audit document if useful.
+
+Recommended location:
+
+    Documentation/Phase06_Technical_Audit.md
+
+Do not create duplicate reports if equivalent documentation already exists.
+
+The report should contain:
+
+### Baseline
+
+- Initial build result.
+- Initial test result.
+- Initial repository status.
+- Development environment.
+
+### Findings
+
+For each genuine issue:
+
+- Issue identifier.
+- Relevant subsystem.
+- Severity.
+- File or method.
+- Expected behaviour.
+- Observed behaviour.
+- Reproduction procedure.
+- Confirmed cause, if known.
+- Proposed correction.
+- Verification status.
+
+### Corrections
+
+- Changes actually implemented.
+- Files modified.
+- Reason for each correction.
+- Relevant test results.
+- Remaining limitations.
+
+### Agent-system verification
+
+- Agent name: Sentinel-01.
+- Agent type: Simple reflex agent.
+- Explanation of agent classification.
+- Production patrol test name.
+- Original production value.
+- Deliberate mutation.
+- Actual original passing result.
+- Actual failing result.
+- Actual restored passing result.
+- Actual final regression results.
+
+### Critical reflection
+
+Document specific observations about working with AI.
+
+Useful evidence may include:
+
+- An AI-generated test that was too weak.
+- An implementation that violated its original constraints.
+- A missed collision edge case.
+- A correction that improved reliability.
+- A proposed feature that was unnecessarily complex.
+- A documented limitation that required human judgment.
+
+Include only observations supported by the actual development process.
+
+Do not write fictional reflections or invent project history.
+
+## 27. README.md
+
+Update the existing README.md to reflect Phase 06.
+
+Include or verify:
+
+- Accurate game description.
+- Original-game starting point.
+- Development environment.
+- Exact build instructions.
+- Exact run instructions.
+- Automated test instructions.
+- Current gameplay systems.
+- Player controls.
+- Sentinel-01 agent classification.
+- Explanation of the agent's condition-action rules.
+- Production patrol-test information.
+- Deliberate failure verification procedure.
+- Actual verification results.
+- Known limitations.
+- Temporary recovery behaviour.
+- Current placeholders.
+- Remaining planned development.
+
+Ensure that every documented feature corresponds to actual production code.
+
+Remove or correct misleading claims.
+
+Do not describe planned Phase 07 functionality as implemented.
+
+Do not hide existing limitations.
+
+## 28. AGENTS.md
+
+Preserve existing instructions and add relevant technical-verification rules.
+
+Suggested additions:
+
+- Establish a passing or documented failing baseline before changing production code.
+- Reproduce suspected defects before correcting them.
+- Prefer small, targeted corrections.
+- Preserve existing gameplay behaviour.
+- Automated tests must exercise production code.
+- Tests must assert independently meaningful outcomes.
+- Do not weaken assertions merely to obtain passing results.
+- Record actual build and test outputs.
+- Distinguish intentional mutations from genuine AI mistakes.
+- Restore all deliberate mutations before committing.
+- Preserve chronological prompt and commit history.
+- Do not fabricate assessment evidence.
+- Document unverified behaviour honestly.
+- Run relevant regression tests after every correction.
+- Avoid unnecessary refactoring.
+- Keep production systems understandable.
+
+Do not overwrite existing useful instructions.
+
+## 29. Git and assessment traceability
+
+Inspect the existing Git history.
+
+Verify whether the previous development phases have their corresponding commits.
+
+Do not fabricate missing historical commits.
+
+Do not alter timestamps to simulate earlier development.
+
+Do not rewrite Git history.
+
+Do not create historical prompt-log entries pretending they were recorded earlier.
+
+If historical evidence is missing, report that limitation honestly.
+
+Preserve the chronological relationship between:
+
+- The coding prompt.
+- The approved implementation plan.
+- Actual implementation changes.
+- Verification results.
+- Genuine corrections.
+- Corresponding Git commits.
+
+When a separate correction prompt is issued, keep it as a separate log entry and associated commit.
+
+Before committing Phase 06:
+
+- Confirm that deliberate mutations have been restored.
+- Confirm that existing user changes have not been overwritten.
+- Review Git status.
+- Review the production changes.
+- Review the test changes.
+- Review documentation changes.
+- Exclude generated build output.
+- Exclude machine-specific configuration where appropriate.
+- Preserve useful existing Git ignore rules.
+
+Do not create a remote repository.
+
+Do not push files anywhere.
+
+## 30. Constraints
+
+- Use the existing Crynxsoft solution and project.
+- Preserve MonoGame and C#.
+- Preserve the existing .NET target framework.
+- Preserve working functionality from Phases 01–05.
+- Follow AGENTS.md.
+- Inspect production code before modifying it.
+- Establish baseline build and test results.
+- Correct only confirmed or clearly justified problems.
+- Keep production changes small and understandable.
+- Preserve centralized gameplay tuning.
+- Preserve existing collision architecture where possible.
+- Preserve existing camera architecture where possible.
+- Preserve Sentinel-01's simple reflex-agent classification.
+- Keep tests independent of graphics resources where practical.
+- Avoid unnecessary dependencies.
+- Avoid unnecessary refactoring.
+- Avoid unrelated gameplay features.
+- Do not artificially increase the test count.
+- Do not suppress legitimate failing tests.
+- Do not modify assertions solely to make tests pass.
+- Do not fabricate bugs or AI mistakes.
+- Do not fabricate successful test results.
+- Do not fabricate Git commits.
+- Do not leave deliberate production mutations in the code.
+- Do not delete previous commits.
+- Do not rewrite Git history.
+- Do not create another repository.
+
+If a proposed correction requires substantial architectural changes, explain the issue and obtain approval before implementing it.
+
+## 31. Workflow
+
+Begin in Plan mode, or provide a proposed audit plan if the coding agent does not support a dedicated Plan mode.
+
+### Stage 1 — Read-only audit
+
+Before modifying files:
+
+1. Read AGENTS.md.
+2. Inspect the existing solution structure.
+3. Inspect production source files.
+4. Inspect existing automated tests.
+5. Inspect README.md.
+6. Inspect Git status and history.
+7. Identify existing gameplay systems.
+8. Run the initial build.
+9. Run the initial automated test suite.
+10. Record the baseline results.
+11. Identify confirmed defects.
+12. Identify insufficient tests.
+13. Identify potential but unverified risks.
+14. Review Sentinel-01's production patrol-cycle test.
+15. Determine whether mandatory mutation evidence already exists.
+16. Propose a prioritized verification strategy.
+17. List the files expected to require changes.
+18. Identify technical risks and limitations.
+
+Present the audit findings and proposed corrections.
+
+Wait for approval before modifying production code or tests.
+
+### Stage 2 — Approved corrections
+
+After approval:
+
+1. Correct confirmed issues in priority order.
+2. Add or strengthen necessary automated tests.
+3. Run targeted verification after each meaningful correction.
+4. Preserve genuine findings for the coding prompt log.
+5. Avoid unrelated improvements.
+
+If a new significant problem is discovered, explain it before expanding the approved scope.
+
+### Stage 3 — Mutation verification
+
+1. Run the correct production patrol test.
+2. Introduce the controlled production mutation.
+3. Record the actual failing result.
+4. Restore the original production value.
+5. Verify the restored test passes.
+6. Run the full regression suite.
+
+If the mutation experiment exposes an inadequate test, document the genuine failure to detect the defect and propose a separate correction.
+
+### Stage 4 — Final verification
+
+1. Run the final build.
+2. Run the complete automated test suite.
+3. Perform available manual gameplay checks.
+4. Verify that deliberate mutations have been restored.
+5. Review the final Git differences.
+6. Update documentation.
+7. Present the implementation and audit report.
+8. Identify any remaining unverified behaviour.
+
+Do not create the commit until the implementation has been reviewed and the necessary checks have been completed.
+
+## 32. Done — Acceptance criteria
+
+Phase 06 is complete only when the following conditions have been checked.
+
+### Baseline audit
+
+- Existing project architecture inspected.
+- Production gameplay systems inspected.
+- Automated tests inspected.
+- Initial build result recorded.
+- Initial test result recorded.
+- Git status inspected.
+- Existing user changes preserved.
+
+### Critical evaluation
+
+- Confirmed defects distinguished from hypothetical risks.
+- Identified issues classified by severity.
+- Important defects reproduced where possible.
+- Approved corrections implemented.
+- Reasons for corrections documented.
+- Genuine AI mistakes recorded where their origin is known.
+- No fictional assessment evidence created.
+
+### Player and physics
+
+- Existing movement behaviour remains functional.
+- Acceleration remains functional.
+- Braking remains functional.
+- Jumping remains functional.
+- Grounded-state detection remains reliable.
+- Dash mechanics remain functional.
+- Dash restrictions remain functional.
+- High-speed collision handling remains reliable under documented supported conditions.
+
+### Camera
+
+- Tracking remains functional.
+- Lookahead remains functional.
+- Camera boundaries remain functional.
+- Coordinate transformations remain correct.
+- Camera recovery remains functional.
+
+### Sentinel-01
+
+- Simple reflex-agent classification remains accurate.
+- Autonomous patrol remains functional.
+- Direction reversal remains functional.
+- Patrol boundaries remain respected.
+- Platform-edge detection remains functional.
+- Obstacle detection remains functional.
+- Independent drone instances remain functional.
+- Drone recovery remains functional.
+
+### Contact and recovery
+
+- Production player-drone contact behaviour verified.
+- Supported high-speed contact behaviour verified.
+- Contact reset behaviour verified.
+- Existing falling recovery remains functional.
+- Player state resets correctly.
+- Camera state resets correctly.
+- Drone state resets correctly.
+- Temporary effects clear correctly.
+
+### Automated testing
+
+- Existing tests evaluated for quality.
+- Important missing tests added where appropriate.
+- Weak assertions corrected where genuinely necessary.
+- Tests exercise actual production code.
+- Targeted tests executed.
+- Full regression suite executed.
+- Actual results reported.
+- Remaining test limitations documented.
+
+### Mandatory agent-system evidence
+
+- Correct production patrol test passes.
+- One actual production number is deliberately changed.
+- The selected production patrol test fails for the expected behavioural reason.
+- Actual failure output is preserved.
+- Original production value is restored.
+- Restored production patrol test passes.
+- No deliberate mutation remains.
+- Final regression results are recorded.
+
+### Documentation
+
+- README.md accurately reflects the implementation.
+- AGENTS.md is updated where necessary.
+- Technical audit findings are documented.
+- Actual test evidence is preserved.
+- Genuine corrections are documented.
+- Known limitations are declared.
+- Existing placeholders are declared.
+- No unrelated gameplay features have been implemented.
+
+Do not mark unexecuted checks as passed.
+
+Do not claim that Phase 06 is complete if critical acceptance criteria remain unverified.
+
+## 33. Final implementation report
+
+After completing the approved work, provide a structured report containing:
+
+### Project baseline
+
+- Initial build result.
+- Initial test result.
+- Initial repository status.
+- Relevant dependency versions.
+
+### Technical audit
+
+- Systems inspected.
+- Confirmed issues discovered.
+- Potential risks identified.
+- Issue severity classifications.
+- Relevant files and methods.
+- Reproduction procedures.
+
+### Corrections
+
+- Corrections actually implemented.
+- Reason for every correction.
+- Files created.
+- Files modified.
+- Dependencies added, if any.
+- Genuine AI-generated mistakes or rejected outputs, if confirmed.
+
+### Automated testing
+
+- Tests added.
+- Tests modified.
+- Existing tests preserved.
+- Reasons for test changes.
+- Final number of tests passed.
+- Final number of tests failed.
+- Final number of tests skipped.
+
+### Mandatory agent-system verification
+
+- Selected production patrol test.
+- Original production value.
+- Actual original passing result.
+- Deliberate mutation performed.
+- Actual failing test result.
+- Actual assertion failure.
+- Restored production value.
+- Actual restored passing result.
+- Confirmation that the mutation was removed.
+
+### Final gameplay verification
+
+- Player movement.
+- Platform physics.
+- Dash mechanics.
+- Camera behaviour.
+- Sentinel-01 behaviour.
+- Player-drone contact.
+- Recovery.
+- Visual effects.
+
+Use Passed, Failed, Partial or Not executed for each system.
+
+### Final project status
+
+- Build command and actual result.
+- Test command and actual result.
+- Remaining known bugs.
+- Remaining limitations.
+- Remaining placeholders.
+- Unverified behaviours.
+- Deviations from the approved plan.
+- Recommended next steps.
+- Suggested Git commit message.
+
+Suggested commit message:
+
+    test: audit Crynxsoft gameplay systems and strengthen regression coverage
+
+If a genuine production correction is implemented through a separate prompt, use a corresponding descriptive commit message for that correction.
+
+Do not combine separately logged coding prompts into a single misleading historical commit.
+
+Do not create a commit containing an active deliberate mutation.
+
+## 34. Not now — Explicitly excluded features
+
+Do not implement:
+
+- New player movement abilities.
+- Additional dash abilities.
+- Wall running.
+- Wall jumping.
+- Double jumping.
+- Time manipulation.
+- Player attacks.
+- Combat systems.
+- Weapons.
+- Health systems.
+- Damage systems.
+- Enemy chasing.
+- Enemy projectiles.
+- Additional enemy types.
+- Boss encounters.
+- Advanced pathfinding.
+- Utility-based AI.
+- Goal-based AI.
+- Learning systems.
+- Moving platforms.
+- Collectibles.
+- Energy systems.
+- Formal victory states.
+- Formal defeat states.
+- Final restart mechanics.
+- Final level design.
+- Multiple levels.
+- Procedural level generation.
+- Main menus.
+- Pause menus.
+- Save systems.
+- Audio.
+- Final AI-generated artwork.
+- Character sprite animations.
+- Advanced shaders.
+- External physics engines.
+- External AI services.
+- Multiplayer.
+- Unnecessary architecture rewrites.
+
+These features are reserved for later development phases or excluded from the final vertical slice.
+
+Stay strictly within Phase 06.
+
+Begin with a read-only audit of the existing Crynxsoft implementation, establish the actual baseline build and test results, and present the prioritized audit findings and proposed corrections before modifying production code.

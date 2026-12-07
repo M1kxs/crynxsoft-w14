@@ -1,0 +1,12 @@
+Unhandled exception. System.TypeInitializationException: The type initializer for 'Microsoft.DotNet.Cli.Program' threw an exception.
+ ---> System.Security.SecurityException: Requested registry access is not allowed.
+   at Microsoft.Win32.RegistryKey.OpenSubKey(String name, Boolean writable)
+   at Microsoft.DotNet.Cli.Telemetry.DeviceIdGetter.GetCachedDeviceId()
+   at Microsoft.DotNet.Cli.Telemetry.DeviceIdGetter.GetDeviceId()
+   at Microsoft.DotNet.Cli.Telemetry.TelemetryCommonProperties.GetTelemetryCommonProperties(String currentSessionId)
+   at Microsoft.DotNet.Cli.Telemetry.TelemetryClient..ctor(String sessionId, IEnvironmentProvider environmentProvider)
+   at Microsoft.DotNet.Cli.Program..cctor()
+   at System.Runtime.CompilerServices.InitHelpers.CallClassConstructor(Void* cctor, Void* instantiatingArg, Exception* pException)
+
+   --- End of inner exception stack trace ---
+   at Microsoft.DotNet.Cli.Program.Main(String[] args)

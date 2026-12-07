@@ -1,0 +1,26 @@
+PASS: Autonomous right movement
+PASS: Movement speed is nonzero and time based
+PASS: Right patrol boundary reversal
+PASS: Left patrol boundary reversal
+PATROL CYCLE: travelled 1500.00px; both endpoint reversals observed; all positions in [100,300].
+PASS: Complete patrol cycle production defaults
+PASS: Right-side obstacle reaction
+PASS: Left-side obstacle reaction
+PASS: Right platform edge reaction
+PASS: Left platform edge reaction
+PASS: Adjoining platform seam stays traversable
+PASS: Both directions blocked remain stable
+PASS: Independent instances and reset isolation
+PASS: Reset restores configured state
+PASS: Large update boundary safety
+PASS: Large update cannot skip a gap
+PASS: Zero speed and zero range are valid stationary states
+PASS: Invalid configurations fail explicitly
+PASS: Ceiling and floor are not horizontal walls
+PASS: Distant lower platform is not support
+PASS: Configurable dimensions and speed
+PASS: Time-based travel at 30 60 120 updates
+PASS: Off-screen drones continue independently
+PASS: Level reset preserves drone identities and count
+PASS: Configured level patrols remain supported
+Patrol cases: 24 passed, 0 failed, 0 not executed.

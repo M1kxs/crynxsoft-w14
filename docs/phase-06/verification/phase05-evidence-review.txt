@@ -1,0 +1,7 @@
+Phase 05 archived manifest: 32 of 32 exact file hashes match current checkout.
+Differences: 
+Current production patrol speed: public const float DronePatrolSpeed = 150f;
+Archived original patrol suite: 24 passed, 0 failed.
+Archived mutation: 0 passed, 1 failed, 23 not executed; Drone must move away from its starting position.
+Archived restored patrol suite: 24 passed, 0 failed.
+Existing evidence inspected; mutation has not been rerun during read-only Stage 1.

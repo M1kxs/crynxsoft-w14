@@ -1,0 +1,2 @@
+FAIL: Complete patrol cycle production defaults: Drone must move away from its starting position
+Patrol cases: 0 passed, 1 failed, 23 not executed.

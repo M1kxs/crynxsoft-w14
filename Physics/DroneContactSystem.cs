@@ -31,8 +31,13 @@ public sealed class DroneContactSystem
         IndicatorRemainingSeconds = 0f;
     }
 
+    public void Update(float deltaSeconds, Player player, IReadOnlyList<PatrolDrone> drones) =>
+        Update(deltaSeconds, player.PreviousPosition, player.Position,
+            new Vector2(player.Width, player.Height), drones, player.ContactPath);
+
+    // Endpoint overload remains useful for explicitly linear fixtures/callers.
     public void Update(float deltaSeconds, Vector2 playerPrevious, Vector2 playerPosition, Vector2 playerSize,
-        IReadOnlyList<PatrolDrone> drones)
+        IReadOnlyList<PatrolDrone> drones, MotionPath? playerPath = null)
     {
         if (!float.IsFinite(deltaSeconds) || deltaSeconds < 0f)
             throw new ArgumentOutOfRangeException(nameof(deltaSeconds));
@@ -45,8 +50,9 @@ public sealed class DroneContactSystem
             Vector2 size = new(drone.Width, drone.Height);
             bool wasOverlapping = _states[i].IsOverlapping;
             bool overlapping = Overlaps(playerPosition, playerSize, drone.Position, size);
-            bool crossed = HasContact(playerPrevious, playerPosition, playerSize,
-                drone.PreviousPosition, drone.Position, size);
+            bool crossed = playerPath is null
+                ? HasContact(playerPrevious, playerPosition, playerSize, drone.PreviousPosition, drone.Position, size)
+                : HasContact(playerPath, playerSize, drone.ContactPath, size, deltaSeconds);
             bool began = !wasOverlapping && (overlapping || crossed);
             bool ended = (wasOverlapping || began) && !overlapping;
             _states[i] = new DroneContactState(began, wasOverlapping && overlapping, ended, overlapping, crossed);
@@ -60,6 +66,21 @@ public sealed class DroneContactSystem
     public static bool Overlaps(Vector2 a, Vector2 sizeA, Vector2 b, Vector2 sizeB) =>
         a.X < b.X + sizeB.X && a.X + sizeA.X > b.X
         && a.Y < b.Y + sizeB.Y && a.Y + sizeA.Y > b.Y;
+
+    /// <summary>Merge both traces' time boundaries, then sweep each shared linear interval.</summary>
+    public static bool HasContact(MotionPath pathA, Vector2 sizeA, MotionPath pathB, Vector2 sizeB, float seconds)
+    {
+        float time = 0f;
+        if (Overlaps(pathA.PositionAt(0f), sizeA, pathB.PositionAt(0f), sizeB)) return true;
+        for (int interval = 0; time < seconds && interval <= pathA.Count + pathB.Count; interval++)
+        {
+            float next = MathF.Min(pathA.NextTime(time, seconds), pathB.NextTime(time, seconds));
+            if (HasContact(pathA.PositionAt(time), pathA.PositionAt(next), sizeA,
+                pathB.PositionAt(time), pathB.PositionAt(next), sizeB)) return true;
+            time = next;
+        }
+        return false;
+    }
 
     /// <summary>Relative swept AABB, assuming linear movement between each body's update endpoints.</summary>
     public static bool HasContact(Vector2 previousA, Vector2 currentA, Vector2 sizeA,

@@ -71,3 +71,16 @@ Phase 01 establishes the window, controls, gravity, placeholders, and basic grou
 - Verify a production-value mutation produces a genuine failing patrol test; restore exact source before committing.
 - Reset existing drones and contact state on recovery without duplicating objects.
 - Never fabricate build/test outcomes, mutation failures, gameplay verification or AI mistakes.
+
+## Technical audit rules
+
+- Establish and preserve an actual baseline before production changes; reproduce suspected defects.
+- Prefer small approved corrections and preserve gameplay results; avoid unrelated refactoring.
+- Tests exercise production code and independently meaningful outcomes. Never weaken assertions just to pass.
+- Record genuine correction failures separately from intentional production-value mutations.
+- Restore exact source bytes after mutations and run relevant regressions after each correction.
+- Keep chronological original prompts, approvals, findings and actual results; do not fabricate historical prompts/commits.
+- Contact traces only observe movement; they must never drive physics, camera, trails or reflex decisions.
+- Keep contact-path storage bounded and document interpolation/timing assumptions.
+- Record manual systems as Passed, Failed, Partial or Not executed; automated passes do not certify visual gameplay.
+- Preserve earlier archives, user changes and existing Git history. Do not claim a phase fully accepted while required gameplay checks remain pending.

@@ -1,0 +1,5 @@
+Probe uses unmodified production DLL, valid floor/drone configuration and default 60Hz player input.
+Player start={X:120.333336 Y:236}, turn={X:120.52381 Y:236}, end={X:120.462585 Y:236}; drone={X:152.5 Y:260}
+Positive-area overlap at braking turn: True
+Full-update contact reported: False
+Reproduced missed intra-update reversal contact: True

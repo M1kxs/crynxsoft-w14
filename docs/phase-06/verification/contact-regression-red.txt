@@ -1,0 +1,2 @@
+FAIL: Reversal excursion is not lost between endpoints: Reversing player must report the intermediate contact despite separated endpoints
+Drone contact cases: 0 passed, 1 failed, 13 not executed.

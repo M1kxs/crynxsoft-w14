@@ -1,0 +1,26 @@
+Crynxsoft Phase 06 approved correction scope
+
+This is a faithful summary of the proposed plan and actual user authorization, not a verbatim transcript.
+The original request and complete initial audit are preserved separately.
+
+Goal
+Audit existing systems, correct the reproduced intermediate contact miss and improve only justified tests and documentation.
+
+Context
+Read-only baseline: clean48171e6, five phase commits, restore/build passed,139 checks passed. Confirmed contact miss during a normal60Hz braking reversal; existing endpoint-only contract was already documented as limited. Archived patrol mutation evidence was valid and the test meaningful.
+
+Approval
+The user approved the concrete proposal with "I approve." and subsequently instructed "Keep your work."
+The approved proposal was to preserve the failing regression; retain bounded intermediate movement portions for contact without changing gameplay results; add focused reversal/occlusion/moving-stop checks and jump-height/landing assertions; rerun mutation/regressions/manual checks; update evidence and docs.
+
+Constraints
+No tuning change, physics replacement, global microstepping, new gameplay, dependency, commit, staging, remote or push. Camera/trails/world and original collision solver remain unchanged. Preserve earlier records.
+
+Implementation
+Add one MotionPath fixed buffer; observe existing Player phases and drone travel/hold. Compare contact traces over the same elapsed interval. Preserve independent endpoint API for explicitly linear fixtures. Game1 uses real Player path. Keep approximation limits explicit.
+
+Done
+Original contact red output preserved; approved correction and focused checks pass; old behaviour compared; fresh mandatory mutation red/green evidence with exact restoration; final build/full checks; honest manual statuses and report.
+
+Not now
+Arbitrary accelerated continuous time of impact, broad architecture changes, new mechanics or fabricated assessment history. Stop for a new proposal if a substantial movement rewrite becomes necessary.

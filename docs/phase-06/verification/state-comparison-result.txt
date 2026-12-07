@@ -1,0 +1,1 @@
+Gameplay states match bit for bit for all compared updates.

@@ -1,0 +1,9 @@
+Crynxsoft Phase 06 native-game observation — 7 December 2026
+
+Launch: local dotnet with bin/Debug/net11.0/Crynxsoft.dll from repository.
+Passed: actual Crynxsoft window opened and rendered navy background, white grounded player, ground/cyan platform tops and elevated slate platforms in the spawn camera view. Debug overlays initially hidden.
+Partial/inconclusive: brief native D, F3 and Escape taps were attempted, but no reliable visual movement, overlay change or keyboard exit was observed. The tap mechanism does not hold keys across game polls; do not infer a production input defect or claim a manual control pass.
+Passed: clicked the observed window-close button; tracked process exited0 with no runtime error output.
+Not executed: extended player controls/jumps/dashes, live enemy traversal, sensor facing, contact indicator, scrolling feel, live recovery presentation and trails. Drones begin outside the spawn view.
+
+Per-system overall gameplay status is Partial: automated production checks passed, but manual acceptance remains incomplete. See the report checklist; do not mark Phase06 fully accepted on startup alone.

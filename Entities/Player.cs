@@ -15,6 +15,7 @@ public sealed class Player
     public Vector2 Position { get; private set; }
     public Vector2 Center => Position + new Vector2(Width * 0.5f, Height * 0.5f);
     public Vector2 PreviousPosition { get; private set; }
+    public MotionPath ContactPath { get; } = new();
     public Vector2 Velocity { get; private set; }
     public int Width => Tuning.PlayerWidth;
     public int Height => Tuning.PlayerHeight;
@@ -31,6 +32,7 @@ public sealed class Player
     public Player(Vector2 spawnPosition, IReadOnlyList<Platform> platforms, KeyboardState initialKeyboard = default)
     {
         Position = PreviousPosition = spawnPosition;
+        ContactPath.Reset(spawnPosition);
         _previousKeyboard = initialKeyboard;
         RefreshSupport(platforms);
     }
@@ -42,6 +44,7 @@ public sealed class Player
             throw new ArgumentOutOfRangeException(nameof(deltaSeconds));
 
         PreviousPosition = Position;
+        ContactPath.Reset(Position, deltaSeconds);
         WasRecoveredThisUpdate = false;
         RefreshSupport(platforms);
         int direction = (keyboard.IsKeyDown(Keys.D) || keyboard.IsKeyDown(Keys.Right) ? 1 : 0)
@@ -74,6 +77,7 @@ public sealed class Player
             // A blocked sweep reports the exact contact position; use travel time to resume gravity.
             float consumedTime = blocked ? MathF.Min(dashTime,
                 MathF.Abs(Position.X - beforeDash.X) / Tuning.DashSpeed) : dashTime;
+            ContactPath.AppendHorizontal(Position, consumedTime, Position.X - beforeDash.X);
             DashRemainingSeconds = MathF.Max(0f, DashRemainingSeconds - consumedTime);
             Velocity = dashVelocity;
             RefreshSupport(platforms);
@@ -102,6 +106,7 @@ public sealed class Player
         if (Position.Y > Tuning.FallingRecoveryY)
         {
             Position = PreviousPosition = spawnPosition;
+            ContactPath.Reset(spawnPosition, deltaSeconds);
             Velocity = Vector2.Zero;
             IsDashing = false;
             DashRemainingSeconds = CooldownRemainingSeconds = 0f;
@@ -139,6 +144,8 @@ public sealed class Player
     private void MoveOrdinary(float seconds, int direction, bool jumpPressed,
         IReadOnlyList<Platform> platforms, float worldWidth)
     {
+        float phaseStart = ContactPath.Elapsed;
+        float startY = Position.Y;
         bool groundedAtStart = IsGrounded;
         float acceleration = groundedAtStart ? Tuning.GroundAcceleration : Tuning.AirAcceleration;
         float deceleration = groundedAtStart ? Tuning.GroundDeceleration : Tuning.AirDeceleration;
@@ -164,7 +171,9 @@ public sealed class Player
         }
         if (!IsGrounded)
             velocity.Y = MathF.Min(velocity.Y + Tuning.Gravity * seconds, Tuning.MaxFallSpeed);
+        float verticalSpeed = velocity.Y;
         Position = CollisionSystem.MoveVertical(Position, ref velocity, Width, Height, seconds, platforms);
+        ContactPath.ApplyVertical(phaseStart, seconds, startY, Position.Y, verticalSpeed);
         Velocity = velocity;
         RefreshSupport(platforms);
     }
@@ -182,6 +191,7 @@ public sealed class Player
         Vector2 sweepVelocity = new(seconds > 0f ? displacement / seconds : 0f, Velocity.Y);
         Position = CollisionSystem.MoveHorizontal(Position, ref sweepVelocity,
             Width, Height, seconds, worldWidth, platforms);
+        ContactPath.AppendHorizontal(Position, seconds, displacement);
         Velocity = new Vector2(displacement != 0f && sweepVelocity.X == 0f ? 0f : end, Velocity.Y);
     }
 

@@ -1,0 +1,30 @@
+using Crynxsoft.Core;
+using Crynxsoft.Entities;
+using Crynxsoft.Physics;
+using Crynxsoft.World;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
+
+const float step = 1f / 60f;
+var floor = new[] { new Platform(new Rectangle(0, 300, 1000, 40)) };
+var spawn = new Vector2(120, 236);
+var full = new Player(spawn, floor);
+var brakingSegment = new Player(spawn, floor);
+full.Update(step, new KeyboardState(Keys.D), floor, 1000, spawn);
+brakingSegment.Update(step, new KeyboardState(Keys.D), floor, 1000, spawn);
+Vector2 start = full.Position;
+float brakeTime = full.Velocity.X / Tuning.DirectionChangeDeceleration;
+// Invoke the same real controller for its first braking segment; no replacement movement model.
+brakingSegment.Update(brakeTime, new KeyboardState(Keys.A), floor, 1000, spawn);
+var drone = new PatrolDrone(new Vector2(152.5f, 260), 1, 100, 700, floor, 1000, movementSpeed: 0);
+full.Update(step, new KeyboardState(Keys.A), floor, 1000, spawn);
+drone.Update(step, floor);
+var contact = new DroneContactSystem(1);
+contact.Update(step, full.PreviousPosition, full.Position, new Vector2(full.Width, full.Height), new[] { drone });
+bool overlapAtTurn = DroneContactSystem.Overlaps(brakingSegment.Position, new Vector2(32, 64), drone.Position, new Vector2(48, 40));
+Console.WriteLine("Probe uses unmodified production DLL, valid floor/drone configuration and default 60Hz player input.");
+Console.WriteLine($"Player start={start}, turn={brakingSegment.Position}, end={full.Position}; drone={drone.Position}");
+Console.WriteLine($"Positive-area overlap at braking turn: {overlapAtTurn}");
+Console.WriteLine($"Full-update contact reported: {contact.HasContactThisUpdate}");
+Console.WriteLine($"Reproduced missed intra-update reversal contact: {overlapAtTurn && !contact.HasContactThisUpdate}");
+if (!overlapAtTurn || contact.HasContactThisUpdate) Environment.ExitCode = 1;

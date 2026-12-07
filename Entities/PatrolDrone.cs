@@ -18,6 +18,7 @@ public sealed class PatrolDrone
 
     public Vector2 Position { get; private set; }
     public Vector2 PreviousPosition { get; private set; }
+    public MotionPath ContactPath { get; } = new();
     public Vector2 Velocity { get; private set; }
     public int Direction { get; private set; }
     public int Width { get; }
@@ -71,6 +72,7 @@ public sealed class PatrolDrone
     public void Reset()
     {
         Position = PreviousPosition = _initialPosition;
+        ContactPath.Reset(Position);
         Direction = _initialDirection;
         Velocity = Vector2.Zero;
         Action = PatrolAction.Stationary;
@@ -83,6 +85,7 @@ public sealed class PatrolDrone
         if (!float.IsFinite(deltaSeconds) || deltaSeconds < 0f)
             throw new ArgumentOutOfRangeException(nameof(deltaSeconds));
         PreviousPosition = Position;
+        ContactPath.Reset(Position, deltaSeconds);
         Velocity = Vector2.Zero;
         Action = PatrolAction.Stationary;
         Reason = PatrolReason.None;
@@ -119,6 +122,8 @@ public sealed class PatrolDrone
         Position = CollisionSystem.MoveHorizontal(Position, ref movement, Width, Height,
             deltaSeconds, _worldWidth, platforms);
         Position = new Vector2(Math.Clamp(Position.X, PatrolMinX, PatrolMaxX), Position.Y);
+        float travelTime = MathF.Min(deltaSeconds, MathF.Abs(Position.X - PreviousPosition.X) / MovementSpeed);
+        ContactPath.AppendHorizontal(Position, travelTime, Position.X - PreviousPosition.X);
         bool reachedLimit = distance >= available - Tuning.DroneBoundaryTolerance || movement.X == 0f;
         Action = reversed ? PatrolAction.Reverse : Direction > 0 ? PatrolAction.MoveRight : PatrolAction.MoveLeft;
         Velocity = reachedLimit ? Vector2.Zero : new Vector2(Direction * MovementSpeed, 0f);

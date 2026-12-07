@@ -77,6 +77,7 @@ Crynxsoft_Solution/
   Effects/SpeedTrail.cs
   Physics/CollisionSystem.cs
   Physics/DroneContactSystem.cs
+  Physics/MotionPath.cs
   World/Platform.cs
   World/Level.cs
   checks/
@@ -93,11 +94,13 @@ Crynxsoft_Solution/
   docs/prompts/003-phase-03.md
   docs/prompts/004-phase-04.md
   docs/prompts/005-phase-05.md
+  docs/prompts/006-phase-06.md
   docs/phase-01/
   docs/phase-02/
   docs/phase-03/
   docs/phase-04/
   docs/phase-05/
+  docs/phase-06/
   README.md
   AGENTS.md
   .gitignore
@@ -214,7 +217,7 @@ Bars and bounds are disabled initially and never enter physics calculations. The
 
 Use the existing build/run commands above. The framework-free runner invokes actual production methods without graphics initialization or physical keyboard input.
 
-Phase 05 result: **139 passed, 0 failed**: 24 player regressions, 20 collision, 29 speedster, 25 camera, 4 world, 24 patrol and 13 drone-contact cases. Old one-screen regression fixtures use explicit fixture dimensions/spawn; the full-world route remains separate.
+Phase 06 result: **143 passed, 0 failed, 0 filtered out**: 24 player regressions, 20 collision, 29 speedster, 25 camera, 4 world, 24 patrol and 17 drone-contact cases. Phase 05's historical result was 139. Old one-screen regression fixtures use explicit fixture dimensions/spawn; the full-world route remains separate.
 
 Camera coverage includes initialization, both dead zones, no drift/overshoot, isolated fixed-target smoothing at 30/60/120 updates, lookahead/reversal/blocked dash, all boundaries, smaller/nonzero-origin worlds, coordinate conversion/round trips, matrix consistency, visibility and immediate reset. World checks cover geometry, X>1280 movement, actual world boundaries, the continuous route and recovery of player/trails/camera.
 
@@ -266,7 +269,7 @@ The right-boundary case passed, then failed after production maximum X was tempo
 
 ## Records and planned work
 
-Phase 01: fb7ce5f; Phase 02: 9a4c606; Phase 03: f68116c; Phase 04: abacf55. The user confirmed Phases 01–04 complete. Earlier archives retain their historical pre-commit statements. Phase 05's original request, approved-plan summary, response/report and genuine verification evidence are in docs/phase-05/; its chronological record is docs/prompts/005-phase-05.md. Phase 05 changes are uncommitted for review.
+Phase 01: fb7ce5f; Phase 02: 9a4c606; Phase 03: f68116c; Phase 04: abacf55; Phase 05: 48171e6. Earlier archives retain their historical pre-commit statements. Phase 06's original request, approved scope, audit/report and genuine baseline/correction/mutation evidence are in docs/phase-06/; its chronological record is docs/prompts/006-phase-06.md. Phase 06 changes remain uncommitted for review. Automated verification is complete; manual gameplay acceptance remains pending.
 
 Later phases may add final artwork/animation, an emergency relay, victory/defeat and restart. Momentum, dash, camera, expanded development world and simple reflex patrol drones are implemented.
 
@@ -312,11 +315,13 @@ Level updates every drone, including off-screen units. All positions, limits, qu
 
 ### Contact contract
 
-DroneContactSystem uses float gameplay bounds and strict positive-area overlap: exact edge/corner touch is not contact. Relative swept AABB compares both bodies' previous/current endpoints, detecting running, jumping and dash crossings with separated final rectangles. Trails and decorative graphics are excluded; dash has no immunity. Contact never blocks, damages, defeats or resets either body in this phase.
+DroneContactSystem uses float gameplay bounds and strict positive-area overlap: exact edge/corner touch is not contact. Game1 passes the real Player and the drone collection, so contact compares their recorded movement portions over shared time intervals. Relative swept AABB detects running, jumping and dash crossings with separated final rectangles. Trails and decorative graphics are excluded; dash has no immunity. Contact never blocks, damages, defeats or resets either body in this phase.
 
 Per-drone results distinguish Began, Continuing, Ended and final IsOverlapping. A transient crossing sets Began and Ended together; sustained overlap begins only once. CrossedThisUpdate means the swept interval intersects, including continuous overlap. On recovery all history clears before further evaluation.
 
-**Supported path model:** both bodies move linearly between update endpoints. This catches the tested straight crossings and actual dash fixture, but does not reconstruct piecewise acceleration reversals, dash-expiry segments, horizontal/vertical collision bends or exact arrival/stop timing. Such paths can cause missed or extra contacts. Full continuous contact would require production movement-segment recording in a later change.
+**Phase 06 path contract:** MotionPath is a fixed 16-point contact-only buffer per entity. Player records the existing dash and ordinary/braking portions, preserving the intermediate turning position. Resolved horizontal clipping adds arrival/hold points; vertical landing/ceiling arrival adds a breakpoint using the existing semi-implicit vertical speed. Drone records travel at its configured speed followed by a hold at its first limit. Contact merges both traces' time boundaries, then sweeps each shared linear interval. Reset clears traces; no recovery teleport is swept.
+
+This fixes the reproduced missed braking excursion and the tested early drone-stop timing. It does not change player/drone positions, velocities, timers, collision responses, camera or effects. Within a horizontal accelerating portion, contact position is linearly interpolated and clipped arrival time uses the resolved-distance fraction of that portion. Vertical motion is overlaid on those times. This remains an approximation of simultaneous motion and does not provide exact accelerated time of impact, arbitrary corner/occlusion correctness, or arbitrary-delta physics. A focused blocking-wall dash regression passes; it is not proof of all corner configurations. The endpoint overload remains available for explicitly linear callers/fixtures; Game1 uses the trace-aware Player overload.
 
 Contact refreshes a small static red 100×8px indicator at viewport (1164,16) for 0.20s after the last contact update. It stays fixed in the separate screen pass. It is development feedback, not health or a defeat state.
 
@@ -332,7 +337,21 @@ F5 adds red drone bounds, yellow range, orange immediate obstacle probe, cyan su
 
 The complete-cycle test uses the real production default speed, fixed 600 updates at 60Hz, range [100,300], independent minimum travel/departure expectations and both endpoint reversals. Original: 24 patrol cases passed; cycle travelled 1500px. Changing only production DronePatrolSpeed from 150f to 0f produced exit 1 and "Drone must move away from its starting position" (0 passed, 1 failed, 23 not executed). Original source bytes were restored in finally and SHA256 matched. Restored: 24 patrol cases passed; final full suite: 139 passed. Build: zero warnings/errors. Logs are in docs/phase-05/verification/.
 
-For assessment, use the archived original/pass/fail/restored logs and restoration hashes. The local verification script initially named the solution incorrectly for its final build; the corrected actual solution build passed. That command error is archived too. No gameplay defect or inadequate mutation test was observed; no mistake is invented for the assignment.
+For historical Phase 05 assessment, use its archived original/pass/fail/restored logs and restoration hashes. Its verification script initially named the solution incorrectly for the final build; the corrected build passed and the command error remains archived. Phase 05 reported its contact limitation honestly. Phase 06 reproduced and corrected one manifestation, with a genuine regression failure preserved separately from the intentional patrol mutation.
+
+### Phase 06 audit and correction evidence
+
+The clean baseline at 48171e6 restored/built with zero warnings/errors and passed all 139 prior checks. Review found a real contact miss at normal 60Hz: after a D press, the A braking update reached X120.52381 before finishing at X120.462585. A drone at X152.5 was briefly overlapped by the 32px-wide player, although both update endpoints were separated. The added reversal regression failed before the production correction and now passes.
+
+Four focused cases cover the reversal, a wall-blocked dash, early drone stopping on the shared clock, and actual running/falling contact at 30/60/120 updates. Real dash and local avoidance fixtures now use the same trace-aware API as Game1. Running-jump assertions also require landing without recovery and equal approximately 112px apex rise at 60Hz. Existing tests and their independent expected outcomes are retained.
+
+A separate deterministic comparison against the preserved Phase 05 assembly matched gameplay states bit for bit across 21,600 scripted updates at 30/60/120Hz, including five recoveries. It includes player/dash state, drone locomotion, camera and trail count/opacity; this does not prove all possible input sequences or visually verify rendering. State SHA256: F7C89143ED78FDD816D9924B72DF818C1FFC16B7C4B28ADB4889958AF2F78F7E.
+
+The mandatory patrol cycle was preserved unchanged. Fresh Phase 06 evidence again shows 24 patrol passes at 150f; changing only production DronePatrolSpeed to 0f fails with "Drone must move away from its starting position"; exact source bytes are restored in finally and hash-checked; the restored patrol suite passes. Final full suite: 143 passes, no failures or filtered cases; final build: zero warnings/errors. Logs are in docs/phase-06/verification/. No optional extra mutation, dependency, commit, staging or push was added.
+
+Test limits remain explicit: recovery fixtures call reset methods rather than Game1 itself; the full-world route does not update enemy/contact simulation; local avoidance fixtures test all three placements. The first 24 checks fail fast, so later suites must be labelled unexecuted if an earlier assertion aborts. No resource leak or critical gameplay failure was established; resource review was inspection, not profiling.
+
+Phase 06 native startup rendered correctly and window-close exited 0. Brief D/F3/Escape taps caused no reliably observable change and are **Partial/inconclusive**, not proof of a control defect or a manual pass. Live drone feedback, scrolling, extended controls and recovery presentation still require the manual checklist below.
 
 ### Phase 05 manual gameplay checklist — pending
 

@@ -1,0 +1,100 @@
+CRYNXSOFT — Phase 06 initial audit and proposed correction scope
+7 December 2026, Europe/Lisbon
+Stage 1 only: repository source, tests and documentation have not been changed.
+
+Goal
+Increase confidence in the existing game through evidence, targeted corrections and meaningful production tests. Add no gameplay mechanics.
+
+Context and actual baseline
+Repository: C:\Users\migue\RiderProjects\Crynxsoft_Solution
+Clean working tree before and after the audit. HEAD 48171e6 (Phase 05).
+Phase commits exist: fb7ce5f Phase 01; 9a4c606 Phase 02; f68116c Phase 03; abacf55 Phase 04; 48171e6 Phase 05. No remote returned by git remote -v.
+Local .NET SDK 11.0.100; target net11.0; MonoGame.Framework.DesktopGL 3.8.6.1.
+Existing flat solution contains the game project. A separate framework-free executable checks project references the game and is not included in the solution file. Therefore the actual gameplay test command is dotnet run --project checks/Crynxsoft.Checks.csproj, not an assumption that dotnet test discovers these cases.
+Restore of solution and checks project succeeded; dependencies already up to date.
+Build Crynxsoft_Solution.slnx --no-restore succeeded: 0 warnings, 0 errors.
+Existing gameplay checks: 139 passed, 0 failed, 0 filtered out.
+Counts: player24, collision20, speedster29, camera25, world4, patrol24, contact13.
+These are deterministic console checks, not a graphics/manual acceptance result.
+
+Inspection coverage
+Read root AGENTS, README, solution/project files, .gitignore, Program, Game1, Tuning, Player, CollisionSystem, Camera2D, SpeedTrail, PatrolDrone, DroneContactSystem, Level, Platform and all seven check files.
+Reviewed movement, gravity, grounding, dash integration/timers/input history, collision path checks, camera transforms/clamps, fixed trail buffer, reflex sensing and limits, contact lifecycle, recovery orchestration, world traversal, configuration and resource disposal.
+Game1 updates the player once, drones/contact once unless recovery occurred, then camera/trails. Drones use the world transform; feedback uses an untransformed screen pass. Shared graphics resources are disposed, trails and drone count are bounded. No new dependency or confirmed resource leak was found. This is inspection, not profiling or a memory benchmark.
+
+Findings, ordered by relevance
+
+P06-01 — Confirmed missed intermediate contact
+Severity: Medium for current development feedback; important to resolve before future defeat behaviour consumes the result. No current crash or unusable-gameplay consequence was established.
+Files/methods: Entities/Player.cs MoveOrdinary/MoveHorizontalToward; Physics/DroneContactSystem.cs Update/HasContact.
+Expected: actual positive-area player/drone overlap during a supported update should be observable, even if separated at the end.
+Observed: at the normal 1/60s update, reversing a low positive X velocity includes a rightward braking excursion followed by leftward movement. The endpoint-only contact sweep misses the excursion.
+Reproduction uses the unmodified built production DLL, real Player, PatrolDrone and DroneContactSystem; no production number is mutated and no fake movement model is substituted.
+Fixture: floor Rectangle(0,300,1000,40); Player spawn(120,236); stationary valid drone(152.5,260), width48/height40, left-edge range100..700. Give Player D for one 1/60s update, then A for one 1/60s update. A second identical Player is stopped at the existing braking boundary to observe that actual production movement segment.
+Actual output:
+Player start=(120.333336,236); braking turn=(120.52381,236); final=(120.462585,236).
+Drone=(152.5,260).
+Positive-area overlap at braking turn: True.
+Full-update contact reported: False.
+Cause: contact receives only PreviousPosition/Position, collapsing the reversal into one line. The player's right edge passes152.5 during the braking segment but both update endpoints remain left of it.
+Status: reproduced; no fix applied.
+This is a demonstrated instance of the limitation explicitly documented in Phase 05, not evidence that the earlier report concealed a bug. The prior AI implementation is known from this chat, but the prior accepted limitation and this new reproduction must be recorded honestly rather than called a fabricated rejection.
+Proposed correction: retain bounded resolved movement portions at existing reversal/dash/collision transitions and let contact inspect those portions, preserving the existing movement results. Use the same time interval for both entities; retain exact-touch semantics and contact lifecycle. Document any remaining path/timing approximations rather than claiming arbitrary continuous physics.
+
+P06-02 — Test coverage gaps
+Severity: Medium; established by reading the assertions, not a claim that the corresponding gameplay is currently broken.
+DroneContactChecks has straight sweeps, real dash, contact lifecycle and local avoidance, but lacks the reproduced same-update reversal. It also lacks a solid-obstacle occlusion regression and an adversarial simultaneous movement/stop case.
+DroneContactChecks.Recovery manually performs the reset calls that Game1 should perform. It proves reset methods/state but would not itself detect removal of Game1's recovery wiring. Source inspection confirms the wiring currently exists.
+WorldTraversalChecks.Traverse updates player/camera but does not update drones/contact. It proves traversal/visibility/solid collision, not a complete no-contact enemy traversal. Existing local avoidance cases are useful but initialize fixtures locally.
+SpeedsterChecks.RunningJump checks horizontal travel but does not explicitly compare apex height, require landing in that case, or reject recovery there. Other tests cover grounding and jumping; strengthen this one only where its name/design promises additional behaviour.
+Initial24 player checks throw immediately on failure, so later suites would be unexecuted in such a run. Other suites count individual failures. Do not report unexecuted suites as passing. A runner rewrite is not required for the proposed correction scope.
+Proposed tests: reproduce P06-01 in the repository as a genuinely failing regression before correcting it; add focused reversal/occlusion/moving-stop checks justified by the contact change; strengthen running-jump apex/landing assertions without duplicating production calculations. Retain all existing checks and avoid test-count targets.
+
+P06-03 — Stale current documentation
+Severity: Low.
+README Records and planned work still says Phase05 is uncommitted and omits its commit. Actual HEAD is48171e6 Phase05. Historical archives correctly retain their original pre-commit statements and should not be rewritten.
+Proposed: update the current README status and document the new audit and any corrected contact contract. Preserve original phase records and add a new chronological Phase06 record.
+
+Unconfirmed risks and existing limits
+Endpoint-only paths can also miss or add contact around dash expiry, wall clipping, corner motion and drone stop timing. Only the braking-excursion example above has been reproduced in this Stage1 audit; do not present other possibilities as separately confirmed bugs.
+Axis-separated static-solid collision, semi-implicit gravity and discarded patrol time at reversals are documented design limits. The existing 30/60/120-step checks apply to their specific fixtures, not arbitrary timestep guarantees.
+No application crash, compilation failure, broken dash cooldown, invalid air allowance, patrol endpoint failure or camera failure was established by this baseline.
+Manual visuals, controls, scrolling feel and full encounter traversal have not been newly executed in Stage1. Earlier startup observation is historical evidence, not a new Phase06 manual pass. Keep these pending until actually observed.
+
+Mandatory Sentinel-01 test review
+Selected test: Complete patrol cycle production defaults, PatrolDroneChecks.CompleteCycle.
+Uses real PatrolDrone with no speed override; constructor resolves production DronePatrolSpeed=150f.
+Fixed600 updates at1/60s, independent of production speed. Asserts departure>50px, travel>=400px, reversals near both[100,300] endpoints, every position within tolerated limits. A stationary drone cannot satisfy these assertions.
+Existing Phase05 evidence: original patrol suite24 passed; changing actual production speed150f->0f produced exit1, 0passed/1failed/23not executed, assertion 'Drone must move away from its starting position'; exact bytes restored and patrol suite24 passed again.
+All32 entries of Phase05's archived SHA256 manifest match the current checkout exactly, including production source, tests and evidence. Current source retains150f. Original/restored source hashes in the record match.
+Stage1 reviewed this existing evidence and ran the correct baseline; it did NOT rerun a mutation. After approval, repeat green-red-green with fresh Phase06 logs and exact-byte restoration in finally. Preserve the existing meaningful test.
+
+Proposed approved-work sequence
+1. Archive the original Phase06 request, baseline logs and this audit. Preserve the complete correction scope before applying it, using Goal/Context/Constraints/Done/Not now. Do not pretend this was recorded historically.
+2. Add the failing contact reversal regression using production movement. Preserve the red result before any fix.
+3. Implement bounded movement-path reporting and contact consumption only. Preserve player tuning, positions, collision responses, dash timers/allowances, camera, trails, reflex AI classification and level geometry. No global microstepping or replacement physics engine.
+4. Add only the focused contact/behaviour checks justified above, rerun targeted suites after each correction and all existing regressions afterward.
+5. Rerun the mandatory production150f->0f patrol mutation, preserving original failure/restoration outputs and exact-byte hashes. No optional extra mutation unless needed to investigate a genuine weak assertion.
+6. Perform available native-game checks; record Passed/Failed/Partial/Not executed. Prepare explicit user gameplay checklist for anything the environment cannot reliably observe.
+7. Final build, full checks, diff/source restoration review, accurate README/AGENTS and one Phase06 report with actual results and genuine reflection. No commit/staging/push.
+
+Expected file changes after approval
+Production: Entities/Player.cs, Entities/PatrolDrone.cs, Physics/DroneContactSystem.cs, Game1.cs; one small Physics movement-path record/buffer file if required to avoid duplicated tracking. CollisionSystem.cs only if a minimal additive resolved-path query is proven necessary; no change to existing response rules. Explain any larger expansion before doing it.
+Tests: checks/DroneContactChecks.cs, checks/SpeedsterChecks.cs; runner only if necessary to dispatch a new focused suite. Prefer existing suite structure and dependencies.
+Docs: README.md, AGENTS.md, docs/prompts/006-phase-06.md and docs/phase-06/ records. A separate correction prompt/commit record is created only if a separate prompt is actually issued. Do not invent one or create a commit without review.
+No intended changes to camera, trail implementation, platform geometry, project/solution/package configuration, earlier prompts/archives or Git history.
+
+Constraints
+No new gameplay features, health, defeat, restart, combat, AI planning, new art, packages, world redesign, broad refactoring or performance claims. Never adjust expected outcomes merely to turn a failing check green.
+If correct path handling needs a substantial movement/physics rewrite beyond bounded reporting at existing transitions, stop and present that evidence instead of expanding scope silently.
+
+Done
+Reproduced contact issue corrected under an explicit documented path contract, relevant genuine regressions green, previous139 behaviours preserved, production patrol mutation fails for the expected reason then restores green, final source restored, evidence accurate, all manual statuses honest. Phase06 cannot be declared complete while critical acceptance remains unverified.
+
+Not now
+All excluded Phase06 gameplay/features, arbitrary continuous physics, redesign of working movement/camera/AI, final assets and historical evidence reconstruction.
+
+Approval boundary
+The user's supplied Phase06 request, Section31 Stage1, explicitly says:
+'Wait for approval before modifying production code or tests.'
+This audit is complete enough to propose the concrete correction scope above. Repository remains clean. Await approval before Stage2.

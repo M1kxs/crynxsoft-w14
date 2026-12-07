@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : B06A3A66B313BCE7FFE15BEB5C355A320C197619AA09B985F6940D768F919DE7
+Path      : C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\phase06-audit\probe\bin\Debug\net11.0\Crynxsoft.dll
+

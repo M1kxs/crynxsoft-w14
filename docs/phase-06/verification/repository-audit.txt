@@ -1,0 +1,8 @@
+Phase 06 final repository audit — 7 December 2026
+HEAD unchanged: 48171e6
+Tuning, original collision solver, camera, trails, geometry, projects, old unrelated checks and Phase 01-05 archives/prompts unchanged.
+Earlier AGENTS rules retained; audit rules appended.
+Final production Tuning SHA256 matches exact mutation restoration: 40F3982EB8C9F69E967C381D51494A42D274B36EF27D91F00925D707E8D3FCD0
+Original Phase06 request copied byte for byte.
+No staged files, remote, commit or push created.
+Initial working tree was clean. Approved changes retained after user said Keep your work.

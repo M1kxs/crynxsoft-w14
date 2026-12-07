@@ -1,0 +1,161 @@
+CRYNXSOFT — Phase 06 technical audit and implementation report
+7 December 2026 — Europe/Lisbon
+
+Status
+Approved corrections and automated verification are ready for review. Manual gameplay acceptance is Partial and remains pending. Do not equate this report with complete manual acceptance of Phase06.
+All work and evidence are retained as requested. No staging, commit, remote or push was created.
+
+Project baseline
+Repository: C:\Users\migue\RiderProjects\Crynxsoft_Solution.
+Initial/final HEAD:48171e6 Phase05; initial working tree clean.
+Earlier commits: fb7ce5f Phase01,9a4c606 Phase02,f68116c Phase03,abacf55 Phase04.
+Five real phase commits and their prompt records exist. No historical commit, prompt or date was invented.
+SDK 11.0.100; target net11.0; MonoGame.Framework.DesktopGL 3.8.6.1.
+Restore game solution and separate checks project: passed, already up to date.
+Initial solution build: passed,0 warnings/errors.
+Initial gameplay checks:139 passed,0 failed,0 filtered out.
+The framework-free checks executable is separate from the solution; actual check command is dotnet run --project checks/Crynxsoft.Checks.csproj. A successful solution build or dotnet test is not a substitute for executing these gameplay checks.
+
+Audit scope and findings
+Inspected instructions, projects, solution, dependencies, Program, Game1, Tuning, Player, collision, camera, trails, drones, contact, level/platforms, all seven check files, README, ignore rules, Git status/history and prior mutation evidence. Full initial findings remain in initial-audit.txt.
+
+P06-01 — Medium: confirmed intermediate contact miss.
+Files: Player.MoveOrdinary/MoveHorizontalToward and DroneContactSystem.Update/HasContact.
+At60Hz, real Player D then A input produces startX120.333336, braking turnX120.52381, endX120.462585. A valid stationary drone atX152.5,Y260 is briefly overlapped by the32px-wide player, although both endpoints are separated. Actual pre-correction contact result was false. A second identical real Player stopped at the braking boundary established the intermediate production position; no replacement movement calculation was used.
+Cause: one endpoint-to-endpoint line erased the intra-update reversal.
+This confirms a specific manifestation of the already documented Phase05 path limitation. It is not a fabricated mutation or an assertion that the earlier report concealed a bug. Current impact is missed development feedback; reliable contact is important before Phase07 defeat behaviour.
+Status: regression reproduced red before production edits; corrected and passing.
+
+P06-02 — Medium: targeted test gaps.
+Old contact cases lacked reversal, resolved obstacle occlusion and shared stop timing. RunningJump only checked horizontal distance, without requiring apex equality/landing/no recovery in that case.
+Status: four justified contact cases added, real-controller fixtures migrated to Game1's trace-aware API, jump assertions strengthened.
+Remaining test limitation: recovery fixtures call reset methods directly, so they do not themselves detect removal of Game1's recovery wiring. Source inspection confirms the actual wiring. The continuous world route does not update drones/contact; local real-controller fixtures prove all three placements admit avoidance. These limits are documented rather than disguised as integration coverage.
+
+P06-03 — Low: stale current README Phase05 commit status.
+Status: corrected to48171e6, with Phase06 current state/evidence. Earlier historical archives remain unchanged.
+
+No confirmed crash, build failure, unusable player control, broken dash cooldown/allowance, patrol endpoint failure or camera failure was established. Potential contact errors in other accelerated/corner configurations remain risks/limits, not separately reproduced bugs.
+Resource review found shared texture/SpriteBatch ownership/disposal, bounded trails and stable drone identities. No new dependency or confirmed resource leak. No profiler or measured performance claim.
+
+Actual correction
+New Physics/MotionPath.cs owns a fixed16-point contact-only trace, allocated once per entity. It records existing update portions rather than adding physics substeps or driving movement.
+Player records existing dash and ordinary/braking portions. The braking turn is retained even when final motion comes back toward the start. Resolved horizontal clipping records arrival then hold; landing/ceiling arrival adds a vertical breakpoint using the existing semi-implicit vertical speed.
+PatrolDrone records actual travel time at its configured speed, then implicitly holds at its first limit for unused time. Reflex decisions, directions and discarded reversal time are unchanged. Trace data never enters AI decisions.
+DroneContactSystem merges both bodies' point times and runs existing relative swept AABB over each shared interval. Strict positive-area contact, begin/continue/end semantics and0.20s feedback remain. The public endpoint overload remains for explicitly linear fixtures/callers; Game1 now uses the real-Player trace-aware overload.
+Recovery clears the player trace and drone traces along with existing reset state. No contact sweep crosses a recovery teleport.
+CollisionSystem response methods, tuning, camera, effects, world geometry, packages and project configuration were not changed.
+
+Supported path contract and limitations
+This is bounded piecewise-linear contact observation, not exact continuous accelerated physics.
+Within each horizontal portion, interpolation is linear even if velocity was accelerating. A clipped arrival time uses the fraction of resolved/intended displacement for that portion; it is not an exact quadratic time of impact.
+Vertical motion is overlaid on those times, with floor/ceiling stopping derived from the production vertical speed. This does not reconstruct every corner interaction of the axis-separated solver or prove all occlusion configurations.
+The focused blocked-wall dash and moving-stop fixtures pass. Arbitrary future speeds, extreme delta times, all corner paths and exact accelerated timing remain outside any guarantee.
+At most16 points are stored. Existing control flow uses far fewer; exceeding capacity fails explicitly instead of silently dropping a contact portion. No per-update path collection allocation, unbounded reversal loop, physics engine or global microstepping.
+
+Files created
+Physics/MotionPath.cs.
+docs/prompts/006-phase-06.md.
+docs/phase-06/original-prompt.txt, approved-plan.txt, initial-audit.txt, implementation-report.txt, agent-final-response.txt, SHA256SUMS.txt and verification records/scripts/diagnostic-source text.
+Files modified
+Entities/Player.cs — observe portions/reset trace only.
+Entities/PatrolDrone.cs — observe travel/reset trace only.
+Physics/DroneContactSystem.cs — trace-aware API and shared-interval sweeps; preserve linear overload.
+Game1.cs — call trace-aware contact API.
+checks/DroneContactChecks.cs — four cases, real-controller API migration, recovery-trace assertion.
+checks/SpeedsterChecks.cs — stronger existing RunningJump assertions.
+README.md and AGENTS.md — accurate audit/contract/results/manual limits and verification rules.
+Dependencies added: none.
+
+Automated testing
+Existing139 cases retained; four focused cases added. Final143 passed,0 failed,0 filtered out.
+Groups: player24; collision20; speedster29; camera25; world4; patrol24; drone contact17.
+New cases:
+- Reversal excursion is not lost between endpoints.
+- Solid wall occludes the resolved dash path.
+- Moving drone stop uses the shared update clock.
+- Resolved running and falling contact at supported rates (30/60/120Hz).
+The moving-stop fixture also verifies the old whole-update endpoint line misses that encounter while the new trace result detects it.
+Existing real dash and local avoidance fixtures use the same trace-aware API as Game1. RunningJump now requires actual landing without recovery, original floor alignment, approximately112px stationary rise and equal running rise at60Hz. Expected assertions were not weakened.
+
+Genuine correction evidence
+contact-regression-red.txt, before any production fix:
+FAIL: Reversal excursion is not lost between endpoints: Reversing player must report the intermediate contact despite separated endpoints
+Drone contact cases:0 passed,1 failed,13 not executed.
+After the correction the same behavioural assertion passes through the new production API. The test helper was migrated from the endpoint API to the Player API consumed by Game1; this API change is explicit, not a changed expected result.
+The original unmodified-DLL reproduction and its source are preserved separately.
+
+Gameplay preservation comparison
+A separate deterministic driver was compiled against the preserved pre-correction assembly (ContactPath API absent) and corrected assembly (API present). Both executed21,600 updates at30/60/120Hz, with five recoveries.
+Captured player current/previous position, velocity, grounded/dash/recovery/facing/direction/air-allowance/timers, camera position/base/lookahead, trail count/opacities, and each drone position/velocity/direction/action/reason.
+Both produced exactly:
+F7C89143ED78FDD816D9924B72DF818C1FFC16B7C4B28ADB4889958AF2F78F7E
+State floats were recorded by bit pattern. This provides stronger evidence that observation did not alter tested gameplay; it does not exhaust all inputs, measure performance, compare graphical output or prove exact contact timing.
+Driver source and actual before/after outputs are archived as diagnostic evidence, not new gameplay dependencies.
+
+Mandatory Sentinel-01 verification
+Agent: Sentinel-01, simple reflex agent. It selects patrol actions from current boundary/obstacle/support percepts and explicit condition-action rules, without planning, learning or an internal world model. MotionPath is contact observation, separate from decisions.
+Selected unchanged test: Complete patrol cycle production defaults, PatrolDroneChecks.CompleteCycle.
+Production original/restored DronePatrolSpeed=150f; deliberate mutation=0f.
+Fixed600 updates at1/60s and independent departure/travel/end-reversal/bounds expectations; no speed override or division by the mutated number.
+Fresh original patrol suite:24 passed,0 failed; cycle travelled1500px and reversed at both endpoints.
+Fresh mutation run: exit1;0 passed,1 failed,23 not executed.
+Actual assertion: Drone must move away from its starting position.
+Exact original source bytes restored in finally and hash-checked. Restored patrol suite:24 passed,0 failed, same1500px cycle.
+Immediate restored full suite passed142 cases; adding the final justified real running/falling case brought final suite to143, all passing. Both outputs are retained.
+Original/restored Tuning SHA256:
+40F3982EB8C9F69E967C381D51494A42D274B36EF27D91F00925D707E8D3FCD0
+Mutated SHA256:
+235A345029CBDDE01E0695A5AAAF4E4049156583B6A8D1856DCF10F8EBB6C0F0
+No mutation remains. This intentional failure is separate from the genuine contact regression.
+Prior Phase05 mutation evidence was reviewed too:32/32 manifest entries matched the initial checkout. Historical evidence was not overwritten.
+
+Actual commands/results
+Use repository root and the existing local .NET11 executable:
+C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe
+dotnet restore Crynxsoft_Solution.slnx — passed.
+dotnet restore checks/Crynxsoft.Checks.csproj — passed.
+dotnet build Crynxsoft_Solution.slnx --no-restore — initial and final passed,0 warnings/errors.
+dotnet run --project checks/Crynxsoft.Checks.csproj — baseline139 and final143 passed.
+dotnet run --project checks/Crynxsoft.Checks.csproj -- --contact-only "--filter=Reversal excursion" — genuine pre-fix failure preserved.
+dotnet run --project checks/Crynxsoft.Checks.csproj -- --drone-only — correct/restored24 passes.
+dotnet run --project checks/Crynxsoft.Checks.csproj -- --drone-only "--filter=Complete patrol cycle production defaults" — intended failure during0f mutation.
+Verification scripts and logs retain exact commands/paths. No warning or failing output was suppressed.
+
+Final gameplay verification (overall status includes manual limitations)
+Player movement: Partial — production checks and state comparison Passed; native controls not reliably observed.
+Platform physics: Partial — production checks Passed; manual wall/ceiling/edge traversal Not executed.
+Dash mechanics: Partial — production checks and state comparison Passed; native grounded/airborne dash Not executed.
+Camera behaviour: Partial — math/traversal/state checks Passed; scrolling feel/alignment Not executed manually.
+Sentinel-01: Partial — patrol/placement/reset checks Passed; live off-screen enemy observation Not executed.
+Player-drone contact: Partial — focused/legacy checks Passed under documented contract; live screen feedback Not executed.
+Recovery: Partial — production reset/state checks Passed; live distant recovery Not executed.
+Visual effects: Partial — lifetime/bounds/state checks Passed; live afterimages/scroll alignment Not executed.
+Native startup/window rendering: Passed; observed real game and normal close exit0.
+Brief D/F3/Escape taps: Partial/inconclusive; screenshots did not show reliable change. No claim of a game input failure or successful manual control test.
+
+Manual acceptance checklist for Rider — remaining
+[ ] Launch, move left/right with A/D and arrows, jump, then Escape. Confirm fresh/held key behaviour.
+[ ] Accelerate, release, brake/reverse, compare stationary/running jumps, test both Shift keys on ground and in air; cooldown and air allowance reject reuse.
+[ ] Land on elevated platforms, walk off edges, hit undersides/walls, dash into thin obstacles and fall through gaps.
+[ ] Traverse A–F; inspect horizontal/vertical camera tracking, lookahead/reversal, world limits, trails and F3/F4/F5 alignment.
+[ ] Observe all three drones, both reversals and elevated edge sensing; verify independence and sensor facing.
+[ ] Walk/jump/dash into a drone; inspect static red indicator, sustained contact and reentry, with no damage/blocking/reset.
+[ ] Trigger distant recovery repeatedly; player/camera/trails reset immediately, all three original drones reset and feedback clears.
+[ ] Review rendering readability and fractional scrolling. Record actual Passed/Failed/Partial/Not executed outcomes.
+
+Critical reflection and traceability
+The genuine correction is a concrete missed contact in prior AI-written Phase05 code whose approximation had been disclosed and accepted. It was found by inspecting assumptions and reproducing real intermediate production movement despite all139 baseline checks passing.
+The patrol test was already effective; no weak test or fictional rejection was manufactured. Its deliberate mutation is evidence about test effectiveness, not the original contact mistake.
+The initial isolated audit probe first hit an SDK registry-access restriction, then ran successfully with the required permission. Its failed environment output remains; this was not a gameplay failure.
+No separately issued correction prompt exists in this phase; the original Phase06 prompt and approved proposal cover this work. Do not invent a separate historical prompt/commit.
+The native helper reset after inactivity and was reinitialized; no game defect is inferred.
+
+Final project status and next steps
+Approved source/test corrections are retained and ready for review; no new dependencies/features or substantial deviation from approved scope. One bounded path helper was the planned architectural addition. No original collision-solver edit or test-runner rewrite was needed.
+Known remaining limits: linear interpolation within acceleration portions, approximate clipped arrival, possible untested corner/occlusion cases, static axis-aligned geometry, timestep-dependent patrol reversal phase and pending manual acceptance.
+The first24 checks remain fail-fast; if they abort, later suites must be labelled Not executed rather than passed. No artificial test-count target or broad refactoring.
+All graphics remain procedural placeholders. No final art/audio, health/combat, formal defeat/victory/restart or Phase07 features.
+Review the diff, report and genuine evidence; complete the manual checklist before declaring full phase acceptance or relying on contact for formal defeat.
+Suggested commit message (after review and required acceptance):
+test: audit Crynxsoft gameplay systems and strengthen regression coverage
+No commit has been created. Existing commits, archives and user work are preserved.

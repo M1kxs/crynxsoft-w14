@@ -1,0 +1,7 @@
+The approved Phase06 corrections are retained and ready for review.
+
+Fixed the reproduced missed contact during braking reversal by recording bounded movement portions and comparing both bodies on the same update clock. Added focused contact checks and strengthened jump assertions.
+Final143 checks passed; build passed with0 warnings/errors. A21,600-update comparison matched pre-correction gameplay states bit for bit. Fresh patrol mutation failed for the intended assertion, then passed after exact source restoration.
+Native startup was observed and closed normally. Manual controls, live drone feedback, scrolling and recovery presentation remain pending. Contact still uses the documented piecewise-linear timing approximation; this is not complete continuous physics.
+No dependencies, staging, commit or push. Original prompt, approved scope, report and genuine baseline/red/green/mutation evidence are preserved in docs/phase-06.
+Do not declare full manual phase acceptance until the remaining checklist is completed.
