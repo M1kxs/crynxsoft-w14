@@ -1,0 +1,1435 @@
+# CRYNXSOFT — Phase 04: Side-Scrolling Camera and World Expansion
+
+## 1. Goal
+
+Expand the existing Crynxsoft prototype into a side-scrolling 2D platformer by implementing a dedicated camera system and a playable world substantially larger than the game window.
+
+Implement smooth player tracking, camera boundaries, horizontal and vertical dead zones, velocity-based lookahead, world-to-screen coordinate transformations and camera recovery.
+
+The camera must complement the player's speedster abilities by providing sufficient visibility of upcoming platforms, obstacles and gaps without compromising responsiveness or visual stability.
+
+Preserve all working functionality from Phases 01, 02 and 03.
+
+Prioritize maintainability, performance, predictable camera behaviour and code that a game development student can understand and explain.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing local Git repository
+- Development stage: Phases 01, 02 and 03 completed.
+
+The existing project should already contain:
+
+- A functioning MonoGame application.
+- A main game loop.
+- A player controller.
+- Multiple solid platforms.
+- Horizontal and vertical collision resolution.
+- Grounded-state detection.
+- Progressive acceleration.
+- Ground and airborne deceleration.
+- Directional braking.
+- Momentum-based jumping.
+- Horizontal dash abilities.
+- Dash cooldown.
+- Airborne dash restrictions.
+- High-speed collision handling.
+- Temporary speed trails and afterimages.
+- Temporary falling recovery.
+- Centralized gameplay constants.
+- README.md.
+- AGENTS.md.
+- Automated tests where implemented.
+
+Inspect the actual implementation before making changes.
+
+Do not assume the previous development prompts were implemented exactly as written.
+
+Read AGENTS.md and follow its instructions.
+
+Do not recreate the project, replace the solution or unnecessarily rewrite working systems.
+
+## 3. Game design context
+
+Crynxsoft is an original 2D action platformer set in a futuristic metropolis experiencing a catastrophic energy-grid failure.
+
+The protagonist is a human speedster wearing a predominantly white futuristic suit with silver details and cyan energy accents.
+
+The city's infrastructure is collapsing, transportation systems have failed and automated security systems are malfunctioning.
+
+The protagonist must eventually traverse damaged industrial districts and reach an emergency energy relay capable of preventing a complete blackout.
+
+The central gameplay identity is built around:
+
+- Extraordinary speed.
+- Progressive acceleration.
+- Momentum preservation.
+- Responsive movement.
+- Precision platforming.
+- Rapid environmental traversal.
+- Short bursts of extreme velocity.
+
+The camera must reinforce these mechanics rather than simply keeping the player visible.
+
+At high speeds, the player should be able to see farther in the direction of travel.
+
+At low speeds, the camera should remain stable and allow precise platforming.
+
+Phase 04 focuses exclusively on camera behaviour, rendering transformations and world expansion.
+
+## 4. Project architecture
+
+Extend the existing architecture toward the following structure where appropriate:
+
+    Crynxsoft_Solution/
+        Crynxsoft/
+            Crynxsoft.csproj
+            Program.cs
+            Game1.cs
+            Core/
+                Tuning.cs
+            Camera/
+                Camera2D.cs
+            Entities/
+                Player.cs
+            Physics/
+                CollisionSystem.cs
+            World/
+                Platform.cs
+                Level.cs
+            Effects/
+                SpeedTrail.cs
+            Content/
+                Content.mgcb
+        Crynxsoft.Tests/
+        Assets_generated/
+        README.md
+        AGENTS.md
+        .gitignore
+
+The proposed structure is a guideline.
+
+Reuse existing files, classes and namespaces.
+
+Only create additional classes when they provide meaningful separation of responsibilities.
+
+Do not create duplicate systems.
+
+### Game1.cs
+
+Preserve Game1.cs as the coordinator of the application.
+
+Update it to:
+
+- Initialize the camera.
+- Initialize the expanded level.
+- Update the player and existing gameplay systems.
+- Update the camera after player movement and collision resolution.
+- Apply the camera transformation when rendering world objects.
+- Render screen-space debug indicators separately.
+- Reset the camera when the player recovers.
+- Preserve existing application lifecycle and controls.
+
+Detailed camera calculations must remain outside Game1.cs.
+
+### Camera/Camera2D.cs
+
+Create a dedicated Camera2D class.
+
+Responsibilities:
+
+- Store the camera's world-space position.
+- Store viewport dimensions.
+- Store world dimensions or world bounds.
+- Track the player's position.
+- Calculate camera target positions.
+- Apply smooth camera tracking.
+- Apply horizontal and vertical dead zones.
+- Calculate velocity-based lookahead.
+- Clamp camera movement within world boundaries.
+- Generate the world-to-screen transformation matrix.
+- Convert world coordinates into screen coordinates.
+- Convert screen coordinates into world coordinates.
+- Reset the camera immediately when necessary.
+
+The camera must not control the player's movement, velocity or collision state.
+
+Camera calculations should be testable without initializing a graphics device.
+
+### Core/Tuning.cs
+
+Extend the existing tuning class with camera-related parameters.
+
+Centralize all configurable camera values and development-world dimensions.
+
+Preserve existing player movement tuning unless a verified technical issue requires modification.
+
+### World/Level.cs
+
+Extend the existing Level class to represent a world larger than the game window.
+
+Responsibilities:
+
+- Store expanded world dimensions.
+- Store platforms in world coordinates.
+- Define the player spawn position.
+- Expose world boundaries.
+- Expose solid collision geometry.
+- Provide the expanded temporary testing environment.
+
+The level must remain independent of camera position.
+
+Moving the camera must not modify platform positions.
+
+### Entities/Player.cs
+
+Modify the existing Player class only where necessary to:
+
+- Replace screen-based movement restrictions with world-based boundaries.
+- Expose the player's center position for camera tracking.
+- Expose horizontal velocity for velocity-based camera lookahead.
+- Notify the appropriate game system when recovery occurs, if required.
+
+Preserve all existing speedster mechanics.
+
+Do not introduce camera calculations directly into the Player class.
+
+### Effects/SpeedTrail.cs
+
+Preserve the existing speed-trail implementation.
+
+Ensure all afterimages and speed effects are stored and rendered using world coordinates.
+
+Do not manually subtract camera offsets if the camera transformation is already applied through SpriteBatch.
+
+## 5. Camera tuning
+
+Introduce the following initial proposed values:
+
+| Constant | Initial value |
+|---|---:|
+| ViewportWidth | Existing window width |
+| ViewportHeight | Existing window height |
+| CameraFollowSharpnessX | 8.0 per second |
+| CameraFollowSharpnessY | 5.0 per second |
+| CameraDeadZoneWidth | 160 pixels |
+| CameraDeadZoneHeight | 120 pixels |
+| CameraLookAheadMax | 280 pixels |
+| CameraLookAheadTime | 0.30 seconds |
+| CameraLookAheadSharpness | 10.0 per second |
+| CameraLookAheadMinSpeed | 80 pixels/second |
+| CameraHorizontalAnchor | 0.45 |
+| CameraVerticalAnchor | 0.55 |
+| WorldWidth | 7680 pixels |
+| WorldHeight | 1440 pixels |
+
+The horizontal and vertical anchor values represent normalized viewport positions.
+
+For a 1280 × 720 viewport:
+
+- Horizontal anchor: 576 pixels from the left.
+- Vertical anchor: 396 pixels from the top.
+
+These are proposed starting values, not final balancing decisions.
+
+Evaluate them against the actual game window, movement speeds, dash duration and level geometry.
+
+Avoid creating duplicate constants for window and viewport dimensions if the existing implementation already exposes them.
+
+If the actual window can be resized, synchronize the camera with the current viewport dimensions.
+
+Do not introduce a new window-resizing system solely for this phase.
+
+## 6. Coordinate systems
+
+Establish a clear separation between world-space and screen-space coordinates.
+
+### World space
+
+World-space coordinates represent the actual positions of gameplay objects within the expanded level.
+
+The following must use world-space coordinates:
+
+- Player position.
+- Player collision bounds.
+- Platform positions.
+- Platform collision bounds.
+- Level geometry.
+- Player spawn position.
+- Temporary recovery threshold.
+- Speed trails and afterimages.
+- Future enemy positions.
+
+Gameplay physics must remain independent of the camera.
+
+### Screen space
+
+Screen-space coordinates represent positions relative to the visible game window.
+
+The following should use screen-space coordinates:
+
+- Debug indicators.
+- Speed bars.
+- Dash cooldown indicators.
+- Future HUD elements.
+- Future menus and result messages.
+
+Camera movement must not shift screen-space interface elements.
+
+### Camera position
+
+Use a consistent camera position convention.
+
+The recommended convention is that Camera.Position represents the top-left world-space coordinate of the visible viewport.
+
+For a camera at world position (1000, 200), a world object located at (1200, 350) should appear at screen position (200, 150), assuming no zoom or rotation.
+
+Document the selected convention.
+
+Do not mix camera-center and camera-top-left conventions.
+
+## 7. Camera transformation
+
+Implement a MonoGame-compatible transformation matrix for rendering world objects.
+
+For a translation-only camera, the transformation should translate world coordinates by the negative camera position.
+
+Use the camera transformation matrix in SpriteBatch.Begin() when rendering the world.
+
+The world-rendering pass should include:
+
+- Platforms.
+- Solid obstacles.
+- Speed trails.
+- Player.
+- World-space debug geometry.
+- Future world objects.
+
+After completing the world-rendering pass, end the SpriteBatch.
+
+Begin a separate screen-space SpriteBatch pass for interface elements.
+
+Do not apply the camera transformation to the screen-space rendering pass.
+
+### Transformation requirements
+
+- World objects must move visually when the camera moves.
+- Gameplay positions must remain unchanged.
+- The player and platforms must remain visually aligned with their collision geometry.
+- Speed trails must remain aligned with historical world positions.
+- Camera movement must not introduce double translation.
+- Existing texture filtering and blending behaviour must be preserved where appropriate.
+
+Do not implement camera rotation or zoom.
+
+For pixel-art rendering, consider PointClamp sampling where appropriate.
+
+If pixel snapping is used, apply it consistently to rendering without modifying floating-point gameplay positions.
+
+Document any rendering trade-offs.
+
+## 8. Smooth camera tracking
+
+Implement camera tracking that follows the player's center position.
+
+Calculate the player's center using the actual collision dimensions rather than temporary visual effects.
+
+The camera should move smoothly toward its desired position.
+
+Use a delta-time-aware smoothing approach.
+
+A recommended approach is exponential interpolation:
+
+    smoothingFactor = 1 - exp(-followSharpness * deltaTime)
+
+    currentPosition = Lerp(currentPosition, targetPosition, smoothingFactor)
+
+Use separate configurable follow sharpness values for horizontal and vertical movement.
+
+Requirements:
+
+- Camera movement must not depend directly on rendering frame rate.
+- The camera must not overshoot its target due to interpolation.
+- The camera should remain responsive during high-speed running.
+- The camera must remain stable when the player is stationary.
+- The camera must not continuously jitter around small position differences.
+- The camera must not visibly lag behind the player during normal traversal.
+- Camera smoothing must not cause the player to disappear outside the viewport.
+
+Introduce a small configurable settling tolerance only if necessary.
+
+If the actual camera implementation uses a different valid smoothing approach, explain why it was selected.
+
+Avoid introducing complex spring physics unless genuinely necessary.
+
+## 9. Horizontal dead zone
+
+Implement a horizontal camera dead zone around the configured horizontal anchor.
+
+The dead zone defines a region in which the player can move without forcing the camera to continuously adjust.
+
+With the proposed viewport and tuning values:
+
+- Horizontal anchor: 576 pixels.
+- Dead zone width: 160 pixels.
+- Half-width: 80 pixels.
+
+At rest and with no lookahead, the nominal horizontal dead-zone boundaries would be 496 and 656 screen pixels.
+
+Requirements:
+
+- Small player movements within the dead zone should not immediately move the base camera target.
+- The camera should track movement when the player moves beyond the dead zone.
+- Movement toward either direction should be supported.
+- The dead zone must not prevent necessary high-speed camera tracking.
+- Dead-zone calculations must remain independent of collision physics.
+
+Use a persistent base follow target where appropriate.
+
+Avoid recalculating the target in a way that causes camera drift or unstable feedback.
+
+Velocity-based lookahead may be applied as a separate offset to this base target.
+
+Explain how the dead zone and lookahead interact.
+
+## 10. Vertical dead zone
+
+Implement a vertical camera dead zone around the configured vertical anchor.
+
+The purpose is to prevent every small jump from producing unnecessary vertical camera movement.
+
+Requirements:
+
+- Small jumps within the dead zone should not force significant vertical scrolling.
+- Sustained vertical movement should cause the camera to follow.
+- The camera must support elevated platforms.
+- The player must remain visible during normal jumping and falling.
+- Camera tracking must remain smooth when landing.
+- The camera must not repeatedly move up and down because of minor grounded-state changes.
+
+Use CameraFollowSharpnessY independently of horizontal tracking.
+
+Vertical tracking should generally feel more stable than horizontal tracking.
+
+Do not introduce a complex predictive landing camera.
+
+## 11. Velocity-based lookahead
+
+Implement dynamic horizontal camera lookahead based on the player's actual horizontal velocity.
+
+The purpose is to reveal more of the environment ahead of the speedster.
+
+Use the player's real resolved velocity rather than merely the currently pressed movement key.
+
+A recommended target calculation is:
+
+    targetLookAhead = Clamp(
+        playerVelocityX * CameraLookAheadTime,
+        -CameraLookAheadMax,
+        CameraLookAheadMax
+    )
+
+When absolute horizontal velocity is below CameraLookAheadMinSpeed, target lookahead should return toward zero.
+
+Smooth the current lookahead toward the target using a delta-time-aware interpolation factor.
+
+Requirements:
+
+- Positive horizontal velocity shifts the camera's view toward the right.
+- Negative horizontal velocity shifts the camera's view toward the left.
+- Stationary movement gradually returns lookahead toward zero.
+- Lookahead must remain within the configured maximum magnitude.
+- Lookahead must not change instantly when the player reverses direction.
+- Lookahead must not cause the player to disappear outside the viewport.
+- Lookahead must respect world boundaries.
+
+Using the proposed Phase 03 maximum running speed of 720 pixels/second:
+
+    720 * 0.30 = 216 pixels of target lookahead.
+
+Using the proposed dash speed of 1500 pixels/second:
+
+    1500 * 0.30 = 450 pixels.
+
+The dash lookahead would therefore be capped at 280 pixels.
+
+These calculations describe the target offset, not necessarily the actual offset reached during a short dash.
+
+Use the actual Phase 03 tuning values from the repository if they differ.
+
+## 12. Dash camera behaviour
+
+The camera must remain responsive when the player activates the speedster dash.
+
+During a dash:
+
+- Continue tracking the player's resolved world position.
+- Increase lookahead naturally based on actual velocity.
+- Respect the existing maximum lookahead.
+- Preserve camera smoothing.
+- Keep the player visible.
+- Keep upcoming obstacles visible where possible.
+
+At dash completion:
+
+- Return smoothly toward the lookahead appropriate for the player's normal velocity.
+- Avoid abrupt camera snapping.
+- Preserve ordinary camera tracking.
+
+If a dash is interrupted by a solid obstacle:
+
+- The player's resolved horizontal velocity should decrease appropriately.
+- Camera lookahead should smoothly adjust to the reduced speed.
+- The camera must not continue moving indefinitely toward the blocked direction.
+
+Do not implement artificial dash zoom, camera shaking or dramatic screen distortion.
+
+Do not make the camera responsible for dash activation, cooldown or interruption.
+
+## 13. Player visibility safeguards
+
+Camera smoothing and lookahead must not cause the player to leave the visible gameplay area during ordinary movement.
+
+Introduce a simple visibility safeguard if necessary.
+
+Define a configurable safe screen region smaller than the complete viewport.
+
+If the player approaches the safe region's boundaries too quickly, the camera should catch up sufficiently to maintain visibility.
+
+Requirements:
+
+- The visibility safeguard must not move the player.
+- The safeguard must not override valid world boundaries.
+- The safeguard must not produce unnecessary snapping during ordinary movement.
+- Dash movement must remain visible wherever the level geometry and world boundaries permit.
+- Falling below the recovery threshold may temporarily move the player outside the viewport before recovery.
+
+Keep the implementation simple.
+
+Document the reason for any additional camera constraints.
+
+## 14. Camera world boundaries
+
+Clamp the camera to the valid world area.
+
+For the proposed camera-position convention:
+
+    minimumCameraX = worldLeft
+
+    maximumCameraX =
+        Max(worldLeft, worldRight - viewportWidth)
+
+    minimumCameraY = worldTop
+
+    maximumCameraY =
+        Max(worldTop, worldBottom - viewportHeight)
+
+If the world begins at (0, 0), has dimensions of 7680 × 1440 and uses a 1280 × 720 viewport:
+
+- Minimum camera X: 0.
+- Maximum camera X: 6400.
+- Minimum camera Y: 0.
+- Maximum camera Y: 720.
+
+Requirements:
+
+- The camera must not scroll outside the left world boundary.
+- The camera must not scroll outside the right world boundary.
+- The camera must not scroll above the world.
+- The camera must not scroll below the world.
+- Camera smoothing must not accumulate invalid positions outside the world.
+- Velocity-based lookahead must not bypass camera boundaries.
+- Camera initialization and recovery must respect the same limits.
+
+If the world becomes smaller than the viewport, handle the condition safely using a documented alignment policy.
+
+Do not produce negative camera ranges or invalid clamp operations.
+
+## 15. Expanded world dimensions
+
+Replace the existing single-screen world restrictions with independent world dimensions.
+
+Initial proposed world size:
+
+- Width: 7680 pixels.
+- Height: 1440 pixels.
+- Viewport: 1280 × 720 pixels.
+
+This creates a world equivalent to six viewport widths and two viewport heights.
+
+The actual world should remain a single connected test environment.
+
+Requirements:
+
+- The player must be able to travel beyond the original 1280-pixel horizontal screen boundary.
+- Player movement must be restricted by world boundaries, not camera boundaries.
+- The camera must follow the player through the expanded environment.
+- Platforms must retain their world-space positions.
+- Collision physics must work throughout the entire world.
+- Falling recovery must use the expanded world's geometry.
+- Existing dash and acceleration mechanics must remain functional.
+
+Do not introduce multiple separately loaded levels.
+
+Do not implement procedural generation.
+
+Do not increase the game window resolution simply to display the expanded world.
+
+## 16. Temporary expanded level design
+
+Create an expanded development environment containing several connected traversal sections.
+
+The proposed layout is:
+
+### Section A — Acceleration corridor
+
+World X range: approximately 0–1200.
+
+Purpose:
+
+- Test progressive acceleration.
+- Reach maximum running speed.
+- Observe smooth camera initialization.
+- Test ordinary movement and braking.
+
+Include:
+
+- A safe spawn location.
+- A long unobstructed ground surface.
+- One or two optional raised platforms.
+
+### Section B — Precision platforming
+
+World X range: approximately 1200–2600.
+
+Purpose:
+
+- Test horizontal tracking.
+- Test vertical dead zones.
+- Test movement at controlled speeds.
+- Test elevated platform traversal.
+
+Include:
+
+- Platforms at different heights.
+- Moderate gaps.
+- Solid platform undersides.
+- Opportunities to stop and reverse direction.
+
+### Section C — Momentum traversal
+
+World X range: approximately 2600–4100.
+
+Purpose:
+
+- Test high-speed running jumps.
+- Test momentum preservation.
+- Observe velocity-based lookahead.
+
+Include:
+
+- Long running approaches.
+- Wider gaps where physically appropriate.
+- Safe landing platforms.
+- At least one route that rewards maintaining speed.
+
+### Section D — Dash corridor
+
+World X range: approximately 4100–5400.
+
+Purpose:
+
+- Test camera responsiveness during dash activation.
+- Test dash interruption.
+- Test dash cooldown during traversal.
+
+Include:
+
+- A sufficiently long horizontal approach.
+- A gap suited to the existing airborne dash mechanics.
+- At least one thin solid obstacle for collision verification.
+- Enough space to observe changes in camera lookahead.
+
+### Section E — Vertical traversal
+
+World X range: approximately 5400–6800.
+
+Purpose:
+
+- Test vertical camera movement.
+- Test elevated platforms.
+- Test camera stability during jumps and falls.
+
+Include:
+
+- Multiple reachable elevations.
+- A safe ascending route.
+- Platforms that demonstrate meaningful vertical scrolling.
+- At least one accessible descending route.
+
+### Section F — World boundary testing
+
+World X range: approximately 6800–7680.
+
+Purpose:
+
+- Test the right world boundary.
+- Test camera clamping.
+- Test braking and direction reversal near the edge.
+
+Include:
+
+- A solid ground surface.
+- A safe stopping area.
+- A clear world boundary.
+
+Do not create a formal exit gate or victory condition.
+
+This is a development environment, not the final Crynxsoft level.
+
+The proposed sections may be adjusted to suit the actual existing mechanics.
+
+Before implementation, evaluate gap widths, elevation changes and approach distances against the real player movement and dash settings.
+
+Ensure at least one continuous route through the entire test environment is physically traversable.
+
+Provide safe approaches or intermediate platforms where necessary.
+
+Do not introduce impossible mandatory jumps.
+
+Document the final platform layout and any deviations from the proposal.
+
+## 17. World rendering and optional visibility culling
+
+Initially, prioritize correct world rendering.
+
+If the expanded level contains enough platforms or decorative objects to justify it, implement simple visibility culling.
+
+The camera should be able to expose its visible world-space bounds.
+
+Objects entirely outside those bounds may be excluded from rendering.
+
+Requirements:
+
+- Visibility culling must affect rendering only.
+- Off-screen platforms must remain available to collision logic.
+- Off-screen gameplay objects must not be deleted.
+- Camera movement must not change the level's actual geometry.
+- Partially visible objects must still render correctly.
+- World-space speed trails must render correctly when visible.
+
+Use an appropriate configurable margin if necessary to avoid visible popping.
+
+Do not introduce a spatial partitioning system, chunk streaming or complex optimization architecture for the temporary level.
+
+If culling is unnecessary for the current number of objects, omit it and explain why.
+
+## 18. Temporary background presentation
+
+Preserve the existing visual direction:
+
+- Dark navy background.
+- White player placeholder.
+- Slate-grey platforms.
+- Cyan platform accents.
+- Temporary cyan speed trails.
+
+Optionally introduce a minimal procedural city silhouette to make camera movement easier to perceive.
+
+If implemented:
+
+- Use simple rectangular building silhouettes.
+- Use the existing graphics resources.
+- Keep the background visually subordinate to gameplay objects.
+- Maintain strong visibility of platforms and obstacles.
+- Clearly separate decorative geometry from solid collision geometry.
+
+Do not create external artwork.
+
+Do not generate final images during this phase.
+
+Do not implement advanced parallax layers.
+
+Declare all procedural backgrounds and temporary graphics as placeholders in README.md.
+
+These placeholders do not count toward the assignment's five required AI-generated images.
+
+## 19. Camera recovery and respawning
+
+Preserve the existing temporary falling-recovery system.
+
+When the player falls below the recovery threshold:
+
+1. Restore the player's spawn position.
+2. Reset existing movement-related state.
+3. Cancel any active dash.
+4. Reset the dash cooldown and airborne dash allowance according to existing recovery rules.
+5. Clear temporary speed trails.
+6. Reset the camera's base follow target.
+7. Reset current and target lookahead.
+8. Recalculate the appropriate camera position.
+9. Clamp the camera position to valid world boundaries.
+10. Immediately display the recovered player.
+
+Do not smoothly interpolate the camera from the previous distant location back to the spawn point.
+
+Camera recovery must occur immediately so the player is visible after respawning.
+
+Prefer an explicit reset method such as:
+
+    camera.Reset(playerCenter);
+
+Adapt the method to the actual existing architecture.
+
+Avoid detecting respawns solely by guessing from large position changes if the recovery event can be communicated explicitly.
+
+The camera must not become responsible for deciding when the player has lost.
+
+Formal defeat and restart systems will be introduced in a later phase.
+
+## 20. Update and rendering order
+
+Maintain a predictable game-loop sequence.
+
+Recommended update order:
+
+1. Sample player input.
+2. Update player movement.
+3. Resolve player collisions.
+4. Update grounded state.
+5. Process dash state and cooldown.
+6. Process temporary falling recovery where required.
+7. Update or reset the camera using the player's final resolved position and velocity.
+8. Update speed trails and other visual effects.
+9. Update optional screen-space debug information.
+
+Adapt this order to the existing architecture.
+
+Do not duplicate movement or collision updates.
+
+Recommended rendering order:
+
+1. Clear the graphics device.
+2. Begin the world-space SpriteBatch using the camera transformation.
+3. Draw temporary world backgrounds.
+4. Draw platforms and obstacles.
+5. Draw speed trails.
+6. Draw the player.
+7. Draw world-space debug geometry.
+8. End the world-space SpriteBatch.
+9. Begin a screen-space SpriteBatch without the camera transformation.
+10. Draw existing speed and dash indicators.
+11. Draw optional camera debug information.
+12. End the screen-space SpriteBatch.
+
+Preserve existing blending and texture-filtering requirements.
+
+Do not call SpriteBatch.Begin() again before ending an active rendering pass.
+
+## 21. Optional camera debugging
+
+Extend the existing development debugging tools where practical.
+
+Suggested control:
+
+- F4: Toggle camera debugging.
+
+If F4 is already assigned, select another unused key and document it.
+
+Camera debugging may display:
+
+- Current camera position.
+- Base follow target.
+- Current horizontal lookahead.
+- Target horizontal lookahead.
+- Camera world boundaries.
+- Horizontal dead zone.
+- Vertical dead zone.
+- Player screen position.
+- Visible world bounds.
+
+If the project does not already support text rendering, use simple graphical overlays instead of introducing unnecessary font dependencies.
+
+Suggested graphical overlays:
+
+- A thin rectangle showing the dead zone.
+- A small crosshair representing the nominal tracking anchor.
+- A marker representing the player center.
+- A line indicating the current horizontal lookahead.
+
+Requirements:
+
+- Debugging must be disabled by default.
+- Debugging must not change gameplay behaviour.
+- Debugging must not affect camera calculations.
+- Debugging must remain separate from final game UI.
+- Existing F3 collision debugging must remain functional if implemented.
+
+If debugging requires substantial unrelated work, omit it and explain why.
+
+## 22. Automated testing
+
+Extend the existing automated test infrastructure where available.
+
+Camera calculations should be independently testable without initializing MonoGame graphics resources.
+
+Tests must exercise production camera methods.
+
+Do not duplicate camera formulas inside tests and then test those duplicate formulas.
+
+Use appropriate floating-point tolerances.
+
+### Test 01 — Camera initialization
+
+Initialize the camera with known world and viewport dimensions.
+
+Verify that:
+
+- The camera initializes to a valid position.
+- The initial player position is visible.
+- The camera begins within the world boundaries.
+
+### Test 02 — Horizontal tracking
+
+Move a simulated player to the right beyond the camera's horizontal dead zone.
+
+Verify that:
+
+- The camera target moves in the expected direction.
+- The camera follows the target.
+- Tracking remains within world boundaries.
+
+### Test 03 — Horizontal dead zone
+
+Move a simulated stationary or low-speed player within the horizontal dead zone.
+
+Verify that:
+
+- The base follow target does not unnecessarily change.
+- With lookahead disabled or settled, the camera remains stable.
+
+Then move the player beyond the dead zone and verify that tracking responds.
+
+### Test 04 — Vertical dead zone
+
+Move the player vertically within the configured dead zone.
+
+Verify that the base vertical camera target remains stable.
+
+Move the player beyond the dead zone and verify that vertical tracking responds.
+
+### Test 05 — Smooth tracking
+
+Place the camera at a known position and assign a reachable target.
+
+Simulate several updates.
+
+Verify that:
+
+- The camera approaches the target.
+- The camera does not immediately teleport to the target during ordinary tracking.
+- The camera does not overshoot the target.
+- Distance to the target decreases under stable conditions.
+
+### Test 06 — Delta-time consistency
+
+Simulate camera smoothing toward the same fixed target for equal total elapsed time using different update-step durations.
+
+Verify that the resulting positions remain within an appropriate tolerance.
+
+Isolate smoothing from changes in player movement and collision behaviour.
+
+### Test 07 — Positive velocity lookahead
+
+Provide positive horizontal velocity.
+
+Verify that the target lookahead is positive.
+
+Verify that the current lookahead gradually approaches the target.
+
+### Test 08 — Negative velocity lookahead
+
+Provide negative horizontal velocity.
+
+Verify that the target lookahead is negative.
+
+Verify that the current lookahead responds appropriately.
+
+### Test 09 — Lookahead maximum
+
+Provide a horizontal velocity large enough to exceed the configured lookahead limit.
+
+Verify that the target lookahead does not exceed CameraLookAheadMax.
+
+Repeat for movement in the opposite direction.
+
+### Test 10 — Lookahead recovery
+
+Initialize the camera with nonzero lookahead.
+
+Set player horizontal velocity to zero.
+
+Simulate updates.
+
+Verify that lookahead returns toward zero without overshooting or oscillating unnecessarily.
+
+### Test 11 — Left world boundary
+
+Place the player near the world's left edge.
+
+Verify that camera X cannot move below the minimum valid camera X.
+
+### Test 12 — Right world boundary
+
+Place the player near the world's right edge.
+
+Verify that the camera cannot move beyond:
+
+    worldRight - viewportWidth
+
+Use explicit expected fixture dimensions.
+
+For example, with a world width of 7680 and viewport width of 1280, the expected maximum camera X is 6400.
+
+### Test 13 — Vertical world boundaries
+
+Move the camera toward the upper and lower world boundaries.
+
+Verify that both limits are respected.
+
+### Test 14 — Small world handling
+
+Initialize a world smaller than the camera viewport.
+
+Verify that the camera remains in a valid position according to the documented alignment policy.
+
+Verify that no invalid clamp range is created.
+
+### Test 15 — World-to-screen conversion
+
+Initialize a camera at world position (1000, 200).
+
+Convert world position (1200, 350) into screen coordinates.
+
+Verify that the result is (200, 150), assuming the recommended translation-only camera convention.
+
+### Test 16 — Screen-to-world conversion
+
+Initialize the same camera.
+
+Convert screen position (200, 150) into world coordinates.
+
+Verify that the result is (1200, 350).
+
+### Test 17 — Coordinate round trip
+
+Convert a world coordinate to screen coordinates and then convert the result back to world coordinates.
+
+Verify that the original world coordinate is restored within the chosen tolerance.
+
+### Test 18 — Immediate camera recovery
+
+Initialize the camera far from the player spawn location with nonzero lookahead.
+
+Trigger the camera's reset method.
+
+Verify that:
+
+- The camera immediately returns to an appropriate spawn-relative position.
+- Current lookahead resets.
+- Target lookahead resets.
+- World boundaries remain respected.
+
+### Test 19 — World boundary regression
+
+Verify that player movement is restricted by world dimensions rather than viewport dimensions.
+
+Where independently testable, simulate player movement beyond the original screen width.
+
+Verify that the player is not incorrectly stopped at X = 1280.
+
+### Test 20 — Existing gameplay regression
+
+Run all previously implemented automated tests.
+
+Verify that Phase 04 has not broken:
+
+- Progressive acceleration.
+- Ground deceleration.
+- Directional braking.
+- Momentum-based jumping.
+- Dash activation.
+- Dash duration.
+- Dash cooldown.
+- Airborne dash restrictions.
+- High-speed collision resolution.
+- Landing.
+- Ceiling collisions.
+- Side collisions.
+- Grounded-state detection.
+- Falling recovery.
+
+Adapt the proposed tests to the actual production interfaces.
+
+Prioritize meaningful coverage rather than producing redundant tests simply to reach a numerical target.
+
+If a test cannot be implemented without substantial unrelated refactoring, explain the limitation and propose an appropriate alternative.
+
+## 23. Deliberate failure verification
+
+Demonstrate that at least one newly implemented camera test detects a real defect.
+
+Recommended candidate: right-world-boundary clamping.
+
+Procedure:
+
+1. Run the relevant camera tests against the correct implementation.
+2. Record the passing result.
+3. Temporarily alter one production value or boundary calculation.
+4. For example, introduce a nonzero offset that allows the camera to move beyond its correct maximum X.
+5. Run the relevant boundary test again.
+6. Confirm that the test fails for the expected reason.
+7. Restore the original implementation.
+8. Run the tests again.
+9. Confirm that the restored implementation passes.
+
+The test must contain an independent expected result.
+
+Do not modify the test's expected value to accommodate the deliberate defect.
+
+Do not leave the deliberate defect in the committed implementation.
+
+Record actual results only.
+
+If the test does not fail, investigate the test's weakness and document the correction.
+
+This camera test is additional development evidence.
+
+The assignment's required agent-system failure demonstration will still be completed when the patrol drone AI is introduced.
+
+Do not falsely present camera tracking as the completed patrol-agent requirement.
+
+## 24. Performance and stability
+
+The camera and expanded world should remain lightweight.
+
+Requirements:
+
+- Avoid unnecessary per-frame memory allocations.
+- Avoid rebuilding the level every update.
+- Avoid creating new graphics resources every frame.
+- Keep camera updates mathematically simple.
+- Preserve existing floating-point position precision.
+- Bound any optional visual debugging or decorative effects.
+- Avoid unnecessary rendering passes.
+- Preserve the existing game update configuration.
+- Do not silently discard player movement.
+- Do not introduce unstable camera feedback loops.
+
+Do not optimize systems without a demonstrated need.
+
+Do not claim a specific frame rate or performance improvement unless it has actually been measured.
+
+## 25. Documentation
+
+### README.md
+
+Update the existing README.md to reflect Phase 04.
+
+Include:
+
+- Newly implemented camera features.
+- Expanded world dimensions.
+- Camera architecture overview.
+- Explanation of world-space and screen-space coordinates.
+- Smooth camera tracking.
+- Horizontal and vertical dead zones.
+- Velocity-based lookahead.
+- Camera world boundaries.
+- Camera recovery behaviour.
+- Temporary expanded level description.
+- Updated project structure.
+- Existing gameplay controls.
+- Camera debug controls, if implemented.
+- Build and run instructions.
+- Automated test instructions.
+- Known limitations.
+- Current placeholders.
+
+Clearly distinguish the temporary expanded environment from the final Crynxsoft level.
+
+Do not describe planned features as completed.
+
+### AGENTS.md
+
+Preserve existing instructions and add relevant camera and world-development rules:
+
+- Gameplay coordinates must remain independent of camera coordinates.
+- Platforms and collision geometry must use world space.
+- The camera must not modify player physics.
+- Camera calculations must use delta time.
+- Camera tuning must remain centralized.
+- World rendering must use one consistent camera transformation.
+- Screen-space UI must remain independent of camera movement.
+- Player boundaries must use world dimensions rather than viewport dimensions.
+- Camera recovery must reset immediately after player respawning.
+- Camera changes must not break existing speedster mechanics.
+- Tests must exercise real production logic.
+- Never fabricate successful builds, gameplay verification or automated test results.
+
+Do not overwrite existing useful instructions.
+
+## 26. Constraints
+
+- Use the existing Crynxsoft solution and project.
+- Preserve MonoGame and C#.
+- Preserve the existing .NET target framework.
+- Preserve working functionality from Phases 01, 02 and 03.
+- Follow AGENTS.md.
+- Keep camera and gameplay logic separate.
+- Keep gameplay constants centralized.
+- Use delta time for camera smoothing.
+- Maintain floating-point world coordinates.
+- Preserve high-speed collision reliability.
+- Keep the implementation simple and understandable.
+- Avoid unnecessary dependencies.
+- Avoid unnecessary inheritance.
+- Avoid unnecessary graphics resources.
+- Do not introduce external camera libraries.
+- Do not introduce external physics engines.
+- Do not introduce unrelated features.
+- Do not create a new Git repository.
+- Do not create a remote repository.
+- Do not push files anywhere.
+- Do not delete previous commits.
+- Do not rewrite Git history.
+
+If an existing architectural decision conflicts with this prompt, explain the conflict and propose the smallest reasonable adjustment before implementing it.
+
+## 27. Workflow
+
+Begin in Plan mode, or provide a proposed implementation plan if the coding agent does not support a dedicated Plan mode.
+
+Before modifying files:
+
+1. Read AGENTS.md.
+2. Inspect the existing project structure.
+3. Inspect Game1.cs.
+4. Inspect Player.cs.
+5. Inspect Tuning.cs.
+6. Inspect Level.cs.
+7. Inspect Platform.cs.
+8. Inspect the collision system.
+9. Inspect the existing speed-trail implementation.
+10. Inspect the current automated tests.
+11. Inspect README.md.
+12. Inspect Git status and the latest commit.
+13. Identify all existing screen-space assumptions.
+14. Identify player movement restrictions tied to the game window.
+15. Identify all rendering methods that require the camera transformation.
+16. Explain the proposed camera-coordinate convention.
+17. Explain the proposed smooth tracking strategy.
+18. Explain horizontal and vertical dead-zone behaviour.
+19. Explain velocity-based lookahead.
+20. Explain camera boundary calculations.
+21. Explain camera recovery.
+22. Evaluate the expanded test-level layout against the actual movement physics.
+23. Propose the automated testing strategy.
+24. List every file expected to be created or modified.
+25. Identify dependencies, risks and limitations.
+
+Wait for approval before proceeding.
+
+After approval, implement only the agreed plan.
+
+If unexpected problems require substantial changes to the existing architecture, stop and explain the issue before proceeding beyond the approved scope.
+
+## 28. Done — Acceptance criteria
+
+Phase 04 is complete only when the following conditions have been checked.
+
+### Application
+
+- The existing Crynxsoft solution remains intact.
+- The project builds successfully.
+- The MonoGame game window opens.
+- Existing controls remain functional.
+- Escape closes the application.
+
+### Expanded world
+
+- The world is larger than the viewport.
+- The player can travel beyond the original screen boundary.
+- Multiple connected traversal sections exist.
+- The temporary environment is traversable.
+- Platforms use world-space coordinates.
+- Player movement respects world boundaries.
+- Collision physics works throughout the expanded environment.
+
+### Camera tracking
+
+- The camera follows the player horizontally.
+- The camera follows the player vertically when necessary.
+- Horizontal tracking is smooth.
+- Vertical tracking is smooth.
+- Horizontal dead-zone behaviour works.
+- Vertical dead-zone behaviour works.
+- The camera remains stable when the player is stationary.
+- The camera responds correctly to direction changes.
+- The camera does not unnecessarily jitter.
+- The player remains visible during ordinary running and dashing.
+
+### Velocity-based lookahead
+
+- Lookahead increases with horizontal movement speed.
+- Lookahead responds correctly in both directions.
+- Lookahead respects its maximum magnitude.
+- Lookahead gradually returns toward zero when stationary.
+- Directional changes do not cause unnecessary snapping.
+- Dash movement produces appropriate camera responsiveness.
+- Dash interruption does not cause persistent incorrect lookahead.
+
+### Camera boundaries
+
+- The camera respects the left world boundary.
+- The camera respects the right world boundary.
+- The camera respects the upper world boundary.
+- The camera respects the lower world boundary.
+- Lookahead cannot bypass world boundaries.
+- Smaller-world edge cases are handled safely.
+
+### Rendering
+
+- Platforms render at their correct screen positions.
+- The player renders at the correct screen position.
+- Collision geometry remains visually aligned.
+- Speed trails remain aligned with historical world positions.
+- Screen-space debug indicators remain fixed on screen.
+- Camera transformations are not applied twice.
+- World and interface rendering are separated appropriately.
+
+### Recovery
+
+- Falling recovery remains functional.
+- Player movement state resets correctly.
+- Speed trails clear correctly.
+- The camera immediately returns to the spawn area.
+- Camera lookahead resets correctly.
+- The recovered player is visible.
+
+### Regression testing
+
+- Existing acceleration behaviour remains correct.
+- Existing momentum-based jumping remains correct.
+- Existing dash mechanics remain correct.
+- Existing dash cooldown remains correct.
+- Existing airborne dash restrictions remain correct.
+- Existing high-speed collision tests still pass.
+- Existing platform collision tests still pass.
+
+### Documentation and testing
+
+- Camera tuning values are centralized.
+- Camera logic remains separate from gameplay physics.
+- Automated camera tests are implemented where compatible.
+- Existing automated tests are rerun.
+- A deliberate failure check is documented.
+- Actual build and test results are reported.
+- README.md is updated.
+- AGENTS.md is updated where necessary.
+- New placeholders are declared.
+- No unrelated features are implemented.
+
+Run the appropriate build and test commands.
+
+If manual gameplay verification requires user involvement, provide a precise checklist and mark those checks as pending.
+
+Never claim that graphical gameplay behaviour has been verified unless the application was actually run and observed.
+
+## 29. Final implementation report
+
+After implementation, provide a structured report containing:
+
+- Summary of completed work.
+- Files created.
+- Files modified.
+- Dependencies added, if any.
+- Final camera tuning values.
+- Final world dimensions.
+- Explanation of the camera architecture.
+- Explanation of world-space and screen-space coordinates.
+- Explanation of the transformation matrix.
+- Explanation of smooth camera tracking.
+- Explanation of horizontal and vertical dead zones.
+- Explanation of velocity-based lookahead.
+- Explanation of dash camera behaviour.
+- Explanation of player visibility safeguards.
+- Explanation of camera world boundaries.
+- Explanation of camera recovery.
+- Explanation of world and screen-space rendering passes.
+- Final temporary level layout.
+- Build command and actual result.
+- Test command and actual results.
+- Deliberate failure verification results.
+- Manual gameplay verification checklist.
+- Known bugs or limitations.
+- Remaining placeholders.
+- Deviations from the approved plan.
+- Suggested Git commit message.
+
+Suggested commit message:
+
+    feat: implement Crynxsoft side-scrolling camera and expanded world
+
+Do not create the commit until the implementation has been reviewed and the necessary checks have been completed.
+
+## 30. Not now — Explicitly excluded features
+
+Do not implement:
+
+- Enemy AI.
+- Patrol drones.
+- Combat.
+- Health systems.
+- Damage systems.
+- Speedster attacks.
+- Time manipulation.
+- New movement abilities.
+- Wall running.
+- Wall jumping.
+- Double jumping.
+- Moving platforms.
+- Camera zoom.
+- Camera rotation.
+- Camera shaking.
+- Cinematic camera sequences.
+- Advanced parallax backgrounds.
+- Procedural world generation.
+- Multiple separately loaded levels.
+- Chunk streaming.
+- External level editors.
+- Collectibles.
+- Energy systems.
+- Final victory or defeat states.
+- Final restart mechanics.
+- Main menus.
+- Save systems.
+- Audio.
+- Final AI-generated artwork.
+- Character sprite animations.
+- Advanced shaders.
+- External camera libraries.
+- Multiplayer.
+
+These features are reserved for later development phases or excluded from the final vertical slice.
+
+Stay strictly within Phase 04.
+
+Begin by inspecting the existing Crynxsoft implementation and presenting the proposed plan.

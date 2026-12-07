@@ -1,0 +1,26 @@
+PHASE 04 GRAPHICAL OBSERVATION — 2026-12-07
+
+Command:
+& 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe' 'C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.dll'
+
+Ran the restored game in tracked exec session 38105 and selected the unique
+returned Crynxsoft window using the Windows computer-use skill. The helper
+session had expired; it was reinitialized before window selection.
+
+Observed: title Crynxsoft, navy background, white player at spawn, long ground
+and raised platforms with cyan accents, visible cursor, initially hidden debug
+overlays. Camera-relative startup placement is consistent with (0,692) camera
+position: world ground Y1120 appears at viewport Y428. Windows display scaling
+enlarged the physical presentation relative to the 1280x720 backbuffer.
+
+Clicked within the game window to focus and sent a brief F4 tap through the
+documented API. No overlay change was observable. This is inconclusive, not
+an F4 pass. Physical controls, scrolling/jitter/visibility during human play,
+trails under scrolling, F3/F4, UI anchoring during scrolling and Escape remain
+pending manual verification. Automated coordinate/route tests are separate.
+
+Closed using the observed window close button; tracked process exited 0 with
+no captured stdout/stderr. This confirms close-button shutdown, not Escape.
+
+Skill:
+C:/Users/migue/.codex/plugins/cache/openai-bundled/computer-use/26.1201.41126/skills/computer-use/SKILL.md

@@ -1,0 +1,3 @@
+FAIL: Right world boundary: 7680-wide world minus 1280 viewport must clamp to 6400; expected 6400, actual 6432
+Camera cases: 0 passed, 1 failed, 24 not executed.
+Exit code: 1

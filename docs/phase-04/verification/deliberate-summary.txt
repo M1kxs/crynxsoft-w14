@@ -1,0 +1,10 @@
+Right-boundary failure demonstration completed.
+Correct selected case exit: 0
+Broken selected case exit: 1
+Expected failure: camera maximum X expected 6400, actual 6432.
+Restored build exit: 0
+Restored full suite exit: 0
+Before SHA256: 2DB19A25DE9DF452033758D43A939B742BB5FC3759B670D6C0F04E047429EF3A
+After SHA256:  2DB19A25DE9DF452033758D43A939B742BB5FC3759B670D6C0F04E047429EF3A
+PASS: original bytes restored; independent test expectation unchanged.
+This is camera evidence, not the later required patrol-agent demonstration.

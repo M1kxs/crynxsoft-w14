@@ -1,0 +1,20 @@
+PASS: Expanded geometry stays in world bounds
+PASS: Player crosses viewport and reaches world boundary
+WORLD ROUTE: landed (2124.00,1056.00) on {X:1760 Y:1120 Width:840 Height:80}
+WORLD ROUTE: landed (3623.10,1056.00) on {X:3440 Y:1120 Width:660 Height:80}
+WORLD ROUTE: landed (5124.99,1056.00) on {X:4980 Y:1120 Width:420 Height:80}
+WORLD ROUTE: cleared obstacle and landed {X:5308.1665 Y:1056}
+WORLD ROUTE: landed (5511.25,968.00) on {X:5480 Y:1032 Width:180 Height:24}
+WORLD ROUTE: landed (5686.30,888.00) on {X:5660 Y:952 Width:180 Height:24}
+WORLD ROUTE: landed (5859.49,808.00) on {X:5840 Y:872 Width:180 Height:24}
+WORLD ROUTE: landed (6039.58,728.00) on {X:6020 Y:792 Width:180 Height:24}
+WORLD ROUTE: landed (6219.67,648.00) on {X:6200 Y:712 Width:180 Height:24}
+WORLD ROUTE: landed (6401.72,568.00) on {X:6380 Y:632 Width:180 Height:24}
+WORLD ROUTE: landed (6579.50,488.00) on {X:6560 Y:552 Width:180 Height:24}
+WORLD ROUTE: landed (6847.45,648.00) on {X:6800 Y:712 Width:180 Height:24}
+WORLD ROUTE: landed (7074.23,808.00) on {X:7020 Y:872 Width:180 Height:24}
+WORLD ROUTE: landed (7293.83,968.00) on {X:7240 Y:1032 Width:180 Height:24}
+WORLD ROUTE: 2017 updates, minimum camera Y=76.92, final player {X:7643.009 Y:1056}
+PASS: Continuous six-section route and vertical scrolling
+PASS: Recovery resets camera trails and player together
+World cases: 4 passed, 0 failed, 0 not executed.

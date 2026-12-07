@@ -4,16 +4,20 @@ using Crynxsoft.World;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
+if (args.Contains("--camera-only")) { Environment.ExitCode = CameraChecks.Run(args); return; }
+if (args.Contains("--world-only")) { Environment.ExitCode = WorldTraversalChecks.Run(args); return; }
 if (args.Contains("--collision-only")) { Environment.ExitCode = CollisionChecks.Run(args); return; }
 if (args.Contains("--speedster-only")) { Environment.ExitCode = SpeedsterChecks.Run(args); return; }
 
-var platforms = new[] { new Platform(new Rectangle(0, Tuning.GroundTop, Tuning.WorldWidth, Tuning.GroundHeight)) };
-var spawn = new Vector2(Tuning.PlayerSpawnX, Tuning.PlayerSpawnY);
+const int FixtureWorldWidth = 1280;
+const int FixtureGroundTop = 640;
+var platforms = new[] { new Platform(new Rectangle(0, FixtureGroundTop, FixtureWorldWidth, 80)) };
+var spawn = new Vector2(120, 576);
 var idle = new KeyboardState();
 float step = 1f / Tuning.UpdatesPerSecond;
 int passed = 0;
 Player Spawn() => new(spawn, platforms);
-void Update(Player p, KeyboardState keys) => p.Update(step, keys, platforms, Tuning.WorldWidth, spawn);
+void Update(Player p, KeyboardState keys) => p.Update(step, keys, platforms, FixtureWorldWidth, spawn);
 void Check(bool condition, string name)
 {
     if (!condition) throw new InvalidOperationException("FAIL: " + name);
@@ -25,7 +29,7 @@ void Near(float actual, float expected, string name) => Check(MathF.Abs(actual -
 var player = Spawn();
 for (int i = 0; i < 600; i++) Update(player, idle);
 Check(player.IsGrounded && player.Velocity.Y == 0f, "Ground remains stable for 600 updates");
-Near(player.Position.Y, Tuning.PlayerSpawnY, "Standing position does not sink");
+Near(player.Position.Y, spawn.Y, "Standing position does not sink");
 foreach (Keys key in new[] { Keys.A, Keys.Left, Keys.D, Keys.Right })
 {
     player = Spawn();
@@ -46,7 +50,7 @@ player = Spawn();
 for (int i = 0; i < 600; i++) Update(player, new KeyboardState(Keys.A));
 Near(player.Position.X, 0, "Left boundary clamps");
 for (int i = 0; i < 600; i++) Update(player, new KeyboardState(Keys.Right));
-Near(player.Position.X, Tuning.WorldWidth - Tuning.PlayerWidth, "Right boundary clamps");
+Near(player.Position.X, FixtureWorldWidth - Tuning.PlayerWidth, "Right boundary clamps");
 player = Spawn();
 Update(player, new KeyboardState(Keys.Space));
 Check(!player.IsGrounded && player.Velocity.Y < 0, "Fresh Space jumps");
@@ -61,19 +65,21 @@ Update(player, idle);
 Update(player, new KeyboardState(Keys.Space));
 Check(!player.IsGrounded && player.Velocity.Y < 0, "Release and press permits next grounded jump");
 player = new Player(Vector2.Zero, platforms);
-player.Update(1f, idle, platforms, Tuning.WorldWidth, spawn);
+player.Update(1f, idle, platforms, FixtureWorldWidth, spawn);
 Check(player.IsGrounded, "Large downward step crosses and lands on ground");
 Near(player.Position.Y, spawn.Y, "Swept landing prevents tunnelling");
-var deepPlatforms = new[] { new Platform(new Rectangle(0, 100000, Tuning.WorldWidth, 80)) };
+var deepPlatforms = new[] { new Platform(new Rectangle(0, 100000, FixtureWorldWidth, 80)) };
 player = new Player(Vector2.Zero, deepPlatforms);
-for (int i = 0; i < 40; i++) player.Update(step, idle, deepPlatforms, Tuning.WorldWidth, spawn);
+for (int i = 0; i < 40; i++) player.Update(step, idle, deepPlatforms, FixtureWorldWidth, spawn);
 Near(player.Velocity.Y, Tuning.MaxFallSpeed, "Fall velocity is capped");
 var slow = Spawn();
 var fast = Spawn();
-for (int i = 0; i < 30; i++) slow.Update(1f / 30f, new KeyboardState(Keys.D), platforms, Tuning.WorldWidth, spawn);
-for (int i = 0; i < 120; i++) fast.Update(1f / 120f, new KeyboardState(Keys.D), platforms, Tuning.WorldWidth, spawn);
+for (int i = 0; i < 30; i++) slow.Update(1f / 30f, new KeyboardState(Keys.D), platforms, FixtureWorldWidth, spawn);
+for (int i = 0; i < 120; i++) fast.Update(1f / 120f, new KeyboardState(Keys.D), platforms, FixtureWorldWidth, spawn);
 Near(slow.Position.X, fast.Position.X, "Acceleration distance is consistent across update rates");
 Console.WriteLine($"All {passed} player regression checks passed.");
 int collisionResult = CollisionChecks.Run(args);
 int movementResult = SpeedsterChecks.Run(args);
-Environment.ExitCode = collisionResult == 0 && movementResult == 0 ? 0 : 1;
+int cameraResult = CameraChecks.Run(args);
+int worldResult = WorldTraversalChecks.Run(args);
+Environment.ExitCode = collisionResult == 0 && movementResult == 0 && cameraResult == 0 && worldResult == 0 ? 0 : 1;

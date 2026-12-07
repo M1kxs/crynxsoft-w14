@@ -13,6 +13,7 @@ public sealed class Player
     private bool _dashConsumedAirAllowance;
 
     public Vector2 Position { get; private set; }
+    public Vector2 Center => Position + new Vector2(Width * 0.5f, Height * 0.5f);
     public Vector2 PreviousPosition { get; private set; }
     public Vector2 Velocity { get; private set; }
     public int Width => Tuning.PlayerWidth;

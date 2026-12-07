@@ -1,0 +1,3 @@
+PASS: Right world boundary
+Camera cases: 1 passed, 0 failed, 24 not executed.
+Exit code: 0

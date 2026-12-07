@@ -1,4 +1,5 @@
 using Crynxsoft.Core;
+using Crynxsoft.Camera;
 using Crynxsoft.Entities;
 using Crynxsoft.Effects;
 using Crynxsoft.World;
@@ -18,6 +19,8 @@ public sealed class Game1 : Game
     private KeyboardState _previousKeyboard;
     private bool _showCollisionBounds;
     private readonly SpeedTrail _speedTrail = new();
+    private Camera2D _camera = null!;
+    private bool _showCameraDebug;
 
     public Game1()
     {
@@ -41,6 +44,8 @@ public sealed class Game1 : Game
         _level = new Level();
         _previousKeyboard = Keyboard.GetState();
         _player = new Player(_level.SpawnPosition, _level.Platforms, _previousKeyboard);
+        _camera = new Camera2D(_level.Bounds, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+        _camera.Reset(_player.Center);
         base.Initialize();
     }
 
@@ -62,9 +67,14 @@ public sealed class Game1 : Game
 
         if (keyboard.IsKeyDown(Keys.F3) && _previousKeyboard.IsKeyUp(Keys.F3))
             _showCollisionBounds = !_showCollisionBounds;
+        if (keyboard.IsKeyDown(Keys.F4) && _previousKeyboard.IsKeyUp(Keys.F4))
+            _showCameraDebug = !_showCameraDebug;
 
         _player.Update((float)gameTime.ElapsedGameTime.TotalSeconds, keyboard,
             _level.Platforms, _level.Width, _level.SpawnPosition);
+        if (_player.WasRecoveredThisUpdate) _camera.Reset(_player.Center);
+        else _camera.Update((float)gameTime.ElapsedGameTime.TotalSeconds, _player.Center,
+            _player.Velocity.X, new Vector2(_player.Width, _player.Height));
         _speedTrail.Update((float)gameTime.ElapsedGameTime.TotalSeconds, _player);
         _previousKeyboard = keyboard;
         base.Update(gameTime);
@@ -73,7 +83,7 @@ public sealed class Game1 : Game
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(new Color(8, 15, 32));
-        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.TransformMatrix);
         _level.Draw(_spriteBatch, _pixel);
         _speedTrail.Draw(_spriteBatch, _pixel);
         _player.Draw(_spriteBatch, _pixel);
@@ -82,14 +92,43 @@ public sealed class Game1 : Game
             for (int i = 0; i < _level.Platforms.Count; i++)
                 DrawBounds(_level.Platforms[i].Bounds, Color.Magenta);
             DrawBounds(_player.Bounds, _player.IsGrounded ? Color.Lime : Color.Orange);
-            DrawDebugBar(0, MathF.Abs(_player.Velocity.X) / Tuning.MaxRunSpeed,
-                _player.IsDashing ? Color.Cyan : Color.White);
-            DrawDebugBar(1, 1f - _player.CooldownRemainingSeconds / Tuning.DashCooldown, Color.Cyan);
-            DrawDebugBar(2, _player.AirDashesRemaining / (float)Tuning.MaxAirDashes,
-                _player.AirDashesRemaining > 0 ? Color.Lime : Color.Orange);
         }
         _spriteBatch.End();
+
+        // HUD/debug bars stay fixed in screen space, independent of world scrolling.
+        if (_showCollisionBounds || _showCameraDebug)
+        {
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+            if (_showCollisionBounds)
+            {
+                DrawDebugBar(0, MathF.Abs(_player.Velocity.X) / Tuning.MaxRunSpeed,
+                    _player.IsDashing ? Color.Cyan : Color.White);
+                DrawDebugBar(1, 1f - _player.CooldownRemainingSeconds / Tuning.DashCooldown, Color.Cyan);
+                DrawDebugBar(2, _player.AirDashesRemaining / (float)Tuning.MaxAirDashes,
+                    _player.AirDashesRemaining > 0 ? Color.Lime : Color.Orange);
+            }
+            if (_showCameraDebug) DrawCameraDebug();
+            _spriteBatch.End();
+        }
         base.Draw(gameTime);
+    }
+
+    private void DrawCameraDebug()
+    {
+        Vector2 zoneCorner = _camera.WorldToScreen(_camera.BaseFollowTarget + _camera.Anchor
+            - new Vector2(Tuning.CameraDeadZoneWidth, Tuning.CameraDeadZoneHeight) * 0.5f);
+        DrawBounds(new Rectangle((int)zoneCorner.X, (int)zoneCorner.Y,
+            (int)Tuning.CameraDeadZoneWidth, (int)Tuning.CameraDeadZoneHeight), Color.Yellow);
+        int size = Tuning.CameraDebugMarkerSize;
+        Vector2 anchor = _camera.Anchor;
+        _spriteBatch.Draw(_pixel, new Rectangle((int)anchor.X - size, (int)anchor.Y, size * 2, 1), Color.Cyan);
+        _spriteBatch.Draw(_pixel, new Rectangle((int)anchor.X, (int)anchor.Y - size, 1, size * 2), Color.Cyan);
+        Vector2 center = _camera.WorldToScreen(_player.Center);
+        DrawBounds(new Rectangle((int)center.X - size / 2, (int)center.Y - size / 2, size, size), Color.White);
+        Vector2 baseAnchor = _camera.WorldToScreen(_camera.BaseFollowTarget + anchor);
+        float otherX = baseAnchor.X + _camera.LookAhead;
+        _spriteBatch.Draw(_pixel, new Rectangle((int)MathF.Min(baseAnchor.X, otherX), (int)baseAnchor.Y,
+            (int)MathF.Abs(_camera.LookAhead), Tuning.DebugOutlineThickness), Color.Orange);
     }
 
     private void DrawDebugBar(int row, float fraction, Color color)

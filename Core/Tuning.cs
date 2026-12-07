@@ -39,23 +39,65 @@ public static class Tuning
     public const float MaxFallSpeed = 1000f;
     public const float PlayerSpawnX = 120f;
     public const int GroundHeight = 80;
-    public const int GroundTop = WindowHeight - GroundHeight;
+    public const int GroundTop = 1120;
     public const float PlayerSpawnY = GroundTop - PlayerHeight;
-    public const int WorldWidth = WindowWidth;
-    public const int WorldHeight = WindowHeight;
+    public const int WorldWidth = 7680;
+    public const int WorldHeight = 1440;
     public const float FallingRecoveryY = WorldHeight + PlayerHeight * 2;
     public const float CollisionContactTolerance = 0.001f;
     public const int SurfaceAccentHeight = 2;
     public const int DebugOutlineThickness = 1;
+    public const int ElevatedPlatformHeight = 24;
 
-    // Temporary level layout data, kept separate from movement tuning above.
-    public static readonly Rectangle StartingGround = new(0, GroundTop, 360, GroundHeight);
-    public static readonly Rectangle CentralGround = new(460, GroundTop, 380, GroundHeight);
-    public static readonly Rectangle FinalGround = new(1080, GroundTop, 200, GroundHeight);
-    public static readonly Rectangle ElevatedPlatformA = new(170, 552, 150, 24);
-    public static readonly Rectangle ElevatedPlatformB = new(360, 480, 150, 24);
-    public static readonly Rectangle ElevatedPlatformC = new(550, 400, 150, 24);
-    public static readonly Rectangle ElevatedPlatformD = new(740, 320, 150, 24);
-    public static readonly Rectangle ElevatedPlatformE = new(950, 480, 180, 24);
-    public static readonly Rectangle SolidObstacle = new(780, 544, 40, 96);
+    public const float CameraFollowSharpnessX = 8f;
+    public const float CameraFollowSharpnessY = 5f;
+    public const float CameraDeadZoneWidth = 160f;
+    public const float CameraDeadZoneHeight = 120f;
+    public const float CameraLookAheadMax = 280f;
+    public const float CameraLookAheadTime = 0.30f;
+    public const float CameraLookAheadSharpness = 10f;
+    public const float CameraLookAheadMinSpeed = 80f;
+    public const float CameraHorizontalAnchor = 0.45f;
+    public const float CameraVerticalAnchor = 0.55f;
+    public const float CameraSafeMarginX = 64f;
+    public const float CameraSafeMarginY = 48f;
+    public const int CameraDebugMarkerSize = 8;
+
+    // Explicit, hand-authored development layout. Camera movement never changes this data.
+    public static IReadOnlyList<Rectangle> LevelGeometry { get; } = Array.AsReadOnly(new[]
+    {
+        // A: acceleration corridor and optional steps.
+        new Rectangle(0, GroundTop, 1200, GroundHeight),
+        new Rectangle(600, 1032, 180, 24),
+        new Rectangle(840, 952, 180, 24),
+        // B: precision platforms and a moderate ground gap.
+        new Rectangle(1200, GroundTop, 460, GroundHeight),
+        new Rectangle(1760, GroundTop, 840, GroundHeight),
+        new Rectangle(1260, 1032, 180, 24),
+        new Rectangle(1480, 952, 180, 24),
+        new Rectangle(1700, 872, 180, 24),
+        new Rectangle(1920, 872, 180, 24),
+        new Rectangle(2300, 1032, 180, 24),
+        // C: long approaches around a 240px gap.
+        new Rectangle(2600, GroundTop, 600, GroundHeight),
+        new Rectangle(3440, GroundTop, 660, GroundHeight),
+        // D: 360px dash gap and a thin, jumpable solid obstacle.
+        new Rectangle(4100, GroundTop, 520, GroundHeight),
+        new Rectangle(4980, GroundTop, 420, GroundHeight),
+        new Rectangle(5200, 1024, 8, 96),
+        // E: ground fallback plus a reachable ascending route.
+        new Rectangle(5400, GroundTop, 1400, GroundHeight),
+        new Rectangle(5480, 1032, 180, 24),
+        new Rectangle(5660, 952, 180, 24),
+        new Rectangle(5840, 872, 180, 24),
+        new Rectangle(6020, 792, 180, 24),
+        new Rectangle(6200, 712, 180, 24),
+        new Rectangle(6380, 632, 180, 24),
+        new Rectangle(6560, 552, 180, 24),
+        // F: safe descending steps and boundary stopping area.
+        new Rectangle(6800, GroundTop, 880, GroundHeight),
+        new Rectangle(6800, 712, 180, 24),
+        new Rectangle(7020, 872, 180, 24),
+        new Rectangle(7240, 1032, 180, 24)
+    });
 }

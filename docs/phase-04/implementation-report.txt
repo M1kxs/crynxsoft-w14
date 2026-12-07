@@ -1,0 +1,319 @@
+CRYNXSOFT — PHASE 04 IMPLEMENTATION REPORT
+Date: 2026-12-07 (Europe/Lisbon calendar date)
+Repository: C:\Users\migue\RiderProjects\Crynxsoft_Solution
+
+STATUS AND SUMMARY
+Approved implementation is ready for review. Added a translation-only camera,
+7680x1440 connected development world, dead zones, smooth tracking, actual-
+velocity lookahead, clamping, visibility safeguards, immediate camera recovery,
+world/UI rendering separation and optional F4 overlays. All automated checks
+pass; graphical startup was observed. Human keyboard traversal, camera feel,
+moving trails/UI/debug behaviour and Escape remain pending manual acceptance.
+No Phase 04 commit or push was created.
+
+FILES CREATED (repository-relative)
+Camera/Camera2D.cs
+checks/CameraChecks.cs
+checks/WorldTraversalChecks.cs
+docs/prompts/004-phase-04.md
+docs/phase-04/original-prompt.txt
+docs/phase-04/approved-plan.txt
+docs/phase-04/implementation-report.txt
+docs/phase-04/verification/ (real outputs, layout, source hashes and observations)
+
+FILES MODIFIED
+Game1.cs — camera lifecycle, update/reset after resolved movement, world/UI
+           drawing passes and independent F4 debug overlays.
+Core/Tuning.cs — independent world/ground values, camera tuning, explicit
+                 27-rectangle layout; existing movement values unchanged.
+World/Level.cs — world bounds and construction of the static hand-authored
+                 geometry collection; no camera dependence.
+Entities/Player.cs — only a float Center accessor; no movement logic change.
+checks/PlayerPhysicsChecks.cs — isolate old fixtures, invoke new check suites.
+checks/CollisionChecks.cs — isolate old world-boundary/narrow-route fixtures.
+checks/SpeedsterChecks.cs — derive recovery fixture location from threshold.
+README.md — current camera/world architecture, coordinates, layout, controls,
+            tuning, commands, limitations and pending checklist.
+AGENTS.md — preserve development rules and add camera/world requirements.
+
+DEPENDENCIES AND PRESERVED SYSTEMS
+No dependency, content tool, artwork or graphics resource was added. Existing
+net11.0, MonoGame.Framework.DesktopGL 3.8.6.1 and SDK 11.0.100 remain. Project,
+solution and check-project configuration, collision solver, Platform class,
+SpeedTrail implementation, entry point and prior archives are unchanged.
+Acceleration, braking, jump/gravity/fall values, dash duration/cooldown/air
+rules and effect tuning are unchanged. Existing recovery signal is reused.
+
+FINAL WORLD AND CAMERA TUNING
+Window/viewport: 1280x720, windowed, not resizable, fixed 60 updates/sec.
+World: 7680x1440, origin (0,0), one connected development environment.
+Ground baseline: 1120; ground thickness: 80; elevated thickness: 24.
+Spawn: (120,1056); recovery threshold: player top Y > 1568.
+CameraFollowSharpnessX/Y: 8/5 per second.
+CameraDeadZoneWidth/Height: 160/120 pixels.
+CameraLookAheadMax: 280 pixels (both signs).
+CameraLookAheadTime: 0.30 seconds.
+CameraLookAheadSharpness: 10 per second.
+CameraLookAheadMinSpeed: 80 pixels/sec.
+CameraHorizontalAnchor/VerticalAnchor: 0.45/0.55, or (576,396) viewport pixels.
+CameraSafeMarginX/Y: 64/48 pixels.
+CameraDebugMarkerSize: 8 pixels.
+Viewport size comes from GraphicsDevice.Viewport during initialization; no
+duplicate viewport tuning constant or new resize system was introduced.
+
+ARCHITECTURE AND COORDINATE CONVENTION
+Camera2D stores viewport dimensions, world bounds, Position, persistent base
+follow target and current/target lookahead. Position always means the top-left
+visible world coordinate, never the camera center. The camera accepts resolved
+player center, size and X velocity as values; it never owns Player or Level.
+It can be tested using MonoGame math types without a graphics device.
+
+Player position/center/collision bounds, platforms, spawn/recovery and trail
+samples remain in world space. Screen-space bars/overlays are independent of
+camera movement. Example verified by production methods: camera (1000,200),
+world (1200,350) -> screen (200,150). Screen-to-world reverses this, and round
+trips preserve fractional coordinates within tolerance.
+
+TRANSFORM AND RENDERING PASSES
+TransformMatrix is Matrix.CreateTranslation(-Position.X,-Position.Y,0).
+Game1 begins one world SpriteBatch with that matrix, draws platforms,
+obstacles, existing world-space trails, player and collision outlines, then
+ends it. No drawing method also subtracts camera offsets. If F3/F4 graphics
+are enabled, a second pass without the matrix draws existing bars and F4
+overlays. The empty UI pass is omitted when both debug flags are off.
+PointClamp and existing alpha blending are preserved. Float camera translation
+is retained rather than rounding gameplay positions. This permits smooth
+fractional tracking, with pixel-art shimmer review left to manual observation.
+
+SMOOTH TRACKING AND DEAD ZONES
+The camera tracks the player's actual collision center. A persistent base
+target defines an anchored dead zone: player motion inside its half-width/half-
+height leaves that target unchanged. Crossing an edge adjusts the base only
+enough to put the player back on that edge. The calculation does not use the
+smoothed Position as its reference, avoiding a feedback drift loop.
+
+At no lookahead, the nominal horizontal zone is X496..656 and vertical zone
+is Y336..456. Lookahead is a separate offset, not a change to the base target.
+Both base target and desired camera position are clamped. Each camera axis
+approaches its target using 1-exp(-sharpness*elapsedSeconds), with the slower
+Y sharpness stabilizing vertical tracking. Tests isolate a fixed target for
+30/60/120-step consistency. No spring system or extra settling snap is needed.
+
+LOOKAHEAD AND DASH CAMERA BEHAVIOUR
+Target lookahead is resolved X velocity times 0.30, clamped to +/-280; below
+80px/s it is zero. Current lookahead approaches that target exponentially.
+720px/s produces target 216px; 1500px/s dash caps at 280px, though a brief
+dash may end before current offset reaches it. Direction changes do not
+instantly flip the offset. After a blocked dash, resolved zero X velocity
+brings lookahead back toward zero rather than continuing toward the obstacle.
+Camera logic does not activate, interrupt or otherwise control a dash.
+
+VISIBILITY SAFEGUARD
+After smoothing, a minimum correction keeps the player's full rectangle
+inside the viewport with 64px horizontal/48px vertical margins where possible.
+It never changes player coordinates. Final world clamping takes precedence:
+safe margins may shrink near edges, while the actual player remains visible
+when its bounds are in the world. Falling below the visible world before
+temporary recovery is allowed by the specification. A fast-tracking test and
+every update of the actual continuous route check full-body visibility.
+
+WORLD BOUNDARIES AND SMALL WORLDS
+Camera limits are worldLeft/Top through max(worldLeft,worldRight-viewportWidth)
+and max(worldTop,worldBottom-viewportHeight). Actual limits are X0..6400 and
+Y0..720. Initialization, smoothing, lookahead and reset obey them. Smaller
+worlds remain aligned to world top-left, showing spare background rather than
+creating negative clamp ranges; nonzero-origin fixtures are also tested.
+Player horizontal limits remain a separate world-width constraint: actual
+player X reaches 7648 with width32. It is not stopped at the old 1280 boundary.
+
+RECOVERY AND UPDATE ORDER
+Player.Update still processes movement, collision, support, dash and existing
+recovery once. Game1 then checks WasRecoveredThisUpdate: Reset immediately
+clears base lag, current lookahead and target lookahead, recalculates the
+spawn-relative position and clamps it. It does not interpolate from the old
+distant location. At spawn, camera Position is (0,692). Existing trails update
+afterward and clear on the same recovery flag. Player dash/velocity/facing/
+allowance/input-history rules are unchanged. Recovery remains a development
+tool, not a final defeat/restart state.
+
+FINAL TEMPORARY LEVEL LAYOUT
+All entries below are world-space rectangles loaded once. They are explicit
+hand-authored configuration, not procedural generation. Section A is the
+runway; B precision; C momentum; D dash/obstacle; E ascent; F descent/boundary.
+
+| Section | X | Y | Width | Height |
+| --- | ---: | ---: | ---: | ---: |
+| A | 0 | 1120 | 1200 | 80 |
+| A | 600 | 1032 | 180 | 24 |
+| A | 840 | 952 | 180 | 24 |
+| B | 1200 | 1120 | 460 | 80 |
+| B | 1760 | 1120 | 840 | 80 |
+| B | 1260 | 1032 | 180 | 24 |
+| B | 1480 | 952 | 180 | 24 |
+| B | 1700 | 872 | 180 | 24 |
+| B | 1920 | 872 | 180 | 24 |
+| B | 2300 | 1032 | 180 | 24 |
+| C | 2600 | 1120 | 600 | 80 |
+| C | 3440 | 1120 | 660 | 80 |
+| D | 4100 | 1120 | 520 | 80 |
+| D | 4980 | 1120 | 420 | 80 |
+| D | 5200 | 1024 | 8 | 96 |
+| E | 5400 | 1120 | 1400 | 80 |
+| E | 5480 | 1032 | 180 | 24 |
+| E | 5660 | 952 | 180 | 24 |
+| E | 5840 | 872 | 180 | 24 |
+| E | 6020 | 792 | 180 | 24 |
+| E | 6200 | 712 | 180 | 24 |
+| E | 6380 | 632 | 180 | 24 |
+| E | 6560 | 552 | 180 | 24 |
+| F | 6800 | 1120 | 880 | 80 |
+| F | 6800 | 712 | 180 | 24 |
+| F | 7020 | 872 | 180 | 24 |
+| F | 7240 | 1032 | 180 | 24 |
+
+The ground gaps are 100, 240 and 360px. Ascents rise 80-88px, below the unchanged
+approximately 112px jump rise. Long approaches exceed the roughly 108px needed
+to reach maximum run speed; ground braking requires roughly 86px. Ground
+fallback beneath E prevents an optional climb from becoming an impossible
+mandatory gate. The eight-pixel obstacle can be jumped over. No camera,
+movement or dash tuning was changed to force route success.
+
+Continuous production-controller route: one Player from real spawn crosses
+the B/C/D gaps (using an airborne dash in D), clears the thin obstacle, climbs
+all seven E steps, descends the three F steps and reaches the right stopping
+area without teleporting, penetration or recovery. Actual log: 2017 simulated
+updates; minimum camera Y=76.92; final player X=7643.009, Y=1056, within the
+route driver's five-pixel stopping tolerance. A separate exact-boundary case
+reaches player X7648 and camera X6400. The simulated update count is not a
+measured frame rate or final level playtime.
+
+No culling/partitioning is needed for 27 solids. Drawing all of them keeps
+rendering simple and collision always retains all geometry, including off-
+screen objects. No decorative background was added; navy/rectangular world
+graphics suffice for this phase. This is not the final 2-3-minute level.
+
+BUILD COMMAND AND ACTUAL RESULT
+PowerShell:
+$crynxsoftDotnet = 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe'
+$crynxsoftRepository = 'C:\Users\migue\RiderProjects\Crynxsoft_Solution'
+& $crynxsoftDotnet build "$crynxsoftRepository\Crynxsoft_Solution.slnx" --nologo
+
+Actual final build after restoring the deliberate defect:
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Crynxsoft -> C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.dll
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:00.18
+Exit code: 0
+
+TEST COMMAND AND ACTUAL RESULTS
+& $crynxsoftDotnet run --project "$crynxsoftRepository\checks\Crynxsoft.Checks.csproj"
+
+Final complete run:
+All 24 player regression checks passed.
+Collision cases: 20 passed, 0 failed, 0 not executed.
+Speedster cases: 29 passed, 0 failed, 0 not executed.
+Camera cases: 25 passed, 0 failed, 0 not executed.
+World cases: 4 passed, 0 failed, 0 not executed.
+Exit code: 0
+
+The old 1280-wide/640-ground fixtures are now explicit, preserving their
+original collision/movement assertions while avoiding dependence on the new
+layout. The former route remains a fixture; the new world route is separate.
+The speedster recovery fixture uses the configured threshold plus one rather
+than assuming Y850 is below the world. No expectation was weakened to hide
+a physics change; actual movement code is unchanged apart from Center.
+
+The first combined run passed existing checks and 24 initial camera cases,
+but failed the expanded route at the thin obstacle. Its approach from X5080
+landed short. The driver now approaches to X5140 and accepts either an on-top
+landing or a true far-side clearance; penetration/recovery/wrong-side landing
+still fail. Production geometry was unchanged. After the corrected route and
+an added interrupted-dash case, all final cases pass. Initial output is kept.
+
+DELIBERATE FAILURE VERIFICATION
+Selected command:
+& $crynxsoftDotnet run --project "$crynxsoftRepository\checks\Crynxsoft.Checks.csproj" -- --camera-only '--filter=Right world boundary'
+
+Correct code: 1 camera case passed, 0 failed, 24 not executed; exit0.
+Temporarily changed the actual production maximum-X calculation from
+WorldBounds.Right - ViewportWidth to WorldBounds.Right - ViewportWidth + 32f.
+The unchanged test then reported:
+FAIL: Right world boundary: 7680-wide world minus 1280 viewport must clamp to 6400; expected 6400, actual 6432
+Camera cases: 0 passed, 1 failed, 24 not executed.
+Exit code: 1
+
+Restored original Camera2D.cs bytes in finally, verified matching before/after
+SHA256 values, rebuilt and ran the complete suite successfully. The expected
+6400 comes from the independent explicit fixture, not the broken production
+calculation. No defect or changed expectation remains. The selected run skips
+other suites intentionally; final run executes them all. This is additional
+camera evidence, not the later required patrol-agent failure demonstration.
+
+GRAPHICAL VERIFICATION
+Using the Windows computer-use skill, ran and observed the restored game:
+title, visible cursor, player/ground/raised platforms at camera-relative spawn
+positions and initially hidden debug overlays. Initial camera (0,692) places
+ground1120 at screen428, consistent with the observed window. Windows scaling
+enlarged the physical screenshot relative to the 1280x720 backbuffer.
+An automated F4 tap after focusing produced no observable overlay change;
+this is inconclusive. Scrolling feel, trails/UI alignment in motion, physical
+controls, F3/F4 and Escape remain pending. Closed using the window close button;
+tracked process exited0 with no captured stdout/stderr. That is not an Escape
+pass or graphical traversal verification.
+Skill: C:/Users/migue/.codex/plugins/cache/openai-bundled/computer-use/26.1201.41126/skills/computer-use/SKILL.md
+
+MANUAL CHECKLIST — PENDING
+Run:
+& $crynxsoftDotnet run --project "$crynxsoftRepository\Crynxsoft.csproj" --no-build
+Click the game window to focus, then verify:
+[ ] A/D and arrows, acceleration/release/reversal/opposite input, jump, both
+    Shift keys, cooldown/air limits and held-key prevention remain functional.
+[ ] Travel beyond X1280; smooth horizontal following reveals upcoming ground,
+    platforms and gaps, with no change to physical coordinates/collision.
+[ ] At low speeds, dead zones reduce unnecessary movement. Stationary camera
+    settles without visible jitter; reversal changes lookahead smoothly.
+[ ] Running/dashing remain visible; blocked dash lookahead returns smoothly.
+[ ] Cross B/C/D gaps and the thin obstacle, then climb E and descend F.
+[ ] Vertical tracking supports jumps/landings and meaningful elevation changes
+    without repeated unnecessary bobbing or player disappearance.
+[ ] Left/right/top/bottom camera boundaries behave sensibly where reachable;
+    right stopping area permits braking/reversal without exposing outside world.
+[ ] Player/platforms/collision outlines and historical trails remain aligned;
+    F3 bars stay fixed while world geometry scrolls.
+[ ] F4 independently toggles dead-zone/anchor/player/lookahead graphics, and
+    can hide them again; F3 remains functional.
+[ ] Fall far from spawn: player/dash/trails reset and the camera returns in
+    the same update, with no sweep from the old location or stale lookahead.
+[ ] Review fractional-scroll pixel-art stability and overall camera feel.
+[ ] Escape closes the game; Rider runs the existing project using .NET11.
+
+KNOWN LIMITATIONS AND REMAINING PLACEHOLDERS
+No failing automated production case remains. Human gameplay/camera feel is
+not verified. Pixel-art fractional translation may require visual tuning;
+no rendering pixel snapping was added. Visibility margins yield to world
+bounds; a below-world falling player may leave view before recovery. The
+viewport is fixed; changing resize behaviour would need a later explicit task.
+Existing axis-separated/static collision and timestep limitations remain.
+No performance improvement/frame-rate claim was measured or made.
+
+All graphics are placeholders: navy background, white player, slate platforms,
+blue obstacle, cyan accents/trails, collision outlines, speed/cooldown/air
+bars and F4 overlays, drawn with the shared white texture. The world and
+falling recovery are temporary. No final art, animations, enemies, health,
+combat, camera zoom/rotation/shake, advanced parallax, final game states or
+extra abilities. These procedural graphics do not count as required AI images.
+
+DEVIATIONS AND GIT
+No substantive deviation from the approved plan. The optional screen-space
+pass runs only when it has debug content. Culling/background were omitted as
+planned. Route-driver tuning addressed a test approach failure, without
+changing production physics or the implemented world layout. All proposed
+camera values and the approved 64/48 visibility margins were retained.
+Prior commits fb7ce5f, 9a4c606 and f68116c are preserved; previous archives are
+untouched. No staging, commit, remote creation, push or history rewrite.
+
+Suggested commit message after review and necessary verification:
+feat: implement Crynxsoft side-scrolling camera and expanded world

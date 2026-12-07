@@ -1,0 +1,41 @@
+CRYNXSOFT PHASE 04 — APPROVED PLAN RECORD
+Date: 2026-12-07
+
+The user approved the proposed plan and asked whether permissions were needed.
+The agent explained that existing-repository writes/builds outside the chat
+workspace would use the app's permission review. This is a faithful plan
+summary, not a platform transcript export. Original request is copied verbatim.
+
+Goal: Add a translation-only camera and connected 7680x1440 development world
+while preserving the 1280x720 window, net11.0, MonoGame 3.8.6.1 and movement.
+Baseline: clean master at f68116c (Phase 03), with 9a4c606 and fb7ce5f preserved.
+
+Camera: top-left world-space position; persistent horizontal/vertical dead-zone
+base target; separate actual-velocity lookahead; exponential X/Y smoothing;
+world clamp; safe margins 64px X/48px Y; explicit immediate recovery reset;
+matching Matrix/WorldToScreen/ScreenToWorld. Small worlds align to top-left.
+Use the request's proposed sharpness/anchors/lookahead/dead-zone values.
+
+Rendering: one world translation for platforms, effects, player and collision
+outlines; separate untransformed screen pass for UI. Preserve PointClamp;
+use float camera translation initially, no gameplay rounding. Add optional F4
+graphical debugging, initially off; preserve F3. Omit culling/decorative city
+background initially because a modest explicit rectangle list is sufficient.
+
+World: six connected sections A-F as requested; baseline ground Y1120;
+spawn (120,1056); recovery threshold 1568. Hand-authored geometry centralized
+in Tuning. Long approaches, moderate/wider gaps, dash obstacle, 80-88px climbs,
+descending route and boundary stopping area. Verify an actual continuous route.
+
+Testing: reuse existing dependency-free runner; isolate former one-screen
+fixtures rather than changing mechanics. Add camera cases, world-boundary,
+continuous route, visibility and recovery integration. Demonstrate a right
+boundary defect against independent expected maximum X=6400, restore exact
+source and rerun. Mark unobserved graphical behaviour pending.
+
+Files: create Camera/Camera2D.cs, checks/CameraChecks.cs,
+checks/WorldTraversalChecks.cs and Phase 04 records. Modify Game1, Tuning,
+Level, Player (center only), existing check sources, README and AGENTS.
+No dependency, collision-solver, trail-storage or project/solution changes.
+No camera zoom/rotation/shake, new movement, enemies, streaming, final artwork,
+commit, push, remote creation or history rewrite.

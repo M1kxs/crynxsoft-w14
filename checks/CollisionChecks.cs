@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Input;
 
 internal static class CollisionChecks
 {
+    private const int FixtureWorldWidth = 1280;
     private const float Step = 1f / Tuning.UpdatesPerSecond;
     private const float Tolerance = 0.002f;
     private static readonly KeyboardState Idle = new();
@@ -76,7 +77,7 @@ internal static class CollisionChecks
 
     private static Vector2 Horizontal(Vector2 position, ref Vector2 velocity, IReadOnlyList<Platform> solids,
         float deltaSeconds = 1f) => CollisionSystem.MoveHorizontal(position, ref velocity,
-            Tuning.PlayerWidth, Tuning.PlayerHeight, deltaSeconds, Tuning.WorldWidth, solids);
+            Tuning.PlayerWidth, Tuning.PlayerHeight, deltaSeconds, FixtureWorldWidth, solids);
 
     private static Vector2 Vertical(Vector2 position, ref Vector2 velocity, IReadOnlyList<Platform> solids,
         float deltaSeconds = 1f) => CollisionSystem.MoveVertical(position, ref velocity,
@@ -94,7 +95,7 @@ internal static class CollisionChecks
         Near(velocity.Y, 0, "Landing cancels downward velocity");
         Require(Supported(position, solids), "Landing must establish support");
         var player = new Player(new Vector2(100, 100), solids);
-        player.Update(1f, Idle, solids, Tuning.WorldWidth, new Vector2(100, 236));
+        player.Update(1f, Idle, solids, FixtureWorldWidth, new Vector2(100, 236));
         Require(player.IsGrounded, "Player integration must become grounded");
     }
 
@@ -133,7 +134,7 @@ internal static class CollisionChecks
         var spawn = new Vector2(99.75f, 236);
         var player = new Player(spawn, solids);
         Require(player.IsGrounded, "One pixel of overlap should support feet");
-        player.Update(Step, new KeyboardState(Keys.D), solids, Tuning.WorldWidth, spawn);
+        player.Update(Step, new KeyboardState(Keys.D), solids, FixtureWorldWidth, spawn);
         Require(!player.IsGrounded && player.Velocity.Y > 0, "Support must disappear in departure update");
         Require(player.Position.Y > spawn.Y, "Gravity must move player downward immediately");
     }
@@ -145,7 +146,7 @@ internal static class CollisionChecks
         var player = new Player(spawn, solids);
         for (int i = 0; i < 3600; i++)
         {
-            player.Update(Step, Idle, solids, Tuning.WorldWidth, spawn);
+            player.Update(Step, Idle, solids, FixtureWorldWidth, spawn);
             Require(player.IsGrounded, "Grounded state must not flicker");
             Near(player.Position.Y, 236, "Standing feet must not drift");
         }
@@ -211,7 +212,7 @@ internal static class CollisionChecks
     {
         var solids = new[] { Solid(200, 0, 40, 600) };
         var player = new Player(new Vector2(168, 300), solids);
-        player.Update(Step, new KeyboardState(Keys.D, Keys.Space), solids, Tuning.WorldWidth, Vector2.Zero);
+        player.Update(Step, new KeyboardState(Keys.D, Keys.Space), solids, FixtureWorldWidth, Vector2.Zero);
         Require(!player.IsGrounded && player.Velocity.Y > 0, "Wall contact must not allow wall jump");
         Near(player.Position.X, 168, "Player must stay against wall");
     }
@@ -245,7 +246,7 @@ internal static class CollisionChecks
         var solids = new[] { Solid(0, 300, 100, 24) };
         var spawn = new Vector2(99.75f, 236);
         var player = new Player(spawn, solids);
-        player.Update(Step, new KeyboardState(Keys.D, Keys.Space), solids, Tuning.WorldWidth, spawn);
+        player.Update(Step, new KeyboardState(Keys.D, Keys.Space), solids, FixtureWorldWidth, spawn);
         Require(!player.IsGrounded && player.Velocity.Y > 0, "No coyote jump after moving off support");
     }
 
@@ -254,11 +255,11 @@ internal static class CollisionChecks
         var solids = new[] { Solid(0, 300, 300, 24), Solid(80, 150, 100, 24) };
         var spawn = new Vector2(100, 236);
         var player = new Player(spawn, solids);
-        player.Update(Step, new KeyboardState(Keys.Space), solids, Tuning.WorldWidth, spawn);
+        player.Update(Step, new KeyboardState(Keys.Space), solids, FixtureWorldWidth, spawn);
         bool hitCeiling = false;
         for (int i = 0; i < 30; i++)
         {
-            player.Update(Step, Idle, solids, Tuning.WorldWidth, spawn);
+            player.Update(Step, Idle, solids, FixtureWorldWidth, spawn);
             if (MathF.Abs(player.Position.Y - 174) <= Tolerance && player.Velocity.Y == 0)
             {
                 hitCeiling = true;
@@ -267,7 +268,7 @@ internal static class CollisionChecks
         }
         Require(hitCeiling, "Jump must actually reach the fixture ceiling");
         Require(!player.IsGrounded, "Ceiling hit must not ground player");
-        player.Update(Step, new KeyboardState(Keys.Space), solids, Tuning.WorldWidth, spawn);
+        player.Update(Step, new KeyboardState(Keys.Space), solids, FixtureWorldWidth, spawn);
         Require(player.Velocity.Y > 0, "Fresh Space after ceiling hit must not jump");
     }
 
@@ -313,10 +314,14 @@ internal static class CollisionChecks
 
     private static void TraverseLevel()
     {
-        var level = new Level();
-        var player = new Player(level.SpawnPosition, level.Platforms);
-        var targets = new[] { Tuning.ElevatedPlatformA, Tuning.ElevatedPlatformB,
-            Tuning.ElevatedPlatformC, Tuning.ElevatedPlatformD, Tuning.ElevatedPlatformE };
+        var platforms = new[] { Solid(0, 640, 360, 80), Solid(460, 640, 380, 80),
+            Solid(1080, 640, 200, 80), Solid(170, 552, 150, 24), Solid(360, 480, 150, 24),
+            Solid(550, 400, 150, 24), Solid(740, 320, 150, 24), Solid(950, 480, 180, 24),
+            Solid(780, 544, 40, 96) };
+        var spawn = new Vector2(120, 576);
+        var player = new Player(spawn, platforms);
+        var targets = new[] { platforms[3].Bounds, platforms[4].Bounds, platforms[5].Bounds,
+            platforms[6].Bounds, platforms[7].Bounds };
         foreach (Rectangle target in targets)
         {
             Require(player.IsGrounded, "Each route jump must begin on actual support");
@@ -333,8 +338,8 @@ internal static class CollisionChecks
                 KeyboardState keyboard = frame == 0
                     ? (direction != 0 ? new KeyboardState(movementKey, Keys.Space) : new KeyboardState(Keys.Space))
                     : (direction != 0 ? new KeyboardState(movementKey) : Idle);
-                player.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
-                RequireNoPenetration(player, level.Platforms);
+                player.Update(Step, keyboard, platforms, FixtureWorldWidth, spawn);
+                RequireNoPenetration(player, platforms);
                 if (frame > 0 && player.IsGrounded)
                 {
                     Near(player.Position.Y + player.Height, target.Top, "Route must land on intended elevation");
@@ -356,8 +361,8 @@ internal static class CollisionChecks
                     : Math.Sign(desiredSpeed - player.Velocity.X);
                 KeyboardState keyboard = direction == 0 ? Idle
                     : new KeyboardState(direction > 0 ? Keys.D : Keys.A);
-                player.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
-                RequireNoPenetration(player, level.Platforms);
+                player.Update(Step, keyboard, platforms, FixtureWorldWidth, spawn);
+                RequireNoPenetration(player, platforms);
                 Require(player.IsGrounded, "Route must stay on platform while preparing its next jump");
                 if (MathF.Abs(desiredX - player.Position.X) < 5f && MathF.Abs(player.Velocity.X) <= 40f)
                 {
@@ -371,11 +376,11 @@ internal static class CollisionChecks
         // Walk off E to the final ground; no teleports or direct position assignments.
         for (int i = 0; i < 120; i++)
         {
-            player.Update(Step, new KeyboardState(Keys.D), level.Platforms, level.Width, level.SpawnPosition);
-            RequireNoPenetration(player, level.Platforms);
+            player.Update(Step, new KeyboardState(Keys.D), platforms, FixtureWorldWidth, spawn);
+            RequireNoPenetration(player, platforms);
         }
-        Near(player.Position.Y + player.Height, Tuning.FinalGround.Top, "Route ends on final ground");
-        Require(player.IsGrounded && player.Position.X >= Tuning.FinalGround.Left, "Final ground must be reached without recovery");
+        Near(player.Position.Y + player.Height, 640, "Route ends on final ground");
+        Require(player.IsGrounded && player.Position.X >= 1080, "Final ground must be reached without recovery");
     }
 
     private static void RequireNoPenetration(Player player, IReadOnlyList<Platform> solids)

@@ -1,0 +1,38 @@
+Git status:
+## master
+ M AGENTS.md
+ M Core/Tuning.cs
+ M Entities/Player.cs
+ M Game1.cs
+ M README.md
+ M World/Level.cs
+ M checks/CollisionChecks.cs
+ M checks/PlayerPhysicsChecks.cs
+ M checks/SpeedsterChecks.cs
+?? Camera/
+?? checks/CameraChecks.cs
+?? checks/WorldTraversalChecks.cs
+?? docs/phase-04/
+?? docs/prompts/004-phase-04.md
+
+Latest commits:
+f68116c Phase 03
+9a4c606 Phase 02
+fb7ce5f Phase 01
+
+Tracked diff statistics:
+ AGENTS.md                     |  15 ++++-
+ Core/Tuning.cs                |  68 +++++++++++++++++-----
+ Entities/Player.cs            |   1 +
+ Game1.cs                      |  51 +++++++++++++++--
+ README.md                     | 128 ++++++++++++++++++++++++++++++++----------
+ World/Level.cs                |  21 +++----
+ checks/CollisionChecks.cs     |  47 +++++++++-------
+ checks/PlayerPhysicsChecks.cs |  28 +++++----
+ checks/SpeedsterChecks.cs     |   2 +-
+ 9 files changed, 265 insertions(+), 96 deletions(-)
+
+PASS: whitespace check; HEAD f68116c preserved; no staged changes.
+PASS: protected project/solver/trail/platform/configuration and prior archives unchanged.
+PASS: Player differs only by Center accessor; previous movement tuning declarations preserved.
+No commit, push, remote creation or history rewrite.

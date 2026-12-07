@@ -10,22 +10,19 @@ public sealed class Level
     public Vector2 SpawnPosition { get; } = new(Tuning.PlayerSpawnX, Tuning.PlayerSpawnY);
     public int Width => Tuning.WorldWidth;
     public int Height => Tuning.WorldHeight;
+    public Rectangle Bounds => new(0, 0, Width, Height);
 
     public Level()
     {
-        // The collection is built once. Collision updates only read these static solids.
-        Platforms = Array.AsReadOnly(new[]
+        var platforms = new Platform[Tuning.LevelGeometry.Count];
+        for (int i = 0; i < platforms.Length; i++)
         {
-            new Platform(Tuning.StartingGround),
-            new Platform(Tuning.CentralGround),
-            new Platform(Tuning.FinalGround),
-            new Platform(Tuning.ElevatedPlatformA, Color.SlateGray),
-            new Platform(Tuning.ElevatedPlatformB, Color.SlateGray),
-            new Platform(Tuning.ElevatedPlatformC, Color.SlateGray),
-            new Platform(Tuning.ElevatedPlatformD, Color.SlateGray),
-            new Platform(Tuning.ElevatedPlatformE, Color.SlateGray),
-            new Platform(Tuning.SolidObstacle, Color.SteelBlue)
-        });
+            Rectangle bounds = Tuning.LevelGeometry[i];
+            Color color = bounds.Y == Tuning.GroundTop ? Color.DarkSlateGray
+                : bounds.Height == Tuning.ElevatedPlatformHeight ? Color.SlateGray : Color.SteelBlue;
+            platforms[i] = new Platform(bounds, color);
+        }
+        Platforms = Array.AsReadOnly(platforms);
     }
 
     public void Draw(SpriteBatch spriteBatch, Texture2D pixel)

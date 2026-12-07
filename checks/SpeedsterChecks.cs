@@ -309,7 +309,7 @@ internal static class SpeedsterChecks
     }
     private static void Recovery()
     {
-        var p = new Player(new Vector2(120, 850), Array.Empty<Platform>());
+        var p = new Player(new Vector2(120, Tuning.FallingRecoveryY + 1), Array.Empty<Platform>());
         var trail = new SpeedTrail();
         var running = Running();
         trail.Update(0.03f, running);

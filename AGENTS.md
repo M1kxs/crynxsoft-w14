@@ -19,7 +19,7 @@
 17. Never fabricate successful builds, test results, or commits.
 18. Follow the Goal, Context, Constraints, Done, and Not now format for future development tasks.
 
-Phase 01 establishes the window, controls, gravity, placeholders, and basic ground collision. Phase 02 adds static platforms, collision, bounds debugging, and recovery. Phase 03 adds momentum movement, dash, and bounded procedural speed effects. Preserve previous commits and records. No remote creation or pushing is authorized. Do not create a phase commit before user review and necessary verification.
+Phase 01 establishes the window, controls, gravity, placeholders, and basic ground collision. Phase 02 adds static platforms/collision and recovery; Phase 03 adds momentum/dash/effects; Phase 04 adds a separate camera, world/UI rendering passes and an expanded development world. Preserve previous commits and records. No remote creation or pushing is authorized. Do not create a phase commit before user review and necessary verification.
 
 ## Collision development rules
 
@@ -44,3 +44,16 @@ Phase 01 establishes the window, controls, gravity, placeholders, and basic grou
 - Recovery resets movement/dash state and clears effects without fresh held-key presses.
 - Test production movement logic and rerun collision checks after movement changes.
 - Never fabricate builds, gameplay observations, test results, or failure demonstrations.
+
+## Camera and world rules
+
+- Gameplay/platform/collision/effect coordinates remain world-space and independent of the camera.
+- The camera must never modify player physics or level geometry.
+- Use delta time for camera smoothing and centralize camera/world tuning in Tuning.cs.
+- Camera.Position is viewport top-left in world space; apply one consistent translation to world drawing.
+- Render screen-space UI without the camera transformation.
+- Player boundaries use world dimensions, never viewport dimensions.
+- After explicit player recovery, reset camera/base/lookahead immediately before drawing.
+- Preserve existing speedster mechanics and rerun production gameplay checks after camera changes.
+- Test actual camera logic without a graphics device; preserve independent failure-test expectations.
+- Never fabricate successful builds, gameplay observations or automated outcomes.
