@@ -1,0 +1,31 @@
+Git status:
+## master
+ M AGENTS.md
+ M Core/Tuning.cs
+ M Entities/Player.cs
+ M Game1.cs
+ M README.md
+ M checks/CollisionChecks.cs
+ M checks/PlayerPhysicsChecks.cs
+?? Effects/
+?? checks/SpeedsterChecks.cs
+?? docs/phase-03/
+?? docs/prompts/003-phase-03.md
+
+Latest commits:
+9a4c606 Phase 02
+fb7ce5f Phase 01
+
+Tracked diff statistics:
+ AGENTS.md                     |  13 ++-
+ Core/Tuning.cs                |  30 +++++-
+ Entities/Player.cs            | 162 ++++++++++++++++++++++++++-----
+ Game1.cs                      |  20 ++++
+ README.md                     | 218 ++++++++++++++++++++++--------------------
+ checks/CollisionChecks.cs     |  36 +++++--
+ checks/PlayerPhysicsChecks.cs |  77 +++++++--------
+ 7 files changed, 373 insertions(+), 183 deletions(-)
+
+PASS: whitespace check; baseline HEAD unchanged; no staged changes.
+PASS: project/solution/check project, collision solver, Level/Platform, entry point, .gitignore and prior archives unchanged.
+No commit, push, remote creation or history rewrite performed.

@@ -1,0 +1,276 @@
+CRYNXSOFT — PHASE 03 IMPLEMENTATION REPORT
+Date: 2026-12-07 (Europe/Lisbon calendar date)
+Repository: C:\Users\migue\RiderProjects\Crynxsoft_Solution
+
+STATUS
+Approved implementation is ready for review. Build and automated checks pass.
+The real game opened and its adjusted level was observed. Keyboard gameplay,
+moving trail appearance, F3 and Escape remain pending manual verification.
+No Phase 03 commit, push or history rewrite was performed.
+
+SUMMARY
+Added progressive acceleration, ground/air deceleration, directional braking,
+facing, momentum-preserving jumping, timed dash/cooldown/air limits, bounded
+afterimages, recovery resets, and optional F3 development bars. Normal and
+dash movement share the unchanged Phase 02 collision solver. Both approved
+layout adjustments were made; no other geometry was changed.
+
+FILES CREATED (repository-relative)
+Effects/SpeedTrail.cs
+checks/SpeedsterChecks.cs
+docs/prompts/003-phase-03.md
+docs/phase-03/original-prompt.txt
+docs/phase-03/approved-plan.txt
+docs/phase-03/implementation-report.txt
+docs/phase-03/verification/ (actual results, hashes and observations)
+
+FILES MODIFIED
+Core/Tuning.cs — replace fixed speed with centralized speedster constants;
+                 add effect/debug values and the two approved layout changes.
+Entities/Player.cs — momentum, dash lifecycle, facing, eligibility, recovery.
+Game1.cs — coordinate trails and F3 bars; gameplay remains in Player.
+checks/PlayerPhysicsChecks.cs — adapt regressions for acceleration/deceleration
+                               and invoke the new speedster case runner.
+checks/CollisionChecks.cs — preserve all 20 cases; adapt tiny edge fixtures
+                           and route input driver for acceleration/braking.
+README.md — current mechanics, tuning, controls, geometry, instructions,
+            limitations, test results and pending checklist.
+AGENTS.md — preserve original rules; add speedster development requirements.
+
+DEPENDENCIES
+None added. Existing MonoGame.Framework.DesktopGL remains 3.8.6.1; net11.0,
+solution, project, existing check project, collision solver and Level class
+remain unchanged. Existing local SDK 11.0.100 was used. No new artwork,
+texture, content pipeline, testing framework, particle library or physics engine.
+
+FINAL GAMEPLAY TUNING
+Window/world: 1280x720; fixed 60 updates/sec; player 32x64.
+MaxRunSpeed: 720 px/s.
+GroundAcceleration: 2400 px/s^2.
+GroundDeceleration: 3000 px/s^2.
+DirectionChangeDeceleration: 4200 px/s^2.
+AirAcceleration: 1200 px/s^2.
+AirDeceleration: 350 px/s^2.
+AirDirectionChangeDeceleration: 1800 px/s^2.
+DashSpeed: 1500 px/s; DashDuration: 0.16s; DashCooldown: 0.85s.
+DashExitSpeedMultiplier: 1.0; MaxAirDashes: 1; default facing: right (1).
+PlayerJumpSpeed: 650 px/s upward; Gravity: 1800 px/s^2;
+MaxFallSpeed: 1000 px/s (all preserved).
+SpeedTrailThreshold: 480 px/s; TrailSpawnInterval: 0.025s;
+TrailLifetime: 0.18s; MaxTrailCount: 12; TrailInitialOpacity: 0.35.
+DashTrailOpacityMultiplier: 1.8 (initial dash opacity 0.63).
+Contact tolerance: 0.001px (preserved); timer tolerance: 0.000001s.
+Spawn: (120,576); recovery threshold: player top Y > 848 (preserved).
+Debug bars: X16, Y16, width160, height8, row spacing14.
+All proposed movement/dash/trail tuning values were retained. No duplicate
+legacy PlayerMoveSpeed remains in production.
+
+ACCELERATION, RELEASE AND DIRECTIONAL BRAKING
+Ordinary velocity approaches the input target without overshoot. The helper
+integrates each linear acceleration segment, followed by any constant-speed
+remainder, rather than multiplying end-of-frame speed over the whole frame.
+Reversal first spends time braking toward zero, then accelerates the other
+way for remaining time. Separate sweeps handle the two direction segments;
+forward/backward movement is not hidden inside a cancelling displacement.
+Neutral/opposite input decelerates toward zero without choosing a side or
+oscillating past zero. Ground and air use their configured rates.
+
+MOMENTUM JUMPING AND AIR CONTROL
+Jumping changes vertical velocity, not by zeroing horizontal speed. Running
+jumps travel farther without gaining jump height. The supported launch update
+uses ground movement rates; subsequent airborne updates use air rates. Air
+release preserves more momentum, while opposite input still brakes before
+reversing. Existing fresh Space, support, fall cap, no double jump, no coyote
+time and no buffering guarantees remain. Facing defaults right, follows valid
+directional input and is retained under neutral/opposing input.
+
+DASH LIFECYCLE AND TIME ACCOUNTING
+The smallest state representation is existing support plus IsDashing, explicit
+remaining-duration/cooldown timers, direction and air allowance. Either Shift
+is a logical dash input; holding it or pressing during cooldown does not queue
+an activation. A fresh eligible press stores directional input or facing,
+sets X velocity to +/-1500 and Y velocity to zero. Active dash locks direction,
+suspends gravity and ignores ordinary acceleration/braking/jump activation.
+Facing may follow new input, but stored dash direction stays locked.
+
+If the update crosses duration expiry, spend only the remaining active time
+at dash speed, set exit velocity to +/-720, and simulate leftover time normally.
+On collision, use resolved distance divided by dash speed to obtain contact
+time; cancel immediately, leave blocked X velocity zero and process remaining
+time normally. No exit velocity is restored into the obstacle. Every dash
+movement goes through CollisionSystem; there is no teleport or invulnerability.
+
+Cooldown begins at completion/interruption. Only elapsed time after that event
+reduces it, and it clamps at zero. A press while cooling down is consumed as
+input history rather than queued. One air dash is allowed between actual
+supported states. A ground dash continuing off a ledge consumes the allowance.
+Walls and undersides cannot refill it; a genuine landing can. Cooldown and
+air allowance are independent gates.
+
+RECOVERY
+The existing threshold/spawn architecture is retained. Recovery resets
+position/previous position, velocity, active dash, timers, air allowance,
+facing/dash direction and dash bookkeeping. WasRecoveredThisUpdate notifies
+SpeedTrail to clear without spawning a new sample. Input history survives,
+preventing held Space/Shift from becoming fresh presses. This is development
+recovery, not the final defeat/restart system.
+
+COLLISION COMPATIBILITY
+The existing solver already checks full movement paths and nearest crossed
+faces, so it was not rewritten. At 60 updates/sec, normal maximum and dash
+move 12 and 25 pixels respectively. Controller tests cover both against thin
+walls, dash interruption both ways and world bounds. All 20 Phase 02 cases
+pass, including ceilings, gaps, edges, support and selected 20,000-pixel
+single-axis sweeps against one-pixel geometry.
+
+Limits remain: horizontal-first axis resolution, static solids and valid
+initial placement. It does not repair initial overlaps or provide continuous
+diagonal time-of-impact physics. Specific tests are not a promise of arbitrary
+future speeds. Vertical motion remains semi-implicit Euler, so timestep changes
+may slightly affect jump arcs/support-transition timing.
+
+SPEED TRAIL AND DEBUG RENDERING
+SpeedTrail reads Player state only. It samples above threshold or while dash
+is active, stores positions/ages/dash flags in one fixed array, compacts live
+samples in place, evicts oldest if full and computes fading opacity. At most
+one sample is added per update, deliberately avoiding duplicate afterimages
+after slow frames. No per-update effect collections/textures are allocated.
+Running samples are cyan; dash samples are brighter pale cyan. Both draw
+behind the opaque white player using the existing pixel texture.
+
+F3 still toggles collision bounds and now adds unlabelled top-left speed,
+cooldown and air-allowance bars. Speed highlights cyan during dash; spent air
+allowance uses an orange empty outline. Default is off. Graphics flags and
+effects do not enter collision or movement calculations.
+
+TEMPORARY LEVEL ADJUSTMENTS
+A: (170,560,150,24) -> (170,552,150,24), opening the runway by making the
+underside flush with the standing player's head. Initial ascent becomes 88px
+and remains below the unchanged approximately 112px jump rise.
+Final ground: (940,640,340,80) -> (1080,640,200,80), widening the second gap
+from 100px to 240px while keeping world bounds. Other seven solids unchanged.
+The 240px gap supports airborne-dash testing but need not require dash alone.
+
+Maximum run speed takes roughly 0.30s/108px to build; ground braking takes
+roughly 86px. The starting runway accommodates those estimates. A single
+window is too short for prolonged sustained speed, so open test fixtures
+provide focused coverage without adding a camera or a second playable level.
+
+The old route driver initially undershot D after launching near C's edge.
+It now drives toward each supported platform's centre and brakes/settles
+before the next jump. The passing continuous route never sets position or
+teleports between legs; every update checks for penetration. Recorded landings:
+A (188.00,488.00), B (360.69,416.00), C (548.93,336.00),
+D (738.94,256.00), E (1003.47,416.00), then final ground.
+
+BUILD COMMAND AND ACTUAL RESULT
+PowerShell:
+$crynxsoftDotnet = 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe'
+$crynxsoftRepository = 'C:\Users\migue\RiderProjects\Crynxsoft_Solution'
+& $crynxsoftDotnet build "$crynxsoftRepository\Crynxsoft_Solution.slnx" --nologo
+
+Actual final build after restoring the deliberate defect:
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Crynxsoft -> C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.dll
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+Time Elapsed 00:00:00.19
+Exit code: 0
+
+TEST COMMAND AND ACTUAL RESULTS
+& $crynxsoftDotnet run --project "$crynxsoftRepository\checks\Crynxsoft.Checks.csproj"
+
+Final output summary:
+All 24 player regression checks passed.
+Collision cases: 20 passed, 0 failed, 0 not executed.
+Speedster cases: 29 passed, 0 failed, 0 not executed.
+Exit code: 0
+
+The 24 regressions adapt intentional instant-speed/stopping changes while
+retaining input, jump, gravity and boundary checks. Collision edge fixtures
+begin 0.25px before departure because acceleration makes the first step smaller.
+The 20 collision cases remain, with the route input driver adapted as above.
+The 29 speedster cases cover the requested 15 categories plus time splitting,
+multiple rates, facing lock, air-wall allowance, gravity, recovery and effects.
+No graphics device/physical keyboard is required. Assertions call production
+code rather than a duplicate movement implementation.
+
+The first combined run had 24 regressions passing, 19/20 collision cases
+passing (route failure), and 26/26 initial speedster cases passing. This real
+failure is preserved in initial-checks.txt. After the route adjustment and
+three additional cases, the full restored suite passes as reported above.
+
+DELIBERATE FAILURE VERIFICATION
+Command:
+& $crynxsoftDotnet run --project "$crynxsoftRepository\checks\Crynxsoft.Checks.csproj" -- --speedster-only '--filter=Cooldown rejects immediate grounded retry'
+
+Correct production: 1 selected case passed, 0 failed, 28 not executed; exit 0.
+Temporarily changed actual production DashCooldown from 0.85f to 0f.
+Same unchanged test then reported:
+FAIL: Cooldown rejects immediate grounded retry: Immediate second grounded dash must be rejected
+Speedster cases: 0 passed, 1 failed, 28 not executed.
+Exit code: 1
+
+The test uses an independent behavioural assertion, not an expectation that
+automatically accepts the mutated cooldown. Restored exact original Tuning.cs
+bytes in finally, verified matching before/after hashes, rebuilt, and ran all
+checks successfully. No defect or altered expectation remains. The selected
+run intentionally skips the regression/collision suites; the final run executes
+them. This is movement-system verification, not the later required patrol-agent
+failure demonstration. Full output and hashes are preserved in verification/.
+
+GRAPHICAL VERIFICATION
+Ran the restored game and observed title, player, nine solids, raised A,
+wider gap, visible cursor and initially hidden debug graphics. Using the
+Windows computer-use skill, clicked to focus and sent F3/Shift taps. Neither
+produced observable action, so physical input, moving trails, F3 and Escape
+are pending. Closed using the window close button; tracked process exited
+0 with no captured stdout/stderr. That is not an Escape acceptance pass.
+Skill: C:/Users/migue/.codex/plugins/cache/openai-bundled/computer-use/26.1201.41126/skills/computer-use/SKILL.md
+
+MANUAL CHECKLIST — PENDING
+Run:
+& $crynxsoftDotnet run --project "$crynxsoftRepository\Crynxsoft.csproj" --no-build
+Click the game window to focus, then verify:
+[ ] A/D and Left/Right accelerate progressively, release gradually stops,
+    reversal brakes first, opposite input is neutral and facing is consistent.
+[ ] Running jumps travel farther without higher jumps; air release retains
+    more speed; no double jumps or held-Space repeat.
+[ ] Traverse A–E/final ground, braking between jumps as needed. Check stable
+    standing, ceilings, edges, gaps and horizontal boundaries during real play.
+[ ] Either Shift dashes faster; neutral uses facing; active direction is fixed.
+[ ] Jump is ignored during dash; gravity resumes afterward.
+[ ] Held Shift cannot repeat; cooldown rejects immediate retry without queueing.
+[ ] One air dash until landing, including ground-dash ledge departure.
+[ ] Walls and world bounds stop dash without penetration or restored exit speed.
+[ ] Trails appear at speed, brighten during dash, fade promptly, and leave the
+    current player readable. F3 toggles bounds and three development bars.
+[ ] Recovery clears trail/dash/cooldown and resets facing; held keys do not
+    automatically reactivate after recovery.
+[ ] Escape closes the game; Rider runs the existing project using .NET 11.
+
+KNOWN LIMITATIONS / REMAINING PLACEHOLDERS
+No failing production case remains. Real keyboard delivery and gameplay feel
+are unverified by the agent, not claimed bug-free. Collision/timestep limits
+are described above. Momentum requires deliberate braking on narrow platforms;
+tuning is initial balancing. At slow update rates, effects sample at most once
+per update rather than generating duplicate historical positions.
+
+All visuals remain placeholders: navy background, white player, slate ground
+and elevated rectangles, blue obstacle, cyan accents, cyan/pale dash trails,
+debug outlines/bars, and the shared 1x1 white texture. The level, F3 and falling
+recovery are development tools. Effects do not count as required AI-generated
+images. No final art, sprite animation, audio, camera, enemies or final states.
+
+DEVIATIONS AND GIT
+No substantive deviation from the approved plan. The route input driver and
+old immediate-speed assertions were adapted for the explicitly requested
+momentum mechanics. No further layout changes, collision rewrite, dependencies
+or project changes were necessary. Phase 01 fb7ce5f and Phase 02 9a4c606 remain
+preserved; previous archives are untouched. Changes remain for review without
+staging, commit or push.
+
+Suggested commit message, after review and necessary verification:
+feat: implement Crynxsoft speedster movement and dash mechanics

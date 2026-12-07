@@ -1,0 +1,3 @@
+FAIL: Cooldown rejects immediate grounded retry: Immediate second grounded dash must be rejected
+Speedster cases: 0 passed, 1 failed, 28 not executed.
+Exit code: 1

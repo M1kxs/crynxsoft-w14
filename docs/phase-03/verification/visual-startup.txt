@@ -1,0 +1,24 @@
+PHASE 03 VISUAL STARTUP — 2026-12-07
+
+Command:
+& 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe' 'C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.dll'
+
+Ran the restored game in tracked exec session 77982 and selected the unique
+returned Crynxsoft window using the Windows computer-use skill.
+
+Observed: title Crynxsoft, navy background, opaque white player at spawn,
+three ground sections, five elevated platforms, obstacle, cyan accents,
+raised A and widened second gap, visible cursor. Debug graphics initially
+hidden. Windows display scaling enlarged the 1280x720 backbuffer on screen.
+
+Clicked within the game window to focus, then sent F3 and Shift_L taps via
+the documented input API. Neither produced an observable change. Do not mark
+F3, physical keyboard dash, trails during movement, or other gameplay controls
+verified. These checks and Escape are pending manual confirmation.
+
+Closed through the observed window close button. The tracked process exited
+0 with no captured stdout/stderr. This confirms close-button shutdown, not
+Escape behaviour. No new background game process was intentionally left running.
+
+Skill used:
+C:/Users/migue/.codex/plugins/cache/openai-bundled/computer-use/26.1201.41126/skills/computer-use/SKILL.md

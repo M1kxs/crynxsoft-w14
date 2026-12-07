@@ -1,0 +1,1177 @@
+# CRYNXSOFT — Phase 03: Speedster Mechanics
+
+## 1. Goal
+
+Expand the existing Crynxsoft player controller into a responsive, momentum-based speedster movement system.
+
+Implement progressive acceleration, deceleration, directional braking, momentum-based jumping, a high-speed dash ability and temporary visual effects that communicate the player's speed.
+
+The player should feel increasingly powerful as velocity builds while remaining controllable and predictable.
+
+Preserve the existing platform system, collision physics and all working functionality from Phases 01 and 02.
+
+Prioritize gameplay responsiveness, collision reliability, maintainable architecture and code that a game development student can understand and explain.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing local Git repository
+- Development stage: Phases 01 and 02 completed.
+
+The existing project should already contain:
+
+- A functioning MonoGame application.
+- A main game loop.
+- A player controller.
+- Horizontal movement.
+- Jumping and gravity.
+- Multiple solid platforms.
+- Horizontal and vertical collision resolution.
+- Grounded-state detection.
+- World boundaries.
+- Temporary falling recovery.
+- Centralized gameplay constants.
+- README.md.
+- AGENTS.md.
+- Collision tests, if implemented during Phase 02.
+
+Inspect the actual implementation before making changes.
+
+Do not assume the previous development prompts were implemented exactly as written.
+
+Read AGENTS.md and follow its instructions.
+
+Do not recreate the project, replace the solution or unnecessarily rewrite working systems.
+
+## 3. Game design context
+
+Crynxsoft is an original 2D action platformer set in a futuristic metropolis experiencing a catastrophic energy-grid failure.
+
+The protagonist is a human speedster wearing a predominantly white futuristic suit with silver details and cyan energy accents.
+
+The city's infrastructure is collapsing, automated security systems are malfunctioning, and the protagonist must eventually reach an emergency energy relay capable of preventing a complete blackout.
+
+The central gameplay identity is built around:
+
+- Extraordinary speed.
+- Progressive acceleration.
+- Momentum preservation.
+- Responsive directional changes.
+- Precision platforming.
+- Rapid environmental traversal.
+- Short bursts of extreme velocity.
+
+Speed should become an important gameplay mechanic rather than simply a cosmetic feature.
+
+The player should experience a noticeable difference between beginning to move, reaching maximum running speed and activating a dash.
+
+This phase focuses exclusively on developing that movement identity.
+
+## 4. Project architecture
+
+Extend the existing architecture toward the following structure where appropriate:
+
+    Crynxsoft_Solution/
+        Crynxsoft/
+            Crynxsoft.csproj
+            Program.cs
+            Game1.cs
+            Core/
+                Tuning.cs
+            Entities/
+                Player.cs
+            Physics/
+                CollisionSystem.cs
+            World/
+                Platform.cs
+                Level.cs
+            Effects/
+                SpeedTrail.cs
+            Content/
+                Content.mgcb
+        Crynxsoft.Tests/
+        Assets_generated/
+        README.md
+        AGENTS.md
+        .gitignore
+
+The proposed structure is a guideline.
+
+Reuse existing files, classes and namespaces.
+
+Only create additional classes when they provide a meaningful separation of responsibilities.
+
+Do not create unnecessary abstractions or duplicate the existing collision system.
+
+### Game1.cs
+
+Preserve the main game class as the coordinator of game systems.
+
+Update it only where necessary to:
+
+- Initialize speed-related visual effects.
+- Update the existing player controller.
+- Update temporary visual effects.
+- Render speed trails behind the player.
+- Support optional development debugging.
+- Preserve application lifecycle and existing controls.
+
+Detailed acceleration, momentum and dash logic must remain outside Game1.cs.
+
+### Core/Tuning.cs
+
+Extend the existing tuning class with the gameplay constants required by the speedster system.
+
+Centralize all movement speeds, acceleration values, braking values, dash durations, cooldown durations and visual-effect parameters.
+
+Do not scatter gameplay numbers throughout the implementation.
+
+### Entities/Player.cs
+
+Extend the existing Player class to manage:
+
+- Horizontal velocity.
+- Vertical velocity.
+- Acceleration.
+- Deceleration.
+- Directional braking.
+- Facing direction.
+- Grounded movement.
+- Airborne movement.
+- Momentum preservation.
+- Dash activation.
+- Dash duration.
+- Dash cooldown.
+- Collision responses.
+- Movement-state transitions.
+
+Preserve the existing player position, collision bounds, rendering and jump-input handling.
+
+### Physics/CollisionSystem.cs
+
+Reuse the collision system implemented during Phase 02.
+
+Modify it only if necessary to support the new movement speeds.
+
+Do not implement a separate collision system specifically for dashing.
+
+Normal movement and dash movement must use the same reliable collision-resolution architecture.
+
+### Effects/SpeedTrail.cs
+
+Create a dedicated speed-trail class if appropriate.
+
+Responsibilities:
+
+- Record temporary historical player positions.
+- Manage afterimage lifetimes.
+- Update visual-effect opacity.
+- Draw temporary speed trails.
+- Clear effects when the player is reset.
+
+Visual effects must not modify gameplay position, velocity or collision calculations.
+
+If the same functionality can be implemented more cleanly using the existing architecture, explain the alternative.
+
+## 5. Gameplay tuning
+
+Introduce the following initial proposed tuning values.
+
+### Ground movement
+
+| Constant | Initial value |
+|---|---:|
+| MaxRunSpeed | 720 pixels/second |
+| GroundAcceleration | 2400 pixels/second² |
+| GroundDeceleration | 3000 pixels/second² |
+| DirectionChangeDeceleration | 4200 pixels/second² |
+
+### Air movement
+
+| Constant | Initial value |
+|---|---:|
+| AirAcceleration | 1200 pixels/second² |
+| AirDeceleration | 350 pixels/second² |
+| AirDirectionChangeDeceleration | 1800 pixels/second² |
+
+Preserve the existing jump velocity, gravity and maximum falling speed unless a verified gameplay or technical issue requires adjustment.
+
+### Dash
+
+| Constant | Initial value |
+|---|---:|
+| DashSpeed | 1500 pixels/second |
+| DashDuration | 0.16 seconds |
+| DashCooldown | 0.85 seconds |
+| DashExitSpeedMultiplier | 1.0 |
+| MaxAirDashes | 1 |
+
+### Visual effects
+
+| Constant | Initial value |
+|---|---:|
+| SpeedTrailThreshold | 480 pixels/second |
+| TrailSpawnInterval | 0.025 seconds |
+| TrailLifetime | 0.18 seconds |
+| MaxTrailCount | 12 |
+| TrailInitialOpacity | 0.35 |
+
+These values are starting points for testing and balancing.
+
+They are not final gameplay requirements.
+
+Evaluate them against the actual player dimensions, collision implementation, existing physics and temporary test-level layout.
+
+Preserve existing constants where appropriate and avoid creating multiple constants that represent the same concept.
+
+If any proposed values are changed, explain why and report the final values.
+
+## 6. Player controls
+
+Preserve existing controls:
+
+- A or Left Arrow: Move left.
+- D or Right Arrow: Move right.
+- Space: Jump.
+- Escape: Close the application.
+
+Introduce:
+
+- Left Shift or Right Shift: Activate dash.
+
+Preserve any existing Phase 02 debugging controls.
+
+Control requirements:
+
+- Movement input must remain responsive.
+- Opposite horizontal inputs must cancel each other.
+- Facing direction must update consistently.
+- Dash activation must use a new key press rather than continuous key holding.
+- Holding Shift must not repeatedly activate dash.
+- Jumping must remain dependent on the grounded state.
+- Holding Space must not repeatedly activate jumping.
+
+Do not introduce additional gameplay controls unless necessary.
+
+## 7. Progressive acceleration
+
+Replace the existing immediate horizontal movement speed with progressive acceleration.
+
+When the player holds a horizontal movement key:
+
+1. Determine the intended movement direction.
+2. Calculate the target horizontal velocity.
+3. Move the current horizontal velocity toward the target using the appropriate acceleration rate.
+4. Limit the normal running velocity to MaxRunSpeed.
+5. Apply the resulting movement through the existing collision system.
+
+The player must accelerate smoothly from rest to maximum running speed.
+
+Use elapsed game time in seconds.
+
+Do not implement movement by directly assigning MaxRunSpeed every frame.
+
+Avoid acceleration overshoot when approaching the target velocity.
+
+The acceleration system must behave consistently across supported update rates.
+
+## 8. Deceleration and braking
+
+When the player releases horizontal movement input while grounded:
+
+- Gradually reduce horizontal velocity toward zero.
+- Use GroundDeceleration.
+- Prevent velocity from overshooting zero.
+- Stop completely when the target velocity is reached.
+
+When the player presses the opposite direction while already moving:
+
+- Apply DirectionChangeDeceleration.
+- Reduce existing momentum toward zero.
+- Begin accelerating in the new direction after the existing velocity has been cancelled.
+
+Directional changes should feel responsive without instantly reversing full running velocity.
+
+The player should retain a sense of momentum while still being able to navigate platforms accurately.
+
+If both horizontal directions are pressed simultaneously, treat the intended movement as neutral input.
+
+Avoid oscillation between positive and negative velocities.
+
+## 9. Facing direction
+
+Maintain a consistent facing direction for the player.
+
+Use an understandable representation, such as:
+
+- Left: -1
+- Right: 1
+
+Requirements:
+
+- Directional input updates the facing direction.
+- Neutral input preserves the most recent facing direction.
+- The player has a valid default facing direction when spawned.
+- A dash without directional input uses the current facing direction.
+- Dash direction remains fixed throughout an active dash.
+
+Facing direction must eventually support character sprite flipping and animation, but do not implement final sprite animation during this phase.
+
+## 10. Momentum-based jumping
+
+Preserve the existing grounded jumping mechanics.
+
+Horizontal momentum must carry into jumps.
+
+When the player jumps while running:
+
+- Preserve the current horizontal velocity.
+- Apply the existing upward jump velocity.
+- Set grounded state to false.
+- Continue airborne movement using the appropriate air acceleration values.
+
+The player's jump distance should naturally increase when jumping at higher running speeds.
+
+Do not artificially increase jump height based on horizontal speed.
+
+Use existing gravity and jump physics wherever possible.
+
+### Airborne control
+
+When the player is airborne:
+
+- Use AirAcceleration instead of GroundAcceleration.
+- Use AirDeceleration when no directional input exists.
+- Use AirDirectionChangeDeceleration when reversing direction.
+
+Airborne movement should offer meaningful control without allowing instantaneous full-speed reversals.
+
+Releasing horizontal input in the air should preserve more momentum than releasing it while grounded.
+
+Double jumping must remain disabled.
+
+Do not introduce wall jumping, coyote time or jump buffering during this phase.
+
+## 11. Speedster dash ability
+
+Implement a short-duration horizontal dash.
+
+The dash should feel significantly faster than normal running movement.
+
+### Dash activation
+
+A dash can begin when:
+
+- A new Shift key press is detected.
+- The player is not already dashing.
+- The dash cooldown has expired.
+- The player has an available air dash if airborne.
+
+Determine dash direction using:
+
+1. Current valid directional input.
+2. Otherwise, the player's current facing direction.
+
+If both horizontal directions are pressed, use the existing facing direction.
+
+Once activated:
+
+- Set the dash state to active.
+- Store the dash direction.
+- Initialize the dash duration.
+- Set horizontal velocity to DashSpeed multiplied by dash direction.
+- Set vertical velocity to zero.
+- Temporarily suspend ordinary gravity during the dash.
+
+### Active dash
+
+While dashing:
+
+- Maintain the configured horizontal dash velocity.
+- Preserve the initial dash direction.
+- Ignore normal horizontal acceleration and braking.
+- Ignore additional dash activation attempts.
+- Ignore jump activation attempts.
+- Continue using the existing collision system.
+- Decrease the remaining dash duration using delta time.
+
+The dash must not teleport the player.
+
+Every dash displacement must be processed through the existing collision-resolution system.
+
+The player must not become invulnerable.
+
+Do not allow the dash to pass through solid platforms, world boundaries or obstacles.
+
+Where a frame crosses the end of the dash duration, process only the remaining active dash time at dash velocity and handle any remaining update time using ordinary movement.
+
+### Dash completion
+
+When the dash duration expires:
+
+- Exit the active dash state.
+- Return to ordinary movement processing.
+- Resume gravity.
+- Set horizontal velocity to a controlled exit speed based on MaxRunSpeed and DashExitSpeedMultiplier.
+- Begin the dash cooldown.
+
+The player should retain a feeling of forward momentum without remaining permanently at dash speed.
+
+### Dash interruption
+
+If a dash encounters a solid obstacle or horizontal world boundary:
+
+- Stop movement at the collision boundary.
+- Cancel the active dash immediately.
+- Set blocked horizontal velocity to zero.
+- Begin the dash cooldown.
+- Resume ordinary physics.
+
+Do not restore dash exit velocity into the obstacle after cancellation.
+
+Do not allow the player to become stuck inside solid geometry.
+
+## 12. Dash cooldown and airborne restrictions
+
+Implement a configurable cooldown measured in seconds.
+
+The cooldown should begin when the dash completes or is interrupted.
+
+Requirements:
+
+- Cooldown decreases using elapsed game time.
+- Cooldown never becomes negative.
+- A new dash cannot begin until the cooldown reaches zero.
+- Holding the dash key does not bypass the cooldown.
+- Pressing dash during cooldown does not queue a future dash.
+
+Allow a maximum of one airborne dash between genuine grounded states.
+
+If a grounded dash carries the player off a platform, count that continuing dash toward the airborne dash allowance.
+
+Reset the airborne dash allowance only when the player has valid ground support.
+
+Do not reset it merely because the player touches a wall or platform underside.
+
+An airborne dash must consume the available airborne dash allowance.
+
+The cooldown and airborne dash allowance are independent restrictions.
+
+If the player falls below the existing temporary recovery threshold:
+
+- Cancel any active dash.
+- Reset the cooldown.
+- Restore the airborne dash allowance.
+- Reset horizontal and vertical velocity.
+- Clear speed-related visual effects.
+- Restore the default facing direction.
+- Restore the player to the existing spawn position.
+
+Preserve the existing recovery architecture.
+
+This remains a temporary development mechanism rather than the final defeat and restart system.
+
+## 13. Movement-state management
+
+Use a simple and understandable approach to distinguish the player's movement conditions.
+
+Possible movement states include:
+
+- Idle.
+- Running.
+- Airborne.
+- Dashing.
+
+Alternatively, use existing grounded-state information together with a dedicated dash state.
+
+Choose the smallest architecture that avoids conflicting behaviour.
+
+Do not create a complex state machine solely for this phase.
+
+Movement-state requirements:
+
+- Ordinary acceleration must not override active dash velocity.
+- Gravity must not override the intended horizontal dash behaviour.
+- Collision handling must remain active in every state.
+- A blocked dash must correctly return to normal movement.
+- Grounded-state detection must remain accurate.
+- Jumping must not activate during an active dash.
+- The player must not remain permanently stuck in the dash state.
+- Recovery must reset all movement-related state.
+
+Explain the selected state-management approach.
+
+The movement states should eventually support animation, but final animations are excluded from this phase.
+
+## 14. High-speed collision compatibility
+
+The new movement system introduces substantially larger displacements than the previous fixed-speed player.
+
+Inspect the existing Phase 02 collision implementation before modifying it.
+
+Verify that it supports:
+
+- Maximum normal running speed.
+- Maximum dash speed.
+- Thin solid obstacles.
+- Elevated platforms.
+- Platform sides.
+- Platform undersides.
+- World boundaries.
+- Falling through gaps.
+- Movement across platform edges.
+
+The player must not tunnel through obstacles at either configured movement speed.
+
+Reuse the movement-path collision checks or bounded substeps introduced in Phase 02.
+
+If the collision implementation uses substeps:
+
+- Calculate the required number of substeps from the intended displacement.
+- Preserve the complete intended displacement.
+- Ensure loops have appropriate bounds.
+- Do not silently discard movement.
+- Keep the maximum step size centralized.
+- Explain how the selected approach handles maximum dash speed.
+
+If the collision system already handles the proposed speeds correctly, do not rewrite it unnecessarily.
+
+Preserve floating-point position precision.
+
+Do not use the player's rendered sprite or visual effects as collision geometry.
+
+Document any limitations discovered during testing.
+
+Do not claim arbitrary-speed collision support unless it has actually been verified.
+
+## 15. Temporary speedster visual effects
+
+Introduce simple procedural visual effects using existing MonoGame graphics resources.
+
+The purpose is to communicate movement speed without requiring final AI-generated artwork.
+
+### Speed trail
+
+When the absolute horizontal velocity exceeds SpeedTrailThreshold, or when the player is actively dashing:
+
+- Periodically record the player's current position.
+- Create temporary visual afterimages.
+- Draw afterimages behind the actual player.
+- Fade them smoothly over TrailLifetime.
+- Remove expired afterimages.
+- Limit the total number to MaxTrailCount.
+
+Use the existing reusable white pixel texture and SpriteBatch.
+
+Do not create a separate Texture2D for every afterimage.
+
+### Visual direction
+
+Normal running trail:
+
+- Subtle cyan or pale-blue afterimages.
+- Low opacity.
+- Clear visibility of the current player.
+
+Active dash trail:
+
+- Brighter cyan-white afterimages.
+- More noticeable visual intensity.
+- Short-lived streaks where practical.
+
+The current player must remain visually distinguishable from historical afterimages.
+
+### Performance requirements
+
+- Bound the number of active effects.
+- Avoid unnecessary per-frame memory allocations.
+- Avoid accumulating expired effects.
+- Clear effects on player recovery.
+- Ensure effects do not affect gameplay physics.
+- Ensure effects are updated using delta time.
+
+Do not introduce full-screen flashing, excessive brightness changes or camera shaking.
+
+Do not introduce shaders, particle-engine packages or external visual-effect libraries.
+
+Declare these visual effects as temporary procedural placeholders in README.md.
+
+They do not count toward the assignment's five required AI-generated images.
+
+## 16. Optional speed debugging
+
+If practical, introduce a small development-only display for inspecting movement behaviour.
+
+Suggested values to display:
+
+- Current horizontal speed.
+- Current vertical speed.
+- Grounded state.
+- Active dash state.
+- Remaining dash duration.
+- Remaining dash cooldown.
+- Available airborne dash count.
+
+If the project already contains a debugging system, extend that system rather than creating a duplicate.
+
+If no text-rendering infrastructure exists, use a simple graphical speed bar and cooldown indicator instead.
+
+Suggested speed indicator:
+
+- Empty or minimal fill when stationary.
+- Increasing fill as normal running velocity increases.
+- Full fill at maximum running speed.
+- Cyan highlight during an active dash.
+
+Suggested dash indicator:
+
+- Ready when dash is available.
+- Gradual recovery while cooldown is active.
+- Distinct unavailable state when an airborne dash has been consumed.
+
+Debugging must:
+
+- Be optional.
+- Avoid unnecessary content dependencies.
+- Not affect movement or physics.
+- Remain clearly separate from final game UI.
+
+If implementing these features requires significant unrelated work, omit them and explain why.
+
+## 17. Temporary test-level adjustments
+
+Preserve the existing Phase 02 test environment wherever possible.
+
+Evaluate whether it provides sufficient space to test acceleration, braking and dash movement.
+
+If necessary, introduce minimal layout adjustments to provide:
+
+- A long unobstructed running section.
+- A platform edge for testing momentum-based jumps.
+- A gap that can be crossed with a running jump.
+- A wider gap suitable for testing an airborne dash.
+- A solid obstacle for testing high-speed collision.
+- A safe area for testing repeated acceleration and braking.
+
+Do not redesign the entire level.
+
+Do not introduce camera scrolling.
+
+The temporary test environment must remain compatible with the existing game window and world boundaries.
+
+Check distances against the actual movement and jump physics.
+
+Avoid creating mandatory jumps that are impossible with the configured values.
+
+Clearly document all changes made to level geometry.
+
+If the existing window is too small to meaningfully test sustained maximum speed, explain the limitation and use a focused test configuration rather than implementing the Phase 04 camera system early.
+
+## 18. Automated testing
+
+Extend the existing automated test infrastructure where available.
+
+Tests must exercise real production movement and collision code.
+
+Do not require a running MonoGame graphics window for testing core movement calculations.
+
+If necessary, separate input sampling from movement simulation so automated tests can provide deterministic input without using the physical keyboard.
+
+Use the smallest reasonable architectural change.
+
+Do not duplicate production movement formulas inside tests and then test those duplicate formulas.
+
+### Test 01 — Progressive acceleration
+
+Initialize the player at rest.
+
+Simulate several updates with rightward input.
+
+Verify that:
+
+- Horizontal velocity increases.
+- Velocity does not instantly reach MaxRunSpeed.
+- Position changes in the expected direction.
+
+### Test 02 — Maximum running speed
+
+Simulate sustained movement input until the maximum speed is reached.
+
+Verify that:
+
+- Horizontal velocity reaches MaxRunSpeed.
+- Velocity does not exceed MaxRunSpeed during ordinary running.
+
+### Test 03 — Ground deceleration
+
+Initialize a grounded player with nonzero horizontal velocity.
+
+Simulate updates without horizontal input.
+
+Verify that:
+
+- Velocity decreases toward zero.
+- The player eventually stops.
+- Velocity does not reverse unintentionally.
+
+### Test 04 — Directional braking
+
+Initialize the player with positive horizontal velocity.
+
+Apply leftward movement input.
+
+Verify that:
+
+- Existing rightward momentum is reduced.
+- Full velocity does not instantly reverse.
+- The player eventually moves left.
+
+### Test 05 — Neutral opposing input
+
+Apply simultaneous leftward and rightward input.
+
+Verify that:
+
+- Input is treated as neutral.
+- No arbitrary movement direction is selected.
+
+### Test 06 — Airborne momentum
+
+Initialize a running player.
+
+Trigger a valid jump.
+
+Verify that:
+
+- Horizontal velocity is preserved at jump initiation.
+- The player becomes airborne.
+- Upward jump velocity is applied.
+- Ordinary airborne control uses the configured air movement values.
+
+### Test 07 — Dash activation
+
+Initialize an eligible player.
+
+Provide a new dash input.
+
+Verify that:
+
+- Dash state becomes active.
+- Dash direction is correct.
+- Horizontal velocity matches the configured dash speed.
+- Vertical velocity becomes zero.
+- Dash duration is initialized.
+
+### Test 08 — Dash duration
+
+Activate a dash and simulate the configured active duration.
+
+Verify that:
+
+- The dash remains active before its duration expires.
+- The dash ends when its duration expires.
+- Normal movement resumes.
+- The cooldown begins.
+
+Use a defined floating-point tolerance.
+
+### Test 09 — Dash cooldown
+
+Complete a dash and immediately attempt another.
+
+Verify that:
+
+- The second dash cannot activate during cooldown.
+- A new dash becomes available after cooldown expires, provided other restrictions are satisfied.
+- The cooldown does not become negative.
+
+### Test 10 — Held dash input
+
+Hold the dash input across multiple simulated updates.
+
+Verify that:
+
+- The first valid input activates the dash.
+- Holding the input does not activate additional dashes.
+- A new key press is required after the cooldown.
+
+### Test 11 — Airborne dash restriction
+
+Activate an airborne dash.
+
+Allow the dash and cooldown to finish without landing.
+
+Attempt another airborne dash.
+
+Verify that the second dash cannot activate.
+
+Land on a valid platform and verify that the airborne dash allowance is restored.
+
+### Test 12 — Dash collision
+
+Place a solid obstacle in the player's dash path.
+
+Activate the dash toward the obstacle.
+
+Verify that:
+
+- The player stops at the obstacle boundary.
+- The player does not penetrate the obstacle.
+- The active dash is cancelled.
+- Horizontal velocity becomes zero.
+- The cooldown begins.
+
+### Test 13 — High-speed tunnelling
+
+Place a thin solid obstacle along a movement path.
+
+Simulate a dash displacement greater than the obstacle's thickness.
+
+Verify that the player cannot pass completely through the obstacle.
+
+### Test 14 — Dash recovery reset
+
+Initialize the player in an active dash with temporary effects and nonzero velocity.
+
+Trigger the existing out-of-bounds recovery.
+
+Verify that:
+
+- Position returns to the spawn location.
+- Horizontal and vertical velocities reset.
+- Dash state resets.
+- Cooldown resets.
+- Airborne dash allowance resets.
+- Temporary speed effects are cleared where independently testable.
+
+### Test 15 — Existing collision regression
+
+Run all previously implemented Phase 02 collision tests.
+
+Verify that the new movement system has not broken:
+
+- Landing.
+- Ceiling collisions.
+- Side collisions.
+- Grounded-state stability.
+- Walking off platform edges.
+- Falling through gaps.
+- World boundaries.
+
+Adapt these proposed tests to the actual production interfaces.
+
+If a test cannot be implemented without substantial unrelated refactoring, explain the limitation and propose an appropriate alternative.
+
+## 19. Deliberate failure verification
+
+Demonstrate that at least one new automated test genuinely detects a broken movement mechanic.
+
+Recommended candidate: dash cooldown.
+
+Procedure:
+
+1. Run the relevant tests with the correct implementation.
+2. Record the passing result.
+3. Temporarily change one production tuning value, such as setting DashCooldown to zero.
+4. Run the relevant cooldown test again.
+5. Verify that the test fails for the expected reason.
+6. Restore the original tuning value.
+7. Run the relevant tests again.
+8. Verify that the restored implementation passes.
+
+The test must express an independent expected gameplay behaviour.
+
+Do not design the test so that it automatically accepts any broken production value.
+
+For example, the test should explicitly verify that an immediate second dash is rejected after completing a grounded dash.
+
+Do not change the test's expected result merely to make it pass.
+
+Do not leave deliberate defects in the final implementation.
+
+Record actual results only.
+
+If the test remains green when the mechanic is broken, investigate and report the weakness.
+
+The assignment's required agent-system failure demonstration will still be completed when the patrol drone AI is introduced.
+
+Do not falsely present this movement-system test as the final required patrol-agent test.
+
+## 20. Documentation
+
+### README.md
+
+Update the existing README.md to reflect Phase 03.
+
+Include:
+
+- Newly implemented speedster mechanics.
+- Updated player controls.
+- Acceleration and braking behaviour.
+- Momentum-based jumping.
+- Airborne movement.
+- Dash activation rules.
+- Dash cooldown.
+- Airborne dash restrictions.
+- Temporary speed effects.
+- Updated project structure.
+- Build and run instructions.
+- Automated test instructions.
+- Temporary test-level adjustments.
+- Known limitations.
+- Current placeholders.
+
+Clearly distinguish implemented functionality from planned functionality.
+
+Declare all procedurally drawn speed effects as temporary placeholders.
+
+### AGENTS.md
+
+Preserve existing instructions and add relevant speedster development rules:
+
+- Movement must remain delta-time based.
+- All speed and dash tuning values belong in Tuning.cs.
+- Dash movement must use the existing collision system.
+- High-speed movement must not bypass solid geometry.
+- Movement-state transitions must remain predictable.
+- Visual effects must remain separate from gameplay physics.
+- Temporary effects must have bounded lifetimes and quantities.
+- Tests must exercise real production movement logic.
+- Existing collision tests must be rerun after movement changes.
+- Never fabricate build results, gameplay verification or automated test outcomes.
+
+Do not overwrite existing useful instructions.
+
+## 21. Constraints
+
+- Use the existing Crynxsoft solution and project.
+- Preserve MonoGame and C#.
+- Preserve the existing .NET target framework.
+- Preserve working functionality from Phases 01 and 02.
+- Follow AGENTS.md.
+- Keep gameplay constants centralized.
+- Use delta time for movement and timers.
+- Maintain floating-point position precision.
+- Preserve reliable collision resolution.
+- Keep the implementation simple and understandable.
+- Avoid unnecessary dependencies.
+- Avoid unnecessary inheritance.
+- Avoid unbounded visual-effect collections.
+- Avoid unnecessary memory allocations during gameplay.
+- Do not introduce external physics engines.
+- Do not introduce unrelated features.
+- Do not create a new Git repository.
+- Do not create a remote repository.
+- Do not push files anywhere.
+- Do not delete previous commits.
+- Do not rewrite Git history.
+
+If an existing architectural decision conflicts with this prompt, explain the conflict and propose the smallest reasonable adjustment before implementing it.
+
+## 22. Workflow
+
+Begin in Plan mode, or provide a proposed implementation plan if the coding agent does not support a dedicated Plan mode.
+
+Before modifying files:
+
+1. Read AGENTS.md.
+2. Inspect the existing project structure.
+3. Inspect Game1.cs.
+4. Inspect Player.cs.
+5. Inspect Tuning.cs.
+6. Inspect Level.cs.
+7. Inspect the existing collision implementation.
+8. Inspect the current automated tests.
+9. Inspect README.md.
+10. Inspect Git status and the latest commit.
+11. Identify the existing movement architecture.
+12. Determine how acceleration and deceleration will be introduced.
+13. Explain how directional braking will work.
+14. Explain how horizontal momentum will be preserved during jumps.
+15. Explain the proposed dash-state lifecycle.
+16. Explain cooldown and airborne dash restrictions.
+17. Determine whether the collision system supports the proposed movement speeds.
+18. Explain the proposed speed-trail implementation.
+19. Evaluate the existing test-level geometry.
+20. Propose the automated testing strategy.
+21. List every file expected to be created or modified.
+22. Identify any dependencies, risks and limitations.
+
+Wait for approval before proceeding.
+
+After approval, implement only the agreed plan.
+
+If unexpected problems require substantial changes to the existing architecture, stop and explain the issue before proceeding beyond the approved scope.
+
+## 23. Done — Acceptance criteria
+
+Phase 03 is complete only when the following conditions have been checked.
+
+### Application
+
+- The existing Crynxsoft solution remains intact.
+- The project builds successfully.
+- The MonoGame game window opens.
+- Existing controls remain functional.
+- Escape closes the application.
+
+### Ground movement
+
+- The player accelerates progressively.
+- The player reaches the configured maximum running speed.
+- Normal running speed remains capped.
+- Releasing input gradually stops the player.
+- Directional braking works.
+- Opposite movement inputs cancel each other.
+- Facing direction remains consistent.
+
+### Jumping and airborne movement
+
+- Existing jumping functionality remains operational.
+- Horizontal momentum carries into jumps.
+- Running jumps travel farther than stationary jumps.
+- Airborne movement remains controllable.
+- Airborne deceleration differs from ground deceleration.
+- Double jumping remains disabled.
+- Holding Space does not produce repeated jumps.
+
+### Dash
+
+- Shift activates a dash.
+- Dash direction is correct.
+- Dash velocity is noticeably greater than normal running velocity.
+- Dash duration is correctly limited.
+- The player returns to ordinary movement after dashing.
+- Dash cooldown works.
+- Holding Shift does not repeatedly activate dash.
+- Airborne dash restrictions work.
+- Landing restores the airborne dash allowance.
+- Dash interruption against obstacles works.
+- Dash interruption against world boundaries works.
+- Recovery correctly resets dash-related state.
+
+### Collision physics
+
+- The player cannot pass through solid platforms.
+- The player cannot pass through solid obstacles at maximum running speed.
+- The player cannot pass through thin solid obstacles while dashing.
+- Existing landing behaviour remains correct.
+- Existing ceiling collision behaviour remains correct.
+- Grounded-state detection remains accurate.
+- The player falls correctly through gaps.
+- World boundaries remain functional.
+- Existing Phase 02 collision tests still pass.
+
+### Visual effects
+
+- Speed trails appear above the configured speed threshold.
+- Dash effects are visually distinguishable.
+- Afterimages fade and expire.
+- Visual effects remain bounded.
+- Visual effects are cleared after recovery.
+- Visual effects do not alter collision geometry or player movement.
+
+### Documentation and testing
+
+- Gameplay constants remain centralized.
+- Movement logic remains understandable.
+- Automated movement tests are implemented where compatible.
+- Existing automated tests are rerun.
+- A deliberate failure check is documented.
+- Actual build and test results are reported.
+- README.md is updated.
+- AGENTS.md is updated where necessary.
+- New placeholders are declared.
+- No unrelated features are implemented.
+
+Run the appropriate build and test commands.
+
+If manual gameplay verification requires user involvement, provide a precise checklist and mark those checks as pending.
+
+Never claim that graphical gameplay behaviour has been verified unless the application was actually run and observed.
+
+## 24. Final implementation report
+
+After implementation, provide a structured report containing:
+
+- Summary of completed work.
+- Files created.
+- Files modified.
+- Dependencies added, if any.
+- Final gameplay tuning values.
+- Explanation of progressive acceleration.
+- Explanation of deceleration and directional braking.
+- Explanation of momentum-based jumping.
+- Explanation of airborne movement.
+- Explanation of the dash-state lifecycle.
+- Explanation of dash cooldown and airborne restrictions.
+- Explanation of high-speed collision compatibility.
+- Explanation of speed-trail rendering.
+- Temporary level adjustments.
+- Build command and actual result.
+- Test command and actual results.
+- Deliberate failure verification results.
+- Manual gameplay verification checklist.
+- Known bugs or limitations.
+- Remaining placeholders.
+- Deviations from the approved plan.
+- Suggested Git commit message.
+
+Suggested commit message:
+
+    feat: implement Crynxsoft speedster movement and dash mechanics
+
+Do not create the commit until the implementation has been reviewed and the necessary checks have been completed.
+
+## 25. Not now — Explicitly excluded features
+
+Do not implement:
+
+- Side-scrolling camera.
+- Camera zoom.
+- Camera shaking.
+- Parallax backgrounds.
+- Enemy AI.
+- Patrol drones.
+- Combat.
+- Health systems.
+- Damage systems.
+- Speedster attacks.
+- Time manipulation.
+- Time-slowing abilities.
+- Teleportation.
+- Wall running.
+- Wall jumping.
+- Double jumping.
+- Coyote time.
+- Jump buffering.
+- Moving platforms.
+- One-way platforms.
+- Slopes.
+- Collectibles.
+- Energy systems.
+- Final victory or defeat states.
+- Final restart mechanics.
+- Multiple levels.
+- Procedural level generation.
+- Main menus.
+- Save systems.
+- Audio.
+- Final AI-generated artwork.
+- Character sprite animations.
+- Advanced shaders.
+- External particle engines.
+- Multiplayer.
+
+These features are reserved for later development phases or excluded from the final vertical slice.
+
+Stay strictly within Phase 03.
+
+Begin by inspecting the existing Crynxsoft implementation and presenting the proposed plan.

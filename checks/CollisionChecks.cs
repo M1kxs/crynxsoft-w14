@@ -130,7 +130,7 @@ internal static class CollisionChecks
     private static void WalkingOffEdge()
     {
         var solids = new[] { Solid(0, 300, 100, 24) };
-        var spawn = new Vector2(99, 236);
+        var spawn = new Vector2(99.75f, 236);
         var player = new Player(spawn, solids);
         Require(player.IsGrounded, "One pixel of overlap should support feet");
         player.Update(Step, new KeyboardState(Keys.D), solids, Tuning.WorldWidth, spawn);
@@ -243,7 +243,7 @@ internal static class CollisionChecks
     private static void NoEdgeJump()
     {
         var solids = new[] { Solid(0, 300, 100, 24) };
-        var spawn = new Vector2(99, 236);
+        var spawn = new Vector2(99.75f, 236);
         var player = new Player(spawn, solids);
         player.Update(Step, new KeyboardState(Keys.D, Keys.Space), solids, Tuning.WorldWidth, spawn);
         Require(!player.IsGrounded && player.Velocity.Y > 0, "No coyote jump after moving off support");
@@ -324,10 +324,15 @@ internal static class CollisionChecks
             bool landed = false;
             for (int frame = 0; frame < 120; frame++)
             {
-                bool move = player.Position.X < desiredX;
+                // A route driver, not a second movement simulation: steer toward each platform
+                // and brake before its centre. Actual position/velocity always come from Player.
+                float desiredSpeed = Math.Clamp((desiredX - player.Position.X) * 4f, -320f, 320f);
+                int direction = MathF.Abs(desiredSpeed - player.Velocity.X) < 15f ? 0
+                    : Math.Sign(desiredSpeed - player.Velocity.X);
+                Keys movementKey = direction > 0 ? Keys.D : Keys.A;
                 KeyboardState keyboard = frame == 0
-                    ? (move ? new KeyboardState(Keys.D, Keys.Space) : new KeyboardState(Keys.Space))
-                    : (move ? new KeyboardState(Keys.D) : Idle);
+                    ? (direction != 0 ? new KeyboardState(movementKey, Keys.Space) : new KeyboardState(Keys.Space))
+                    : (direction != 0 ? new KeyboardState(movementKey) : Idle);
                 player.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
                 RequireNoPenetration(player, level.Platforms);
                 if (frame > 0 && player.IsGrounded)
@@ -341,7 +346,26 @@ internal static class CollisionChecks
                 }
             }
             Require(landed, "Route failed to land within two seconds");
-            player.Update(Step, Idle, level.Platforms, level.Width, level.SpawnPosition);
+            // Momentum means landing at a platform edge is no longer a safe launch point.
+            // Walk toward its centre and settle before the next jump, without setting position.
+            bool settled = false;
+            for (int frame = 0; frame < 180; frame++)
+            {
+                float desiredSpeed = Math.Clamp((desiredX - player.Position.X) * 4f, -160f, 160f);
+                int direction = MathF.Abs(desiredSpeed - player.Velocity.X) < 15f ? 0
+                    : Math.Sign(desiredSpeed - player.Velocity.X);
+                KeyboardState keyboard = direction == 0 ? Idle
+                    : new KeyboardState(direction > 0 ? Keys.D : Keys.A);
+                player.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
+                RequireNoPenetration(player, level.Platforms);
+                Require(player.IsGrounded, "Route must stay on platform while preparing its next jump");
+                if (MathF.Abs(desiredX - player.Position.X) < 5f && MathF.Abs(player.Velocity.X) <= 40f)
+                {
+                    settled = true;
+                    break;
+                }
+            }
+            Require(settled, "Route driver failed to settle on launch platform");
         }
 
         // Walk off E to the final ground; no teleports or direct position assignments.

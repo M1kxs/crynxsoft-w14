@@ -1,0 +1,11 @@
+Phase 03 is implemented and ready for review.
+
+- Added acceleration, braking, airborne momentum, dash/cooldown/air limits, fading trails, and F3 speed indicators.
+- Build passed with 0 warnings and 0 errors.
+- All 24 adapted regressions, 20 collision cases, and 29 speedster cases passed.
+- The deliberate zero-cooldown defect failed the expected test; restored code passes.
+- Startup and adjusted level rendering were observed. Real keyboard play, moving trails, F3, and Escape remain pending in the manual checklist.
+
+No dependencies were added. Both previous commits are preserved. No Phase 03 commit or push was created.
+
+Full implementation report, approved plan, original request, actual output and source hashes are preserved in docs/phase-03/ in the existing repository. Download copies are also exported to the Codex task outputs directory.

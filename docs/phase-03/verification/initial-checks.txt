@@ -1,0 +1,76 @@
+PASS: Ground remains stable for 600 updates
+PASS: Standing position does not sink
+PASS: A begins movement in intended direction
+PASS: A release brakes a small initial velocity to rest
+PASS: Left begins movement in intended direction
+PASS: Left release brakes a small initial velocity to rest
+PASS: D begins movement in intended direction
+PASS: D release brakes a small initial velocity to rest
+PASS: Right begins movement in intended direction
+PASS: Right release brakes a small initial velocity to rest
+PASS: Opposite input cancels: A+D
+PASS: Opposite input cancels: Left+Right
+PASS: Opposite input cancels: A+Right
+PASS: Left boundary clamps
+PASS: Right boundary clamps
+PASS: Fresh Space jumps
+PASS: Fresh airborne Space does not double jump
+PASS: Held Space lands without automatic jumping
+PASS: Landing corrects position
+PASS: Release and press permits next grounded jump
+PASS: Large downward step crosses and lands on ground
+PASS: Swept landing prevents tunnelling
+PASS: Fall velocity is capped
+PASS: Acceleration distance is consistent across update rates
+All 24 player regression checks passed.
+PASS: Falling onto platform
+PASS: Right-side obstruction
+PASS: Left-side obstruction
+PASS: Ceiling collision
+PASS: Walking off edge
+PASS: Standing stability
+PASS: Large displacement thin solids
+PASS: Falling through gap
+PASS: Nearest horizontal surface independent of order
+PASS: Nearest vertical surface independent of order
+PASS: Side contact is not support
+PASS: Fractional movement precision
+PASS: Support requires foot overlap
+PASS: No jump after support loss
+PASS: Ceiling does not restore jump
+PASS: Recovery resets state and preserves held Space
+PASS: Horizontal world boundaries cancel velocity
+PASS: Thin underside blocks large upward movement
+ROUTE: landed at (188.00, 488.00), surface y=552
+ROUTE: landed at (354.84, 416.00), surface y=480
+ROUTE: landed at (529.37, 336.00), surface y=400
+FAIL: Level route is traversable without teleporting: Route must land on intended elevation; expected 320, actual 640
+PASS: No unrelated platform snap
+Collision cases: 19 passed, 1 failed, 0 not executed.
+PASS: Progressive acceleration
+PASS: Maximum running speed
+PASS: Ground deceleration
+PASS: Directional braking
+PASS: Opposite input is neutral while moving
+PASS: Momentum jump and air control
+PASS: Air deceleration preserves more momentum
+PASS: Dash activation and both Shift keys
+PASS: Dash duration and exact displacement
+PASS: Partial update at dash expiry
+PASS: Cooldown rejects immediate grounded retry
+PASS: Held Shift and cooldown input are not queued
+PASS: Air dash restriction and landing refill
+PASS: Ground dash leaving ledge consumes allowance
+PASS: Dash collision both directions
+PASS: Maximum running collision
+PASS: Dash cannot tunnel through thin wall
+PASS: Dash world boundary interruption
+PASS: Dash direction locked while facing updates
+PASS: Jump ignored during active dash
+PASS: Recovery resets dash and clears effects
+PASS: Movement at 30 60 120 updates
+PASS: Dash timing at 30 60 120 updates
+PASS: Trail threshold fade expiry and capacity
+PASS: Visual effects cannot change movement
+PASS: Running jump travels farther
+Speedster cases: 26 passed, 0 failed, 0 not executed.

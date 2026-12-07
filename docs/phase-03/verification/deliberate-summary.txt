@@ -1,0 +1,10 @@
+Cooldown deliberate-failure verification completed.
+Correct selected case exit: 0
+Broken selected case exit: 1
+Expected failure: Immediate second grounded dash must be rejected.
+Restored build exit: 0
+Restored full suite exit: 0
+Before SHA256: 0D6B9A5ACFE2DE2DFD9FE6067530672D5B02D4494EFD9044F1574ADB92379FCB
+After SHA256:  0D6B9A5ACFE2DE2DFD9FE6067530672D5B02D4494EFD9044F1574ADB92379FCB
+PASS: original bytes restored; test expectations unchanged.
+This is a movement-system demonstration, not the later required patrol-agent test.

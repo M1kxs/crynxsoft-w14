@@ -19,7 +19,7 @@
 17. Never fabricate successful builds, test results, or commits.
 18. Follow the Goal, Context, Constraints, Done, and Not now format for future development tasks.
 
-Phase 01 establishes the window, controls, gravity, placeholders, and basic ground collision. Its commit must be preserved. Phase 02 extends this foundation with static solid platforms, collision physics, a temporary test level, optional bounds debugging, and temporary falling recovery. No remote creation or pushing is authorized. Do not create a phase commit before user review and necessary verification.
+Phase 01 establishes the window, controls, gravity, placeholders, and basic ground collision. Phase 02 adds static platforms, collision, bounds debugging, and recovery. Phase 03 adds momentum movement, dash, and bounded procedural speed effects. Preserve previous commits and records. No remote creation or pushing is authorized. Do not create a phase commit before user review and necessary verification.
 
 ## Collision development rules
 
@@ -33,3 +33,14 @@ Phase 01 establishes the window, controls, gravity, placeholders, and basic grou
 - Document temporary bounds debugging and falling recovery as development tools.
 - Never fabricate build results, test outcomes, deliberate-failure checks, or visual verification.
 - Document the tested collision limits; do not promise arbitrary future dash speeds.
+
+## Speedster development rules
+
+- Movement and timers remain delta-time based; speed/dash tuning belongs in Tuning.cs.
+- Dash uses the existing collision solver and must not bypass solid geometry.
+- Keep state transitions predictable; split time at dash expiry and interruption.
+- Only genuine foot support restores airborne dash allowance.
+- Effects remain separate from physics, with bounded quantities and lifetimes.
+- Recovery resets movement/dash state and clears effects without fresh held-key presses.
+- Test production movement logic and rerun collision checks after movement changes.
+- Never fabricate builds, gameplay observations, test results, or failure demonstrations.

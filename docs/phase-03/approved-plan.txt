@@ -1,0 +1,45 @@
+CRYNXSOFT PHASE 03 — APPROVED PLAN RECORD
+Date: 2026-12-07
+
+The user replied "Approved." to the implementation plan in this conversation.
+This file summarizes that plan; it is not represented as a full chat export.
+The original user request is copied byte-for-byte to original-prompt.txt.
+
+Goal: Add acceleration, braking, momentum jumping, air control, timed dash,
+bounded procedural trails and optional development bars while preserving
+platform/collision/recovery behaviour and previous commits.
+
+Baseline: clean master at 9a4c606 (Phase 02); fb7ce5f (Phase 01) preserved.
+Keep net11.0 and MonoGame DesktopGL 3.8.6.1. Use local SDK 11.0.100 and the
+existing framework-free check runner; no additional dependencies.
+
+Plan:
+- Replace the fixed speed with the request's proposed ground/air rates.
+- Brake to zero before reversing; use elapsed time without overshoot.
+- Keep horizontal momentum on jumps, existing jump/gravity/fall values, facing
+  -1/1 with default right, and fresh-press Space behaviour.
+- Use a dedicated dash flag and timers, without a complex state machine.
+- Fresh Shift, fixed direction, suspended gravity, ignored jump/retrigger,
+  exact remaining dash time, normal physics for any post-dash time.
+- Existing collision solver for every displacement. Contact cancels dash,
+  clears blocked X velocity, starts cooldown and resumes ordinary physics.
+- One air dash between real supported states; count ground-dash ledge exit.
+- Recovery resets movement/dash/allowance/facing and clears effects while
+  retaining key history. No queued cooldown/held-key activation.
+- SpeedTrail uses a bounded array, timed fading/expiry and the shared texture.
+- Extend F3 with simple speed/cooldown/air-allowance bars, initially hidden.
+- Raise A from Y560 to Y552; final ground from X940/width340 to X1080/width200.
+  Other geometry unchanged. Verify route rather than claiming estimates pass.
+- Extend existing tests, compare 30/60/120 updates, test thin solids and
+  partial expiry; temporarily zero production cooldown, observe expected
+  failure, restore exact source and rerun everything.
+- Observe startup and mark any unobserved graphical behaviour pending.
+
+Expected files: Player.cs, Tuning.cs, Game1.cs, README.md, AGENTS.md,
+checks/PlayerPhysicsChecks.cs, checks/CollisionChecks.cs; new
+Effects/SpeedTrail.cs, checks/SpeedsterChecks.cs and Phase 03 records.
+No project/solution/collision-solver rewrite, commit, push or history change.
+
+Limits: The axis-separated solver has horizontal-first diagonal behaviour.
+The compact world limits sustained speed testing. No arbitrary-speed promise,
+camera, enemies, final artwork, animation, or other excluded features.
