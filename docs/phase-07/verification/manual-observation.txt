@@ -1,0 +1,12 @@
+Crynxsoft Phase07 available visual checks — 7 December 2026
+
+Actual game launch: local .NET11 executable with repository bin/Debug/net11.0/Crynxsoft.dll.
+Passed: native Crynxsoft window rendered the real gameplay HUD, objective text, timer, attempt01, footer controls, DASH READY, player/ground and raised platforms. Timer advanced between observed frames. Movement, trails and camera-relative scenery were observed during user activity.
+Partial: a brief automated R input attempt was interrupted by detected user input; no successful R action or attempt increment is attributed to that automation. The game window was left under user control. It later closed; tracked process exited0 with no runtime error output.
+Not executed visually: five-second introduction, live relay activation/result transition, both defeat screens, terminal freezing, R from all states, held-key restart behaviour, fixed HUD during extended scrolling, F3/F4/F5 and Escape in every state.
+
+An isolated review-only renderer outside the repository was launched for the production victory UI. It used the real GameSession/GoalRelay/UI classes with a valid local relay-contact fixture and logged:
+Static production render fixture: victory; state Victory; reason None.
+The user stopped Computer Use with physical Escape before the fixture could be visually inspected. No victory-screen visual pass is claimed. The review process subsequently exited0. No further Computer Use was called after that stop, including when documentation work resumed.
+
+Automated production checks cover outcomes, reset and freeze separately; these do not replace manual presentation acceptance.

@@ -23,7 +23,7 @@ internal static class WorldTraversalChecks
             ("Expanded geometry stays in world bounds", Geometry),
             ("Player crosses viewport and reaches world boundary", PlayerWorldBounds),
             ("Continuous six-section route and vertical scrolling", Traverse),
-            ("Recovery resets camera trails and player together", Recovery)
+            ("Explicit reset of camera trails and player", Recovery)
         };
         string? filter = args.FirstOrDefault(x => x.StartsWith("--filter="))?[9..];
         int passed = 0, failed = 0, skipped = 0;
@@ -75,11 +75,13 @@ internal static class WorldTraversalChecks
         p.Update(0.03f, new KeyboardState(Keys.LeftShift), level.Platforms, level.Width, level.SpawnPosition);
         trail.Update(0.03f, p);
         Require(trail.Count > 0 && camera.LookAhead > 0, "Fixture requires live effects and displaced camera");
-        // Independently placed below-world fixture triggers the real recovery method in Update.
+        // Component reset coverage retained; SessionChecks exercises the authoritative coordinator.
         p = new Player(new Vector2(6500, Tuning.FallingRecoveryY + 1), level.Platforms);
         p.Update(Step, new KeyboardState(Keys.LeftShift), level.Platforms, level.Width, level.SpawnPosition);
-        Require(p.WasRecoveredThisUpdate, "Real player recovery must occur");
-        if (p.WasRecoveredThisUpdate) camera.Reset(p.Center);
+        Require(p.Position.Y > Tuning.DefeatThresholdY, "Falling must remain out of world until restart");
+        p.Reset(level.SpawnPosition, level.Platforms, new KeyboardState(Keys.LeftShift));
+        Require(p.WasResetThisUpdate, "Explicit reset must occur");
+        if (p.WasResetThisUpdate) camera.Reset(p.Center);
         trail.Update(Step, p);
         Require(p.Position == level.SpawnPosition && p.Velocity == Vector2.Zero && !p.IsDashing,
             "Movement must reset");
@@ -98,7 +100,7 @@ internal static class WorldTraversalChecks
         void Tick(KeyboardState keyboard)
         {
             player.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
-            Require(!player.WasRecoveredThisUpdate, $"Route fell and recovered at update {updates}");
+            Require(player.Position.Y <= Tuning.DefeatThresholdY, $"Route fell out of world at update {updates}");
             camera.Update(Step, player.Center, player.Velocity.X, new Vector2(player.Width, player.Height));
             minimumCameraY = MathF.Min(minimumCameraY, camera.Position.Y);
             updates++;

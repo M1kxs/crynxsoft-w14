@@ -1,0 +1,2 @@
+FAIL: Authoritative restart restores player position: Restart must restore exact player spawn
+Session cases: 0 passed, 1 failed, 17 not executed.

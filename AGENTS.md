@@ -84,3 +84,17 @@ Phase 01 establishes the window, controls, gravity, placeholders, and basic grou
 - Keep contact-path storage bounded and document interpolation/timing assumptions.
 - Record manual systems as Passed, Failed, Partial or Not executed; automated passes do not certify visual gameplay.
 - Preserve earlier archives, user changes and existing Git history. Do not claim a phase fully accepted while required gameplay checks remain pending.
+
+## Gameplay session rules
+
+- Use explicit Playing, Victory and Defeat states. Terminal states freeze ordinary simulation, timers, camera and effects.
+- Keep outcome conditions world-space, deterministic and separate from UI. Use the documented defeat-before-victory policy.
+- Reuse resolved production geometry/contact paths for relay and drone contact; preserve their stated interpolation limits.
+- GameSession owns the authoritative RestartLevel operation. Reset all player, drone, contact, relay, camera, trail and session state.
+- Reuse entities and graphics resources on restart; synchronize keyboard history to preserve fresh-press rules.
+- Advance gameplay time only during Playing; record the final completed-update time once.
+- HUD/results remain screen-space and do not contain gameplay physics or enemy decisions.
+- Adapt old recovery expectations only for the intentional change to falling defeat and explicit reset; keep unrelated regression assertions.
+- Test the actual session coordinator, not a duplicate reset/update driver.
+- Preserve existing agent mutation evidence; restore any new deliberate restart mutation exactly before review/commit.
+- Keep procedural UI/font/relay placeholders explicit. Never claim unobserved graphical acceptance.

@@ -1,0 +1,26 @@
+Crynxsoft Phase07 approved plan — faithful summary, not verbatim chat
+
+Goal
+Complete the gameplay loop with Playing/Victory/Defeat, automatic relay activation, drone/falling defeat, one authoritative restart, timer/attempts and procedural HUD/results.
+
+Context
+Inspected actual source, reset/contact paths, tests, Phase06 findings, projects and absent content/font pipeline. Clean baseline b421b8c; initial143 checks and build passed. User confirmed Phase06 complete.
+The user approved the proposed Phase07 scope with "Approved."
+
+Constraints
+Preserve actual movement, camera, contact approximation, simple reflex patrols, geometry and tuning. No new package/font asset, gameplay ability, world redesign, staging, commit, remote or push. Earlier records remain historical and unchanged.
+
+Implementation
+GameSession owns the graphics-independent production update gate, state/timer/attempts and RestartLevel. Game1 samples input/Escape/debug and renders.
+Place relay body(7424,960,96,160), activation(7432,980,80,120), supported by original final ground. Reuse resolved MotionPath contact query.
+Extract explicit Player.Reset and remove automatic fall teleport. Defeat uses strict topY>1568, retaining128px margin.
+Within one update prioritize DroneContact, then FallenOutOfWorld, then relay. Final time includes completed active update; terminal states freeze all simulation/camera/effects.
+Fresh R restarts every state, consumes that update, increments once, reuses all entities and synchronizes current input so held R/Space/Shift do not become new actions.
+Use original bundled bitmap alphabet with shared pixel, no external font/content builder. Screen-space objective/time/attempt/controls/dash and five-second hint; stable terminal overlays.
+Adapt only recovery-specific old tests to explicit reset, retain unrelated expectations; test actual coordinator, relay, events, freeze and comprehensive reset. Verify full live route, restart-position mutation, final build/regressions and available native rendering.
+
+Done
+Actual pass/fail/restored logs, source restoration hashes, accurate report/docs and honest manual checklist. Do not equate headless route or startup rendering with all manual gameplay acceptance.
+
+Not now
+Final Phase08 level/2–3-minute balancing, final art/audio/animation, new abilities, combat/health, countdowns, menus/save systems, arbitrary continuous physics or unnecessary architecture.

@@ -28,7 +28,7 @@ public sealed class SpeedTrail
 
     public void Update(float seconds, Player player)
     {
-        if (player.WasRecoveredThisUpdate)
+        if (player.WasResetThisUpdate)
         {
             Clear();
             return;

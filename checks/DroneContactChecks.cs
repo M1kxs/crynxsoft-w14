@@ -39,7 +39,7 @@ internal static class DroneContactChecks
             ("Begin continue end and reentry remain stable", EventStability),
             ("Independent per-drone contact states", Independent),
             ("Contact indicator expires and reset clears", Indicator),
-            ("Recovery resets drones contact camera and trails", Recovery),
+            ("Explicit reset clears drones contact camera and trails", Recovery),
             ("Placed drones admit a jumping avoidance route", Avoidance),
             ("Elevated drone admits a jumping avoidance route", ElevatedAvoidance)
         };
@@ -107,7 +107,7 @@ internal static class DroneContactChecks
                 UpdatePlayer(fallingContacts, falling, stationary, dt);
                 fallingHit |= fallingContacts.AnyContactBegan;
             }
-            Require(fallingHit && falling.IsGrounded && !falling.WasRecoveredThisUpdate,
+            Require(fallingHit && falling.IsGrounded && !falling.WasResetThisUpdate,
                 "Real falling movement must contact the drone and land without recovery");
         }
     }
@@ -258,8 +258,10 @@ internal static class DroneContactChecks
         Require(trail.Count > 0, "Fixture needs previous speed effects");
         var p = new Player(new Vector2(6500, Tuning.FallingRecoveryY + 1), level.Platforms);
         p.Update(Step, new KeyboardState(Keys.LeftShift), level.Platforms, level.Width, level.SpawnPosition);
-        Require(p.WasRecoveredThisUpdate, "Real recovery must occur");
-        if (p.WasRecoveredThisUpdate) { level.ResetDrones(); system.Reset(); camera.Reset(p.Center); }
+        Require(p.Position.Y > Tuning.DefeatThresholdY, "Falling cannot auto-respawn");
+        p.Reset(level.SpawnPosition, level.Platforms, new KeyboardState(Keys.LeftShift));
+        Require(p.WasResetThisUpdate, "Explicit reset must occur");
+        if (p.WasResetThisUpdate) { level.ResetDrones(); system.Reset(); camera.Reset(p.Center); }
         trail.Update(Step, p);
         Require(!system.HasContactThisUpdate && !system.AnyContactBegan && system.IndicatorRemainingSeconds == 0,
             "Recovery must not sweep contacts across the spawn teleport");
@@ -285,7 +287,7 @@ internal static class DroneContactChecks
                 : new KeyboardState(Keys.D), level.Platforms, level.Width, level.SpawnPosition);
             drone.Update(Step, level.Platforms);
             system.Update(Step, player, drones);
-            Require(!system.HasContactThisUpdate && !player.WasRecoveredThisUpdate,
+            Require(!system.HasContactThisUpdate && player.Position.Y <= Tuning.DefeatThresholdY,
                 "Elevated jumping route must avoid contact and recovery");
             if (frame > 0 && player.IsGrounded)
             {
@@ -314,7 +316,7 @@ internal static class DroneContactChecks
                 p.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
                 drone.Update(Step, level.Platforms);
                 system.Update(Step, p, drones);
-                Require(!system.HasContactThisUpdate && !p.WasRecoveredThisUpdate, "Avoidance route must not touch or recover");
+                Require(!system.HasContactThisUpdate && p.Position.Y <= Tuning.DefeatThresholdY, "Avoidance route must not touch or recover");
             }
             for (int i = 0; i < 18; i++) Tick(new KeyboardState(Keys.D));
             Tick(new KeyboardState(Keys.D, Keys.Space));

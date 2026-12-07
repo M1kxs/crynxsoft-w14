@@ -1,0 +1,6 @@
+Phase07 implementation and records are retained and ready for review.
+
+Added Playing/Victory/Defeat, automatic relay activation, drone/falling defeat, authoritative R restart, timer/attempts, procedural relay and bitmap HUD/results.
+All161 checks passed and build passed with0 warnings/errors. A full live-session route reaches victory with all original drones active and no reset. The restart-position mutation failed at the intended assertion; exact source bytes were restored and verified.
+Actual gameplay HUD rendering was observed. Computer Use was stopped by the user; result-screen visual acceptance and remaining live checks are explicitly pending in the report. Contact keeps the inherited documented approximation.
+No new package, external font, staging, commit or push. Original prompt, approved scope, genuine failures/passes, restoration hashes and final report are preserved in docs/phase-07.

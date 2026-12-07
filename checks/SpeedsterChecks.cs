@@ -64,7 +64,7 @@ internal static class SpeedsterChecks
             ("Dash world boundary interruption", DashBoundary),
             ("Dash direction locked while facing updates", Facing),
             ("Jump ignored during active dash", NoDashJump),
-            ("Recovery resets dash and clears effects", Recovery),
+            ("Explicit reset clears dash and effects", Recovery),
             ("Movement at 30 60 120 updates", UpdateRates),
             ("Dash timing at 30 60 120 updates", DashRates),
             ("Trail threshold fade expiry and capacity", TrailLifetime),
@@ -315,8 +315,10 @@ internal static class SpeedsterChecks
         trail.Update(0.03f, running);
         Require(trail.Count > 0, "Recovery fixture must have historical effects");
         Tick(p, 0.03f, new KeyboardState(Keys.A, Keys.LeftShift));
+        Require(p.Position.Y > Tuning.DefeatThresholdY, "Falling cannot auto-recover");
+        p.Reset(Spawn, Floor, new KeyboardState(Keys.A, Keys.LeftShift));
         trail.Update(0.03f, p);
-        Require(p.WasRecoveredThisUpdate && p.Position == Spawn && p.Velocity == Vector2.Zero, "Recovery resets position/velocity");
+        Require(p.WasResetThisUpdate && p.Position == Spawn && p.Velocity == Vector2.Zero, "Recovery resets position/velocity");
         Require(!p.IsDashing && p.DashRemainingSeconds == 0 && p.CooldownRemainingSeconds == 0
             && p.AirDashesRemaining == 1 && p.FacingDirection == 1, "Recovery resets all dash/facing state");
         Require(trail.Count == 0, "Recovery must clear trails");
@@ -392,7 +394,7 @@ internal static class SpeedsterChecks
             for (int i = 0; i < 120 && !player.IsGrounded; i++)
             {
                 Tick(player, Step, Idle);
-                Require(!player.WasRecoveredThisUpdate, "Jump fixture must land without recovery");
+                Require(player.Position.Y <= Tuning.DefeatThresholdY, "Jump fixture must land without recovery");
                 highest = MathF.Min(highest, player.Position.Y);
             }
             Require(player.IsGrounded, "Jump must actually land within the fixture duration");

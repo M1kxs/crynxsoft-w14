@@ -1,0 +1,19 @@
+ M AGENTS.md
+ M Core/Tuning.cs
+ M Effects/SpeedTrail.cs
+ M Entities/Player.cs
+ M Game1.cs
+ M README.md
+ M World/Level.cs
+ M checks/CollisionChecks.cs
+ M checks/DroneContactChecks.cs
+ M checks/PlayerPhysicsChecks.cs
+ M checks/SpeedsterChecks.cs
+ M checks/WorldTraversalChecks.cs
+?? Core/DefeatReason.cs
+?? Core/GameSession.cs
+?? Core/GameState.cs
+?? Entities/GoalRelay.cs
+?? UI/
+?? checks/SessionChecks.cs
+?? checks/SessionRouteChecks.cs

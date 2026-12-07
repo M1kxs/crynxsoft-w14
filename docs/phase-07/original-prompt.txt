@@ -1,0 +1,1946 @@
+# CRYNXSOFT — Phase 07: Victory, Defeat and Restart
+
+## 1. Goal
+
+Transform the existing Crynxsoft prototype into a complete playable game by implementing a formal gameplay-state system, an emergency energy relay objective, victory conditions, defeat conditions, a comprehensive restart mechanism and temporary result interfaces.
+
+Replace the existing automatic falling-recovery mechanism with a meaningful defeat state.
+
+Convert existing Sentinel-01 player-contact detection into a gameplay defeat condition.
+
+Allow the player to complete the level by reaching and activating the emergency energy relay.
+
+Introduce a gameplay timer and attempt counter to complement the speedster gameplay identity without creating an unnecessarily complicated scoring system.
+
+Ensure that the player can start, play, succeed, fail and restart without restarting the application.
+
+Preserve all working functionality from Phases 01–06.
+
+Prioritize reliability, gameplay clarity, maintainability and code that a game development student can understand and explain.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing local Git repository
+- Development stage: Phases 01–06 completed.
+
+The existing project should already contain:
+
+- A functioning MonoGame application.
+- Player movement and jumping.
+- Progressive acceleration.
+- Directional braking.
+- Momentum-based jumping.
+- Ground and airborne movement.
+- Horizontal dash abilities.
+- Dash cooldown.
+- Airborne dash restrictions.
+- Multiple solid platforms.
+- Reliable collision resolution.
+- High-speed collision handling.
+- Temporary speed trails and afterimages.
+- An expanded side-scrolling world.
+- Smooth camera tracking.
+- Camera dead zones.
+- Velocity-based lookahead.
+- World boundaries.
+- World-space and screen-space rendering.
+- Sentinel-01 reflex-based patrol drones.
+- Player-drone contact detection.
+- Temporary falling recovery.
+- Centralized gameplay constants.
+- Automated gameplay tests.
+- Technical audit and mutation-testing evidence where previously recorded.
+- README.md.
+- AGENTS.md.
+
+Inspect the actual implementation before making changes.
+
+Do not assume the previous development prompts were implemented exactly as written.
+
+Read AGENTS.md and follow its instructions.
+
+Do not recreate the project, replace the solution or unnecessarily rewrite working systems.
+
+## 3. Game design context
+
+Crynxsoft is an original 2D action platformer set in a futuristic metropolis experiencing a catastrophic energy-grid failure.
+
+The protagonist is a human speedster wearing a predominantly white futuristic suit with silver details and cyan energy accents.
+
+Following a catastrophic malfunction within the central energy core, the city's infrastructure has become unstable.
+
+Transportation networks have failed, entire districts are losing power and automated Sentinel-01 security units continue patrolling restricted industrial areas.
+
+The protagonist possesses extraordinary speed, allowing him to traverse damaged environments that ordinary humans cannot reach.
+
+His mission is to cross the abandoned industrial district and activate an emergency energy relay before the city's infrastructure completely shuts down.
+
+The energy relay represents the final objective of the playable vertical slice.
+
+Reaching the relay successfully completes the mission.
+
+Contact with a Sentinel-01 security drone or falling beyond the world's valid traversal area results in mission failure.
+
+The story should be communicated through concise interface messages and environmental presentation.
+
+Do not introduce narrative cutscenes or dialogue systems.
+
+## 4. Core gameplay loop
+
+Implement the following complete gameplay loop:
+
+1. The application opens.
+2. The player spawns at the beginning of the level.
+3. The objective and controls are communicated.
+4. The player navigates the environment.
+5. The player uses running, jumping, momentum and dashing.
+6. The player avoids Sentinel-01 patrol drones.
+7. The player crosses platforms and gaps.
+8. The player reaches the emergency energy relay or encounters a defeat condition.
+9. The game enters the appropriate terminal state.
+10. A clear result interface appears.
+11. The player presses R to restart.
+12. All relevant gameplay systems reset.
+13. A new attempt begins.
+
+The gameplay loop must be understandable without requiring verbal instructions from the developer.
+
+Do not require the player to close and reopen the application after failure or victory.
+
+## 5. Project architecture
+
+Extend the existing architecture toward the following structure where appropriate:
+
+    Crynxsoft_Solution/
+        Crynxsoft/
+            Crynxsoft.csproj
+            Program.cs
+            Game1.cs
+            Core/
+                Tuning.cs
+                GameState.cs
+                DefeatReason.cs
+                GameSession.cs
+            Camera/
+                Camera2D.cs
+            Entities/
+                Player.cs
+                PatrolDrone.cs
+                GoalRelay.cs
+            Physics/
+                CollisionSystem.cs
+            World/
+                Platform.cs
+                Level.cs
+            Effects/
+                SpeedTrail.cs
+            UI/
+                GameplayHud.cs
+                ResultScreen.cs
+            Content/
+                Content.mgcb
+        Crynxsoft.Tests/
+            GameStateTests.cs
+            GoalRelayTests.cs
+            RestartTests.cs
+        Assets_generated/
+        Documentation/
+        README.md
+        AGENTS.md
+        .gitignore
+
+The proposed structure is a guideline.
+
+Reuse existing files, classes and namespaces.
+
+Only create additional classes where they provide meaningful separation of responsibilities.
+
+Avoid introducing an unnecessarily complex screen-management framework for three gameplay states.
+
+### Game1.cs
+
+Preserve Game1.cs as the coordinator of the application.
+
+Update it to:
+
+- Initialize the gameplay session.
+- Initialize the emergency energy relay.
+- Process state-dependent updates.
+- Coordinate victory detection.
+- Coordinate defeat detection.
+- Process restart input.
+- Coordinate comprehensive gameplay reset.
+- Render the world.
+- Render the gameplay HUD.
+- Render victory and defeat interfaces.
+- Preserve application exit behaviour.
+
+Detailed state-transition rules should remain outside Game1.cs where practical.
+
+### Core/GameState.cs
+
+Introduce a simple gameplay-state representation.
+
+Recommended states:
+
+- Playing.
+- Victory.
+- Defeat.
+
+An enum is sufficient.
+
+Do not introduce a complex state-machine framework unless the existing architecture genuinely requires it.
+
+### Core/DefeatReason.cs
+
+Introduce a simple representation of why the player failed.
+
+Recommended reasons:
+
+- None.
+- DroneContact.
+- FallenOutOfWorld.
+
+Keep the implementation understandable.
+
+Do not introduce unnecessary health or damage classifications.
+
+### Core/GameSession.cs
+
+Create a dedicated gameplay-session class if appropriate.
+
+Responsibilities:
+
+- Store the current gameplay state.
+- Store the current defeat reason.
+- Track elapsed gameplay time.
+- Track the current attempt number.
+- Validate state transitions.
+- Record final completion time.
+- Reset session-specific information when restarting.
+
+The session should not directly depend on graphics resources.
+
+Its behaviour should be independently testable.
+
+### Entities/GoalRelay.cs
+
+Create the emergency energy relay objective.
+
+Responsibilities:
+
+- Store its world position.
+- Store its visual dimensions.
+- Store its activation bounds.
+- Track whether it has been activated.
+- Detect or receive valid player contact.
+- Expose activation status.
+- Reset its activation state.
+- Render a temporary visual representation.
+
+The relay must not directly control player movement.
+
+### UI/GameplayHud.cs
+
+Create a lightweight gameplay HUD if appropriate.
+
+Responsibilities:
+
+- Display the current objective.
+- Display elapsed gameplay time.
+- Display the current attempt number.
+- Display relevant controls.
+- Preserve or integrate existing speed and dash indicators.
+
+### UI/ResultScreen.cs
+
+Create a simple result-screen renderer if appropriate.
+
+Responsibilities:
+
+- Display victory information.
+- Display defeat information.
+- Display the reason for failure.
+- Display the recorded gameplay duration.
+- Display restart instructions.
+
+The result screen must not contain gameplay physics or enemy decision logic.
+
+## 6. Gameplay tuning
+
+Extend Tuning.cs with the necessary Phase 07 configuration values.
+
+Initial proposed values:
+
+| Constant | Initial value |
+|---|---:|
+| GoalRelayWidth | 96 pixels |
+| GoalRelayHeight | 160 pixels |
+| GoalRelayActivationWidth | 80 pixels |
+| GoalRelayActivationHeight | 120 pixels |
+| GoalRelayWorldEdgeMargin | 160 pixels |
+| DefeatThresholdMargin | 160 pixels |
+| ResultOverlayOpacity | 0.78 |
+| HudMargin | 24 pixels |
+| ObjectiveHintDuration | 5 seconds |
+| InitialAttemptNumber | 1 |
+
+Use actual world geometry when determining the final relay position.
+
+Do not blindly use the previously proposed world dimensions if the existing implementation differs.
+
+The defeat threshold should be derived from the actual level's lower world boundary or existing recovery threshold.
+
+Preserve existing player, drone and camera tuning values unless a verified technical issue requires modification.
+
+Centralize all relevant configurable gameplay numbers.
+
+Avoid duplicating values that already exist in Tuning.cs.
+
+These are proposed starting values rather than final balancing requirements.
+
+## 7. Gameplay state system
+
+Implement three primary gameplay states.
+
+### Playing
+
+This is the default state when the application launches or a new attempt begins.
+
+During Playing:
+
+- Player input is processed.
+- Player movement is updated.
+- Collision physics is updated.
+- Dash mechanics are updated.
+- Sentinel-01 drones patrol.
+- Player-drone contact is evaluated.
+- Falling defeat conditions are evaluated.
+- Relay activation is evaluated.
+- Camera tracking continues.
+- Speed trails and visual effects update.
+- Gameplay elapsed time increases.
+- The gameplay HUD remains visible.
+
+### Victory
+
+Victory occurs when the player successfully reaches and activates the emergency energy relay.
+
+During Victory:
+
+- Ordinary player movement stops updating.
+- Sentinel-01 simulation stops updating.
+- Gameplay time stops increasing.
+- Dash timers stop updating.
+- Collision simulation stops.
+- The camera preserves the final gameplay view.
+- The final level remains visible.
+- A victory interface appears.
+- Restart input remains available.
+- Escape remains available.
+
+### Defeat
+
+Defeat occurs when a valid failure condition is detected.
+
+During Defeat:
+
+- Ordinary player movement stops updating.
+- Sentinel-01 simulation stops updating.
+- Gameplay time stops increasing.
+- Dash timers stop updating.
+- Collision simulation stops.
+- The camera preserves the final gameplay view.
+- The final level remains visible.
+- A defeat interface appears.
+- The reason for failure is displayed.
+- Restart input remains available.
+- Escape remains available.
+
+Do not allow gameplay simulation to continue underneath terminal result screens.
+
+## 8. State-transition rules
+
+Implement explicit and deterministic state transitions.
+
+Allowed transitions:
+
+    Playing -> Victory
+    Playing -> Defeat
+    Victory -> Playing through restart
+    Defeat -> Playing through restart
+    Playing -> Playing through manual restart
+
+Invalid transitions:
+
+    Victory -> Defeat
+    Defeat -> Victory
+
+A terminal state must remain stable until a valid restart occurs.
+
+Once victory has been recorded, subsequent contact or falling events must not change the result.
+
+Once defeat has been recorded, subsequent relay activation must not change the result.
+
+State-transition methods should reject or safely ignore invalid transitions.
+
+Avoid repeatedly triggering victory or defeat every simulation update.
+
+Where appropriate, return a result indicating whether a requested transition was accepted.
+
+Keep the transition logic simple enough to explain during the final presentation.
+
+## 9. Emergency energy relay objective
+
+Introduce a final world-space objective called the Emergency Energy Relay.
+
+Narrative purpose:
+
+The emergency energy relay is a backup infrastructure station capable of stabilizing the city's failing power network.
+
+Gameplay purpose:
+
+The relay represents the endpoint of the level and the player's primary objective.
+
+### Relay placement
+
+Place one emergency energy relay near the end of the existing expanded world.
+
+Requirements:
+
+- The relay must be placed on a valid, reachable platform.
+- The player must be able to reach it using existing movement abilities.
+- The relay must not overlap solid obstacles.
+- The relay must not be placed outside the world.
+- The relay must not spawn inside a drone patrol area where completion becomes impossible.
+- A safe approach must exist.
+- The relay must be visually recognizable.
+- The player must be able to activate it without needing an undocumented control.
+
+Inspect the actual level geometry before selecting its coordinates.
+
+Document the final world position.
+
+Make only minimal level changes necessary to provide a reachable objective.
+
+The complete final-level redesign remains reserved for Phase 08.
+
+## 10. Relay activation
+
+Use automatic activation when the player's collision bounds enter the relay's activation region.
+
+Do not require an additional interaction key.
+
+When a valid activation occurs:
+
+1. Confirm that the current gameplay state is Playing.
+2. Detect valid player contact with the activation region.
+3. Mark the relay as activated.
+4. Transition the gameplay session to Victory.
+5. Record the final elapsed gameplay time.
+6. Stop ordinary gameplay simulation.
+7. Display the victory interface.
+
+The activation must only occur once per attempt.
+
+The relay's activation bounds must remain independent of camera position.
+
+Decorative relay graphics must not accidentally activate the objective.
+
+### High-speed activation
+
+The player may approach the relay at maximum running speed or dash speed.
+
+Ensure that the player cannot pass completely through the activation region without activating it.
+
+Reuse existing movement-path checks, collision substeps or suitable production overlap queries.
+
+Avoid duplicating high-speed contact systems unnecessarily.
+
+The activation check must use the player's actual resolved movement path.
+
+Do not activate the relay through solid geometry that prevented the player from reaching it.
+
+Document any limitations of the supported contact-detection approach.
+
+## 11. Enemy-contact defeat
+
+Integrate the existing Sentinel-01 player-contact detection into the formal gameplay-state system.
+
+When valid player-drone contact occurs during Playing:
+
+- Transition the gameplay session to Defeat.
+- Set the defeat reason to DroneContact.
+- Record the elapsed gameplay time.
+- Stop ordinary gameplay simulation.
+- Preserve the current world presentation.
+- Display the defeat interface.
+
+Suggested defeat message:
+
+    MISSION FAILED
+
+    Sentinel security contact detected.
+
+    Press R to retry.
+
+Reuse the existing verified production contact-detection architecture.
+
+Do not create a separate duplicate contact system.
+
+Contact must remain reliable during:
+
+- Ordinary walking and running.
+- Jumping.
+- Falling.
+- Maximum normal running speed.
+- Active dash movement.
+
+Dashing must not grant immunity to drone contact.
+
+Speed trails and decorative visual effects must not cause defeat.
+
+Do not implement player attacks, damage values, health points or enemy destruction.
+
+A single valid contact is sufficient to end the attempt.
+
+## 12. Falling defeat condition
+
+Replace the existing automatic falling-recovery behaviour with a formal defeat condition.
+
+When the player falls below the configured defeat threshold:
+
+- Transition the gameplay session to Defeat.
+- Set the defeat reason to FallenOutOfWorld.
+- Record elapsed gameplay time.
+- Stop ordinary gameplay simulation.
+- Display the defeat interface.
+
+Suggested defeat message:
+
+    MISSION FAILED
+
+    Traversal route lost.
+
+    Press R to retry.
+
+Do not immediately teleport the player back to the spawn position.
+
+The player must remain in the defeat state until restart input occurs.
+
+Reuse the existing out-of-bounds detection logic where practical.
+
+Preserve its comprehensive reset functionality for the new restart mechanism.
+
+The exact defeat-threshold convention must be documented.
+
+For example, specify whether the threshold is evaluated against the player's top edge, center position or bottom edge.
+
+Do not introduce an invisible floor that prevents meaningful falling defeat.
+
+Do not trigger defeat merely because the player temporarily leaves the camera viewport.
+
+Falling defeat must depend on world-space conditions rather than screen position.
+
+## 13. Simultaneous victory and defeat conditions
+
+Define deterministic behaviour when multiple terminal conditions occur during the same simulation interval.
+
+Prefer the earliest reliably detected event along the player's resolved movement path if the existing simulation exposes sufficient information.
+
+If reliable event ordering is unavailable, use a documented deterministic fallback:
+
+- Defeat takes priority over victory when both conditions are detected during the same update.
+
+Do not allow the result to depend on arbitrary iteration order.
+
+Do not allow both terminal states to be activated.
+
+If a defeat transition is accepted, the relay must not be marked as successfully activated afterward.
+
+If a victory transition is accepted, subsequent defeat conditions must be ignored until restart.
+
+Add an automated test for the selected priority rule.
+
+Document the final policy in README.md.
+
+## 14. Restart controls
+
+Introduce the following control:
+
+- R: Restart the current level.
+
+Preserve existing controls:
+
+- A or Left Arrow: Move left.
+- D or Right Arrow: Move right.
+- Space: Jump.
+- Left Shift or Right Shift: Dash.
+- Escape: Close the application.
+
+Preserve existing development-debug controls where appropriate.
+
+Restart requirements:
+
+- R works during Victory.
+- R works during Defeat.
+- R may also restart an active attempt during Playing.
+- Restart activation requires a new key press.
+- Holding R must not repeatedly restart the level.
+- Restart must not create another game instance.
+- Restart must not recreate the graphics device.
+- Restart must not reload the entire application.
+
+Do not require confirmation before restarting.
+
+The restart operation should be immediate and predictable.
+
+## 15. Comprehensive restart architecture
+
+Reuse and extend the existing recovery functionality developed during earlier phases.
+
+Create one authoritative restart operation.
+
+Suggested method:
+
+    RestartLevel();
+
+Adapt the method to the actual existing architecture.
+
+Avoid maintaining separate and inconsistent reset implementations.
+
+The restart operation must reset all relevant gameplay systems.
+
+### Player reset
+
+Restore:
+
+- Initial spawn position.
+- Horizontal velocity.
+- Vertical velocity.
+- Grounded state.
+- Default facing direction.
+- Active dash state.
+- Remaining dash duration.
+- Dash cooldown.
+- Airborne dash allowance.
+- Relevant movement timers.
+- Previous movement state where applicable.
+
+The player's spawn must be valid and outside solid obstacles.
+
+### Camera reset
+
+Restore:
+
+- Camera position appropriate for the spawn location.
+- Base follow target.
+- Current horizontal lookahead.
+- Target horizontal lookahead.
+- Valid world boundary clamping.
+
+Camera recovery must happen immediately.
+
+Do not interpolate from the previous distant camera position.
+
+### Drone reset
+
+For every Sentinel-01 instance:
+
+- Restore initial spawn position.
+- Restore initial movement direction.
+- Clear transient patrol state where appropriate.
+- Preserve the original patrol configuration.
+- Clear player-contact tracking.
+
+Do not duplicate drone instances.
+
+### Relay reset
+
+Restore:
+
+- Unactivated state.
+- Original world position.
+- Original activation bounds.
+- Original temporary visual appearance.
+
+### Visual-effects reset
+
+Clear:
+
+- Player afterimages.
+- Speed trails.
+- Temporary contact indicators.
+- Transient result-related presentation state.
+- Any expired or stale visual-effect records.
+
+### Gameplay-session reset
+
+Restore:
+
+- GameState.Playing.
+- DefeatReason.None.
+- Elapsed gameplay time to zero.
+- Final recorded result time.
+- Any terminal-state flags.
+- Objective hint state where applicable.
+
+Increment the attempt counter exactly once.
+
+### Input-state reset
+
+Prevent input held before restarting from being interpreted as an unintended new action.
+
+For example:
+
+- Holding Space through restart must not automatically trigger a new jump.
+- Holding Shift through restart must not automatically trigger a new dash.
+- Holding R must not repeatedly restart.
+
+Synchronize relevant previous-input state with current input during reset.
+
+Document the chosen implementation.
+
+## 16. Gameplay timer
+
+Introduce a simple elapsed gameplay timer.
+
+The timer should measure the duration of the current attempt.
+
+Requirements:
+
+- Start at zero when a new attempt begins.
+- Increase using elapsed game time.
+- Increase only during Playing.
+- Stop immediately when Victory or Defeat is accepted.
+- Preserve its final value during the terminal state.
+- Reset to zero on restart.
+- Never become negative.
+- Avoid dependence on the computer's wall clock.
+
+Display elapsed time in a readable format.
+
+Recommended format:
+
+    MM:SS.mmm
+
+Examples:
+
+    00:18.420
+    01:32.750
+    02:15.083
+
+Use a simpler MM:SS format during active gameplay if necessary for readability.
+
+A more precise completion time may appear on the victory screen.
+
+The timer is informational.
+
+Do not introduce a mandatory countdown or time-based defeat condition.
+
+Do not implement a leaderboard, online ranking system or persistent high-score storage.
+
+If time precision is limited to the simulation update rate, document that limitation.
+
+## 17. Attempt counter
+
+Introduce a session-based attempt counter.
+
+Requirements:
+
+- The initial attempt is numbered 1.
+- Each valid manual restart increments the attempt number exactly once.
+- Victory or defeat alone must not increment the attempt counter.
+- Repeated updates during a terminal state must not increment the counter.
+- Holding R must not repeatedly increment the counter.
+- Restarting during Playing counts as a new attempt.
+- The counter resets when the application is relaunched.
+
+Display the current attempt number in the gameplay HUD and result interface.
+
+Do not store attempt history permanently.
+
+Do not introduce save files or external databases.
+
+## 18. Gameplay HUD
+
+Introduce a minimal but readable screen-space HUD.
+
+The HUD should communicate essential gameplay information without obstructing the level.
+
+Suggested layout:
+
+### Upper-left
+
+    CRYNXSOFT
+
+    OBJECTIVE
+    Reach the emergency energy relay.
+
+### Upper-right
+
+    TIME
+    00:42
+
+    ATTEMPT
+    01
+
+### Lower-left
+
+    A / D — Move
+    SPACE — Jump
+    SHIFT — Dash
+
+### Lower-right
+
+    DASH
+    READY
+
+Where an existing speed or dash indicator is already implemented, reuse it rather than creating duplicate indicators.
+
+HUD requirements:
+
+- Render in screen space.
+- Remain fixed while the camera moves.
+- Remain readable against dark backgrounds.
+- Use clear text hierarchy.
+- Avoid unnecessary decorative elements.
+- Avoid blocking the player's immediate traversal view.
+- Use consistent margins and spacing.
+- Preserve the existing futuristic cyan-and-white visual direction.
+
+The HUD does not need final-quality artwork during this phase.
+
+Declare temporary interface graphics as placeholders.
+
+## 19. Objective introduction
+
+Provide concise guidance when the player begins an attempt.
+
+Suggested message:
+
+    EMERGENCY PROTOCOL
+
+    Reach the energy relay.
+    Avoid Sentinel security units.
+
+Display the message near the beginning of the attempt.
+
+The message may fade or disappear after a configurable duration.
+
+The persistent HUD should continue displaying the primary objective afterward.
+
+Do not block gameplay behind a mandatory introduction screen.
+
+Do not introduce cutscenes, dialogue interactions or mission-selection systems.
+
+Ensure that a new player understands:
+
+- What the objective is.
+- How to move.
+- How to jump.
+- How to dash.
+- What constitutes failure.
+- How to restart.
+
+The instructions should remain concise and accessible during play.
+
+## 20. Victory screen
+
+When the gameplay state becomes Victory, display a clear result interface.
+
+Suggested content:
+
+    CRYNXSOFT
+
+    MISSION COMPLETE
+
+    Emergency relay activated.
+
+    The city's power network has been stabilized.
+
+    COMPLETION TIME
+    02:14.380
+
+    ATTEMPT
+    03
+
+    R — Restart
+    ESC — Exit
+
+Visual direction:
+
+- Dark translucent overlay.
+- White primary text.
+- Cyan or subtle green success accents.
+- Clearly visible completion time.
+- Restrained futuristic interface styling.
+
+Requirements:
+
+- Preserve the final world view behind the overlay.
+- Stop the gameplay timer.
+- Keep the result information stable.
+- Communicate success clearly.
+- Display restart and exit controls.
+- Remain independent of camera coordinates.
+
+Do not introduce fireworks, excessive flashing, cinematic sequences or elaborate victory animations.
+
+## 21. Defeat screen
+
+When the gameplay state becomes Defeat, display a clear result interface.
+
+Suggested content:
+
+    CRYNXSOFT
+
+    MISSION FAILED
+
+    Sentinel security contact detected.
+
+    SURVIVAL TIME
+    01:08.420
+
+    ATTEMPT
+    02
+
+    R — Retry
+    ESC — Exit
+
+For falling defeat, replace the reason with:
+
+    Traversal route lost.
+
+Visual direction:
+
+- Dark translucent overlay.
+- White primary text.
+- Restrained red accents.
+- Clearly readable failure reason.
+- Clearly visible restart instructions.
+
+Requirements:
+
+- Preserve the final world presentation behind the overlay.
+- Stop gameplay simulation.
+- Stop the gameplay timer.
+- Communicate failure clearly.
+- Avoid graphic or disturbing imagery.
+- Avoid full-screen flashes.
+- Avoid excessive visual effects.
+
+Do not automatically dismiss the defeat screen.
+
+The player must explicitly restart or exit.
+
+## 22. Temporary relay visual presentation
+
+Create a recognizable procedural relay placeholder using existing MonoGame graphics resources.
+
+Suggested visual composition:
+
+- Tall metallic frame.
+- Dark technological housing.
+- Cyan illuminated central energy column.
+- Silver structural accents.
+- Distinctive electrical-symbol motif where practical.
+- Stable platform-supported base.
+
+Before activation:
+
+- The relay should appear available.
+- Cyan accents should identify it as the objective.
+
+After activation:
+
+- The relay should visibly communicate successful activation.
+- A subtle colour change is sufficient.
+
+Requirements:
+
+- Reuse existing graphics resources where possible.
+- Keep visual dimensions consistent with gameplay bounds.
+- Preserve visibility during high-speed traversal.
+- Avoid rapid flashing.
+- Avoid creating new graphics resources every update.
+
+The relay is a temporary procedural placeholder.
+
+It does not count toward the assignment's five required AI-generated images.
+
+Final relay artwork will be integrated during Phase 09.
+
+## 23. Text-rendering infrastructure
+
+Inspect the existing MonoGame content pipeline before implementing text.
+
+Reuse any existing SpriteFont or text-rendering infrastructure.
+
+If no text-rendering system exists, introduce the smallest reliable MonoGame-compatible solution.
+
+A standard SpriteFont processed through the existing MonoGame content pipeline is recommended.
+
+Requirements:
+
+- Verify that required font resources are available.
+- Prefer fonts that can be legally distributed with the project.
+- Document any font dependencies.
+- Ensure content builds correctly.
+- Ensure the required content is available when running from a clean clone.
+- Avoid machine-specific absolute font paths.
+- Avoid unnecessary third-party text-rendering packages.
+- Avoid downloading copyrighted assets without appropriate permission.
+
+If a new font or content dependency is necessary, include it in the implementation plan before editing.
+
+Do not claim that result screens are complete if their essential text cannot render.
+
+## 24. State-dependent update order
+
+Preserve a predictable game-loop sequence.
+
+Recommended update order:
+
+1. Sample keyboard input.
+2. Process application exit input.
+3. Detect a new restart input.
+4. If restart is requested, reset the gameplay session and avoid processing stale events from the previous attempt.
+5. If the current state is not Playing, skip ordinary gameplay simulation.
+6. Update player movement.
+7. Resolve player collisions.
+8. Update Sentinel-01 patrol drones.
+9. Evaluate player-drone contact.
+10. Evaluate falling defeat conditions.
+11. Evaluate relay activation.
+12. Resolve terminal-event priority.
+13. Update gameplay time according to the simulated active interval.
+14. Accept at most one terminal-state transition.
+15. Update or preserve the camera as appropriate.
+16. Update gameplay visual effects only while permitted by the current state.
+17. Update HUD presentation.
+
+Adapt this order to the existing architecture.
+
+Do not update the player or drones multiple times unintentionally.
+
+Do not continue processing gameplay events after a terminal state has already been accepted.
+
+Ensure that terminal-state timing is deterministic within the supported simulation-update contract.
+
+Escape and restart must remain responsive regardless of the current gameplay state.
+
+## 25. Rendering order
+
+Preserve the existing world-space and screen-space rendering architecture.
+
+Recommended rendering order:
+
+1. Clear the graphics device.
+2. Begin the world-space SpriteBatch with the camera transformation.
+3. Draw the existing world background.
+4. Draw platforms and obstacles.
+5. Draw the emergency energy relay.
+6. Draw Sentinel-01 drones.
+7. Draw player speed trails.
+8. Draw the player.
+9. Draw optional world-space debug geometry.
+10. End the world-space SpriteBatch.
+11. Begin the screen-space SpriteBatch.
+12. Draw the gameplay HUD.
+13. Draw optional development indicators.
+14. If Victory, draw the victory overlay.
+15. If Defeat, draw the defeat overlay.
+16. End the screen-space SpriteBatch.
+
+Ensure that result interfaces appear above world geometry and ordinary HUD elements.
+
+Do not apply the camera transformation to the HUD or result interfaces.
+
+Do not introduce unnecessary rendering passes.
+
+Reuse existing blending, graphics resources and texture-filtering conventions.
+
+## 26. Camera behaviour during terminal states
+
+When victory or defeat occurs:
+
+- Preserve the camera position associated with the final gameplay state.
+- Stop ordinary tracking updates.
+- Keep the visible world stable beneath the result interface.
+- Do not automatically pan toward another location.
+- Do not introduce camera shaking or zoom.
+
+When restarting:
+
+- Immediately restore spawn-relative framing.
+- Reset lookahead.
+- Respect world boundaries.
+- Ensure the player is visible.
+
+The camera must not determine gameplay victory or defeat.
+
+All terminal-state conditions remain based on gameplay world coordinates.
+
+## 27. Temporary level integration
+
+Preserve the existing expanded development world.
+
+Add the emergency energy relay near its reachable endpoint.
+
+Make minimal changes necessary to ensure a complete start-to-finish route.
+
+Verify that:
+
+- The player starts in a safe area.
+- The objective is communicated.
+- The player can navigate the existing platforms.
+- Existing jumps remain physically possible.
+- Sentinel-01 encounters can be avoided.
+- Falling gaps produce meaningful defeat conditions.
+- The relay is reachable.
+- Restart returns the player to the beginning.
+
+Do not redesign the entire environment during this phase.
+
+Do not attempt to add multiple levels.
+
+Do not artificially increase level duration using waiting periods or repetitive obstacles.
+
+Phase 08 will establish the final level structure, difficulty progression and intended 2–3-minute playtime for a new player.
+
+Document the current environment as a temporary complete-loop development level.
+
+## 28. Automated testing
+
+Extend the existing automated test infrastructure.
+
+Tests must exercise actual production state-transition, objective, contact and restart logic.
+
+Do not require a MonoGame graphics window for core gameplay-state tests.
+
+Use deterministic inputs and independently meaningful expected outcomes.
+
+Reuse the existing test project and framework.
+
+### Test 01 — Initial gameplay state
+
+Initialize a new gameplay session.
+
+Verify that:
+
+- State is Playing.
+- Defeat reason is None.
+- Elapsed gameplay time is zero.
+- Attempt number is 1.
+
+### Test 02 — Valid victory transition
+
+Initialize a Playing session.
+
+Provide a valid relay-activation condition through the production interface.
+
+Verify that:
+
+- State becomes Victory.
+- Victory is accepted exactly once.
+- Final gameplay time is recorded.
+
+### Test 03 — Enemy-contact defeat
+
+Initialize a Playing session.
+
+Provide a valid production player-drone contact result.
+
+Verify that:
+
+- State becomes Defeat.
+- Defeat reason becomes DroneContact.
+- Victory is not activated.
+
+### Test 04 — Falling defeat
+
+Initialize a player or session near the configured defeat threshold.
+
+Simulate the actual falling condition.
+
+Verify that:
+
+- State becomes Defeat.
+- Defeat reason becomes FallenOutOfWorld.
+- The player is not automatically respawned.
+
+### Test 05 — Invalid terminal transition
+
+Transition a session to Victory.
+
+Attempt to trigger Defeat.
+
+Verify that Victory remains unchanged.
+
+Repeat with an initial Defeat state followed by a victory attempt.
+
+Verify that Defeat remains unchanged.
+
+### Test 06 — Relay activation overlap
+
+Place the production player bounds inside the relay activation region.
+
+Verify that valid contact is detected.
+
+### Test 07 — Relay non-contact
+
+Place the player near the relay without entering its activation region.
+
+Verify that victory does not occur.
+
+### Test 08 — High-speed relay activation
+
+Simulate a valid resolved movement path that crosses the relay activation region without overlapping it at the final position.
+
+Verify that activation is detected under the supported production implementation.
+
+### Test 09 — Relay obstruction
+
+Place solid geometry between the player's intended movement and the relay.
+
+Verify that an obstructed movement path does not incorrectly activate the relay.
+
+### Test 10 — Simultaneous terminal conditions
+
+Provide victory and defeat conditions during the same simulation interval.
+
+Verify that the documented event-priority policy is applied.
+
+Verify that only one terminal state is accepted.
+
+### Test 11 — Gameplay timer
+
+Simulate a Playing session for a known elapsed duration.
+
+Verify that elapsed gameplay time increases by the expected amount within a suitable tolerance.
+
+### Test 12 — Timer stops after victory
+
+Transition the session to Victory.
+
+Simulate additional updates.
+
+Verify that elapsed gameplay time remains unchanged.
+
+### Test 13 — Timer stops after defeat
+
+Repeat the timer test with a Defeat state.
+
+Verify that elapsed gameplay time remains unchanged.
+
+### Test 14 — Restart from victory
+
+Initialize a session in Victory.
+
+Request a valid restart.
+
+Verify that:
+
+- State returns to Playing.
+- Defeat reason becomes None.
+- Gameplay time becomes zero.
+- Attempt number increments exactly once.
+
+### Test 15 — Restart from defeat
+
+Initialize a session in Defeat.
+
+Request a valid restart.
+
+Verify that the session returns to its intended initial gameplay condition.
+
+### Test 16 — Restart while playing
+
+Initialize an active attempt with nonzero elapsed time.
+
+Request a restart.
+
+Verify that:
+
+- The new attempt begins in Playing.
+- Elapsed gameplay time resets.
+- Attempt number increments once.
+
+### Test 17 — Player-position restart
+
+Move the production player away from the original spawn position.
+
+Trigger the authoritative restart operation.
+
+Verify that the player returns to the configured spawn position.
+
+The test must fail if the restart operation does not restore the player position.
+
+### Test 18 — Player movement-state reset
+
+Initialize nonzero player velocity and an active dash state.
+
+Trigger restart.
+
+Verify that velocity, dash state, cooldown and airborne dash allowance return to their intended initial values.
+
+### Test 19 — Drone restart
+
+Move and reverse one or more production drones.
+
+Trigger restart.
+
+Verify that all drones return to their original positions and movement directions.
+
+Verify that the number of drones remains unchanged.
+
+### Test 20 — Relay restart
+
+Activate the production relay.
+
+Trigger restart.
+
+Verify that its activation state returns to unactivated.
+
+### Test 21 — Camera restart
+
+Initialize the camera far from the spawn position with nonzero lookahead.
+
+Trigger restart.
+
+Verify that the camera immediately returns to valid spawn-relative framing.
+
+Verify that current and target lookahead reset.
+
+### Test 22 — Visual-effect reset
+
+Initialize relevant temporary visual-effect state.
+
+Trigger restart.
+
+Verify that independently testable effect collections and contact indicators are cleared.
+
+### Test 23 — Held restart input
+
+Simulate a new R press followed by multiple held-input updates.
+
+Verify that only one restart occurs.
+
+Verify that the attempt counter increments exactly once.
+
+### Test 24 — Held gameplay input after restart
+
+Simulate restart while jump or dash input remains held.
+
+Verify that no unintended new jump or dash activation occurs.
+
+### Test 25 — Terminal-state simulation freeze
+
+Initialize the production simulation or its state-dependent update coordinator.
+
+Transition into Victory or Defeat.
+
+Verify that subsequent ordinary updates do not advance:
+
+- Player position.
+- Drone position.
+- Dash timers.
+- Gameplay elapsed time.
+
+Where graphics-independent integration testing is unavailable, test the actual state-dependent update gate and document the remaining manual checks.
+
+### Test 26 — Repeated restart stability
+
+Simulate multiple consecutive valid attempts and restarts.
+
+Verify that:
+
+- Attempt numbering remains correct.
+- Entity collections do not grow unexpectedly.
+- Previous terminal-state information is cleared.
+- No stale contact event causes immediate defeat.
+- The level remains playable.
+
+### Test 27 — Existing gameplay regression
+
+Run the complete existing automated test suite.
+
+Verify that Phase 07 has not broken:
+
+- Player movement.
+- Acceleration.
+- Braking.
+- Jumping.
+- Grounded-state detection.
+- Dash mechanics.
+- High-speed collision handling.
+- Camera tracking.
+- Camera boundaries.
+- Sentinel-01 patrol movement.
+- Platform-edge detection.
+- Obstacle detection.
+- Production player-drone contact detection.
+
+Adapt the proposed tests to the actual production interfaces.
+
+Prioritize meaningful coverage rather than artificially increasing test count.
+
+## 29. Deliberate restart-test verification
+
+The assignment already requires a demonstrated failing test for the agent-based gameplay system.
+
+Preserve the existing Sentinel-01 mutation-test evidence.
+
+In addition, verify the quality of the new restart test where practical.
+
+Recommended experiment:
+
+1. Run the production player-position restart test.
+2. Confirm that the correct implementation passes.
+3. Temporarily alter one production reset value so the player returns to an incorrect spawn location.
+4. Run the selected restart test again.
+5. Confirm that it fails for the expected position-reset reason.
+6. Restore the original production implementation.
+7. Rerun the selected test.
+8. Run the full regression suite.
+9. Confirm that no deliberate defect remains.
+
+The test must have an independently meaningful expected spawn position.
+
+Do not change its expected result together with the production mutation.
+
+Do not leave the temporary defect in the final implementation.
+
+If this additional verification is not performed, report it honestly.
+
+This experiment supplements, but does not replace, the mandatory Sentinel-01 agent-system demonstration.
+
+## 30. Manual gameplay verification
+
+Prepare and execute the available manual checks.
+
+### Normal gameplay
+
+- Launch Crynxsoft.
+- Verify that the game begins in Playing.
+- Verify that the objective is displayed.
+- Verify that the timer starts.
+- Verify that the initial attempt number is correct.
+- Verify that movement, jumping and dashing work.
+
+### Victory
+
+- Traverse the level.
+- Reach the emergency energy relay.
+- Verify that the relay activates.
+- Verify that the victory interface appears.
+- Verify that the completion time is displayed.
+- Verify that player and drone simulation stops.
+- Verify that the timer stops.
+- Press R.
+- Verify that a new attempt begins.
+
+### Enemy defeat
+
+- Contact a Sentinel-01 drone.
+- Verify that the defeat interface appears.
+- Verify that the correct failure reason is displayed.
+- Verify that gameplay simulation stops.
+- Press R.
+- Verify that all relevant systems reset.
+
+### Falling defeat
+
+- Fall through a valid level gap.
+- Verify that formal defeat occurs.
+- Verify that automatic respawning no longer occurs.
+- Verify that the falling-related failure reason is displayed.
+- Press R.
+- Verify that the player returns to the beginning.
+
+### Restart stability
+
+- Restart during Playing.
+- Restart after Victory.
+- Restart after Defeat.
+- Hold R.
+- Hold Space while restarting.
+- Hold Shift while restarting.
+- Verify that no unintended actions occur.
+- Verify that attempt numbering remains correct.
+- Verify that drones are not duplicated.
+- Verify that the camera returns immediately to the spawn area.
+
+### Interface
+
+- Verify that text is readable.
+- Verify that HUD elements remain fixed during camera movement.
+- Verify that result overlays render correctly.
+- Verify that essential controls are communicated.
+- Verify that Escape remains functional in every gameplay state.
+
+Record actual outcomes using:
+
+- Passed.
+- Failed.
+- Partial.
+- Not executed.
+
+Never claim that graphical gameplay behaviour was verified unless the application was actually run and observed.
+
+## 31. Performance and stability
+
+Keep the gameplay-state implementation lightweight.
+
+Requirements:
+
+- Avoid unnecessary per-frame memory allocations.
+- Avoid recreating gameplay entities during ordinary updates.
+- Avoid recreating graphics resources during restart.
+- Avoid duplicated state-transition logic.
+- Avoid multiple simultaneous gameplay states.
+- Avoid unbounded attempt-history collections.
+- Avoid repeated terminal-event processing.
+- Avoid stale input events after restart.
+- Avoid accumulating temporary visual effects.
+- Preserve existing resource-disposal behaviour.
+- Preserve deterministic gameplay updates.
+
+Do not introduce unnecessary dependency-injection frameworks, screen-management frameworks or complex event buses.
+
+Prefer simple code appropriate for the size of the project.
+
+Do not claim performance improvements unless they have been measured.
+
+## 32. Documentation
+
+### README.md
+
+Update the existing README.md to reflect Phase 07.
+
+Include:
+
+- Game title.
+- Game description.
+- Story summary.
+- Emergency energy relay objective.
+- Original-game starting point.
+- Complete gameplay loop.
+- Player controls.
+- Victory conditions.
+- Enemy-contact defeat conditions.
+- Falling defeat conditions.
+- Restart controls.
+- Gameplay timer.
+- Attempt counter.
+- Gameplay-state architecture.
+- Explanation of simultaneous terminal-condition handling.
+- Comprehensive reset behaviour.
+- Updated project structure.
+- Build and run instructions.
+- Automated test instructions.
+- Sentinel-01 simple reflex-agent classification.
+- Existing mandatory agent mutation-test evidence.
+- New restart-test evidence if performed.
+- Known limitations.
+- Current placeholders.
+- Remaining development priorities.
+
+Clearly distinguish the current development level from the final Phase 08 level.
+
+Do not describe planned artwork or unimplemented features as completed.
+
+Declare temporary HUD, result-screen and energy-relay graphics as placeholders.
+
+### AGENTS.md
+
+Preserve existing instructions and add relevant gameplay-state rules:
+
+- Gameplay must use explicit Playing, Victory and Defeat states.
+- Terminal states must prevent ordinary gameplay simulation.
+- State transitions must be deterministic.
+- Victory and defeat conditions must remain independent of rendering.
+- Objective and enemy contact detection must use production gameplay geometry.
+- Restart must use one authoritative reset operation.
+- Restart must restore all relevant player, drone, camera, relay and session state.
+- Restart must not duplicate entities.
+- Restart must not recreate unnecessary graphics resources.
+- Input edge detection must remain correct after restart.
+- Gameplay elapsed time must advance only during Playing.
+- Interface elements must remain in screen space.
+- Tests must exercise real production logic.
+- Preserve existing agent-system mutation-test evidence.
+- Record actual build and test outputs.
+- Restore all deliberate mutations before committing.
+- Never fabricate successful verification.
+
+Do not overwrite existing useful instructions.
+
+## 33. Constraints
+
+- Use the existing Crynxsoft solution and project.
+- Preserve MonoGame and C#.
+- Preserve the existing .NET target framework.
+- Preserve working functionality from Phases 01–06.
+- Follow AGENTS.md.
+- Keep gameplay-state logic simple.
+- Keep gameplay simulation separate from rendering.
+- Preserve centralized gameplay tuning.
+- Preserve existing collision architecture wherever possible.
+- Preserve Sentinel-01's simple reflex-agent classification.
+- Preserve existing camera architecture.
+- Preserve existing player movement tuning.
+- Reuse existing production contact detection.
+- Reuse and extend the existing recovery architecture.
+- Use delta time for gameplay timers.
+- Use world-space coordinates for gameplay conditions.
+- Use screen-space coordinates for interface presentation.
+- Avoid unnecessary dependencies.
+- Avoid unnecessary inheritance.
+- Avoid duplicated reset systems.
+- Avoid unbounded collections.
+- Avoid unrelated gameplay features.
+- Do not fabricate build results.
+- Do not fabricate test results.
+- Do not fabricate assessment evidence.
+- Do not create a new Git repository.
+- Do not create a remote repository.
+- Do not push files anywhere.
+- Do not delete previous commits.
+- Do not rewrite Git history.
+
+If an existing architectural decision conflicts with this prompt, explain the conflict and propose the smallest reasonable adjustment before implementing it.
+
+## 34. Workflow
+
+Begin in Plan mode, or provide a proposed implementation plan if the coding agent does not support a dedicated Plan mode.
+
+### Stage 1 — Existing implementation inspection
+
+Before modifying files:
+
+1. Read AGENTS.md.
+2. Inspect the existing solution structure.
+3. Inspect Game1.cs.
+4. Inspect Player.cs.
+5. Inspect Tuning.cs.
+6. Inspect Level.cs.
+7. Inspect PatrolDrone.cs.
+8. Inspect player-drone contact detection.
+9. Inspect existing falling recovery.
+10. Inspect Camera2D.cs.
+11. Inspect existing rendering passes.
+12. Inspect the content pipeline.
+13. Inspect current automated tests.
+14. Inspect Phase 06 audit findings where available.
+15. Inspect README.md.
+16. Inspect Git status and the latest commit.
+17. Establish the baseline build and test results.
+
+### Stage 2 — Proposed implementation plan
+
+Explain:
+
+- Proposed gameplay-state architecture.
+- Allowed state transitions.
+- Relay placement and activation.
+- Enemy-contact defeat.
+- Falling defeat.
+- Terminal-event priority.
+- Gameplay simulation freezing.
+- Authoritative restart architecture.
+- Player reset behaviour.
+- Drone reset behaviour.
+- Camera reset behaviour.
+- Relay reset behaviour.
+- Input-state reset behaviour.
+- Gameplay timer.
+- Attempt counter.
+- HUD presentation.
+- Victory interface.
+- Defeat interface.
+- Text-rendering dependencies.
+- Proposed automated tests.
+- Regression-testing strategy.
+- Files expected to be created or modified.
+- Technical risks and limitations.
+
+Wait for approval before modifying production code.
+
+### Stage 3 — Approved implementation
+
+After approval:
+
+1. Implement the gameplay-state system.
+2. Implement the emergency energy relay.
+3. Integrate victory detection.
+4. Integrate enemy-contact defeat.
+5. Replace automatic falling recovery with formal defeat.
+6. Implement comprehensive restart.
+7. Implement gameplay timing.
+8. Implement attempt counting.
+9. Implement the temporary HUD.
+10. Implement victory and defeat interfaces.
+11. Integrate the result interfaces into screen-space rendering.
+12. Add meaningful production tests.
+13. Run targeted verification.
+14. Correct confirmed defects within the approved scope.
+
+### Stage 4 — Final verification
+
+1. Run the final build.
+2. Run the complete automated test suite.
+3. Perform available manual gameplay checks.
+4. Verify victory.
+5. Verify enemy-contact defeat.
+6. Verify falling defeat.
+7. Verify restart from every gameplay state.
+8. Verify comprehensive reset behaviour.
+9. Preserve existing mandatory agent-test evidence.
+10. Verify that no deliberate mutation remains.
+11. Review Git differences.
+12. Update documentation.
+13. Present the implementation report.
+
+If unexpected problems require substantial architectural changes, stop and explain the issue before proceeding beyond the approved scope.
+
+## 35. Done — Acceptance criteria
+
+Phase 07 is complete only when the following conditions have been checked.
+
+### Application
+
+- Existing Crynxsoft solution remains intact.
+- Project builds successfully.
+- MonoGame application opens.
+- Existing gameplay controls remain functional.
+- Escape works in every gameplay state.
+
+### Gameplay states
+
+- Initial state is Playing.
+- Victory state exists.
+- Defeat state exists.
+- Allowed transitions work.
+- Invalid terminal-state transitions are rejected.
+- Terminal events do not trigger repeatedly.
+- Simultaneous terminal conditions use a documented deterministic policy.
+
+### Objective
+
+- Emergency energy relay exists.
+- Relay is placed in a valid reachable location.
+- Objective is communicated to the player.
+- Normal player contact activates the relay.
+- Supported high-speed movement activates the relay.
+- Relay activation triggers Victory.
+- Relay activation occurs only once per attempt.
+
+### Defeat
+
+- Valid Sentinel-01 contact triggers Defeat.
+- Falling beyond the defeat threshold triggers Defeat.
+- Correct failure reasons are recorded.
+- Automatic falling recovery has been replaced with formal defeat.
+- Player can retry after either failure condition.
+
+### Terminal-state behaviour
+
+- Player simulation stops.
+- Drone simulation stops.
+- Gameplay time stops.
+- Dash timers stop.
+- Camera presentation remains stable.
+- Result interface remains visible.
+- Restart remains available.
+- Escape remains available.
+
+### Restart
+
+- R restarts after Victory.
+- R restarts after Defeat.
+- R restarts during Playing.
+- Holding R does not repeatedly restart.
+- Player position resets.
+- Player velocity resets.
+- Dash-related state resets.
+- Camera position resets.
+- Camera lookahead resets.
+- Drone positions reset.
+- Drone directions reset.
+- Contact tracking resets.
+- Relay activation resets.
+- Temporary effects clear.
+- Gameplay state returns to Playing.
+- Gameplay timer resets.
+- Attempt counter increments correctly.
+- Held jump and dash input do not trigger unintended actions.
+- Repeated restart does not duplicate entities.
+
+### Interface
+
+- Objective text is visible.
+- Basic controls are communicated.
+- Gameplay timer is displayed.
+- Attempt number is displayed.
+- Victory screen is readable.
+- Defeat screen is readable.
+- Failure reason is displayed.
+- Restart instructions are displayed.
+- Screen-space interface remains independent of camera movement.
+- Required font or text content builds and loads correctly.
+
+### Testing and documentation
+
+- Meaningful gameplay-state tests are implemented.
+- Relay-activation tests are implemented.
+- Defeat-condition tests are implemented.
+- Restart tests are implemented.
+- Existing regression tests are rerun.
+- Actual build and test results are recorded.
+- Mandatory Sentinel-01 mutation-test evidence is preserved.
+- Deliberate production mutations have been restored.
+- README.md is updated.
+- AGENTS.md is updated where necessary.
+- New placeholders are declared.
+- Known limitations are documented.
+- No unrelated features have been implemented.
+
+Do not mark unexecuted checks as passed.
+
+Do not claim successful graphical verification unless the game was actually run and observed.
+
+## 36. Final implementation report
+
+After completing the approved implementation, provide a structured report containing:
+
+### Implementation summary
+
+- Completed functionality.
+- Files created.
+- Files modified.
+- Dependencies added, if any.
+- Final gameplay tuning values.
+
+### Gameplay-state architecture
+
+- Implemented states.
+- Allowed transitions.
+- Invalid-transition handling.
+- Terminal-event priority.
+
+### Objective and defeat
+
+- Final relay position.
+- Relay activation behaviour.
+- High-speed objective detection.
+- Enemy-contact defeat implementation.
+- Falling defeat implementation.
+- Final defeat-threshold convention.
+
+### Restart
+
+- Authoritative restart operation.
+- Player reset behaviour.
+- Camera reset behaviour.
+- Drone reset behaviour.
+- Relay reset behaviour.
+- Visual-effect reset behaviour.
+- Input reset behaviour.
+- Attempt-counter behaviour.
+
+### Interface
+
+- Gameplay HUD.
+- Objective introduction.
+- Gameplay timer.
+- Victory screen.
+- Defeat screen.
+- Text-rendering implementation.
+- Remaining interface placeholders.
+
+### Verification
+
+- Initial build result.
+- Initial test result.
+- Final build command and actual result.
+- Final test command and actual results.
+- Tests added or modified.
+- Regression-test results.
+- Additional deliberate restart-test results, if performed.
+- Confirmation that deliberate mutations were restored.
+- Manual gameplay verification checklist.
+
+### Remaining limitations
+
+- Known bugs.
+- Remaining placeholders.
+- Unverified behaviours.
+- Deviations from the approved plan.
+- Recommended next steps.
+
+Suggested Git commit message:
+
+    feat: complete Crynxsoft gameplay loop with victory defeat and restart
+
+Do not create the commit until the implementation has been reviewed and the necessary checks have been completed.
+
+If genuine corrections require separate coding prompts, preserve those prompts and their corresponding Git commits separately.
+
+## 37. Not now — Explicitly excluded features
+
+Do not implement:
+
+- Final level redesign.
+- Multiple levels.
+- Level-selection screens.
+- Main menus.
+- Pause menus.
+- Save systems.
+- Persistent high scores.
+- Online leaderboards.
+- Mandatory countdown timers.
+- Time-based defeat.
+- Complex scoring systems.
+- Collectibles.
+- Energy inventories.
+- Player attacks.
+- Combat systems.
+- Weapons.
+- Health systems.
+- Damage values.
+- Enemy destruction.
+- Enemy chasing.
+- Additional enemy types.
+- Boss encounters.
+- New speedster abilities.
+- Time manipulation.
+- Wall running.
+- Wall jumping.
+- Moving platforms.
+- Advanced camera effects.
+- Cinematic sequences.
+- Dialogue systems.
+- Final AI-generated artwork.
+- Final character animations.
+- Audio.
+- Advanced shaders.
+- External physics engines.
+- External AI services.
+- Multiplayer.
+- Unnecessary architecture rewrites.
+
+These features are reserved for later development phases or excluded from the final vertical slice.
+
+Stay strictly within Phase 07.
+
+Begin by inspecting the existing Crynxsoft implementation, establishing the actual baseline build and test results, and presenting the proposed implementation plan before modifying production code.

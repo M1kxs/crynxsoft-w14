@@ -1,0 +1,2 @@
+PASS: Authoritative restart restores player position
+Session cases: 1 passed, 0 failed, 17 not executed.

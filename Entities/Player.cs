@@ -27,7 +27,7 @@ public sealed class Player
     public float DashRemainingSeconds { get; private set; }
     public float CooldownRemainingSeconds { get; private set; }
     public int AirDashesRemaining { get; private set; } = Tuning.MaxAirDashes;
-    public bool WasRecoveredThisUpdate { get; private set; }
+    public bool WasResetThisUpdate { get; private set; }
 
     public Player(Vector2 spawnPosition, IReadOnlyList<Platform> platforms, KeyboardState initialKeyboard = default)
     {
@@ -37,6 +37,7 @@ public sealed class Player
         RefreshSupport(platforms);
     }
 
+    // The spawn argument is retained for existing simulation fixtures; only explicit Reset uses a spawn.
     public void Update(float deltaSeconds, KeyboardState keyboard, IReadOnlyList<Platform> platforms,
         float worldWidth, Vector2 spawnPosition)
     {
@@ -45,7 +46,7 @@ public sealed class Player
 
         PreviousPosition = Position;
         ContactPath.Reset(Position, deltaSeconds);
-        WasRecoveredThisUpdate = false;
+        WasResetThisUpdate = false;
         RefreshSupport(platforms);
         int direction = (keyboard.IsKeyDown(Keys.D) || keyboard.IsKeyDown(Keys.Right) ? 1 : 0)
             - (keyboard.IsKeyDown(Keys.A) || keyboard.IsKeyDown(Keys.Left) ? 1 : 0);
@@ -103,20 +104,22 @@ public sealed class Player
         }
         _previousKeyboard = keyboard;
 
-        if (Position.Y > Tuning.FallingRecoveryY)
-        {
-            Position = PreviousPosition = spawnPosition;
-            ContactPath.Reset(spawnPosition, deltaSeconds);
-            Velocity = Vector2.Zero;
-            IsDashing = false;
-            DashRemainingSeconds = CooldownRemainingSeconds = 0f;
-            AirDashesRemaining = Tuning.MaxAirDashes;
-            FacingDirection = DashDirection = Tuning.DefaultFacingDirection;
-            _dashConsumedAirAllowance = false;
-            WasRecoveredThisUpdate = true;
-            RefreshSupport(platforms);
-            // Keyboard history survives recovery: held Space/Shift must not become new presses.
-        }
+        // Falling is now a GameSession defeat condition. Reset is explicit, never automatic.
+    }
+
+    public void Reset(Vector2 spawnPosition, IReadOnlyList<Platform> platforms, KeyboardState keyboard = default)
+    {
+        Position = PreviousPosition = spawnPosition;
+        ContactPath.Reset(spawnPosition);
+        Velocity = Vector2.Zero;
+        IsDashing = false;
+        DashRemainingSeconds = CooldownRemainingSeconds = 0f;
+        AirDashesRemaining = Tuning.MaxAirDashes;
+        FacingDirection = DashDirection = Tuning.DefaultFacingDirection;
+        _dashConsumedAirAllowance = false;
+        WasResetThisUpdate = true;
+        _previousKeyboard = keyboard;
+        RefreshSupport(platforms);
     }
 
     private static bool ShiftDown(KeyboardState keyboard) =>

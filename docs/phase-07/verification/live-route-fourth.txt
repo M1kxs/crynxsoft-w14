@@ -1,0 +1,8 @@
+WORLD ROUTE: landed (2124.00,1056.00) on {X:1760 Y:1120 Width:840 Height:80}
+WORLD ROUTE: landed (3623.10,1056.00) on {X:3440 Y:1120 Width:660 Height:80}
+WORLD ROUTE: landed (5127.88,1056.00) on {X:4980 Y:1120 Width:420 Height:80}
+WORLD ROUTE: cleared obstacle and landed {X:5308.1665 Y:1056}
+WORLD ROUTE: landed (5511.25,968.00) on {X:5480 Y:1032 Width:180 Height:24}
+WORLD ROUTE: landed (5686.30,888.00) on {X:5660 Y:952 Width:180 Height:24}
+FAIL: Complete live-session route reaches relay: Live route defeated: DroneContact, update 966, player {X:5826.1396 Y:781.83386}, drone A {X:2092.5 Y:1080}, B {X:3742.5 Y:1080}, C {X:5857 Y:832}
+Session cases: 0 passed, 1 failed, 17 not executed.

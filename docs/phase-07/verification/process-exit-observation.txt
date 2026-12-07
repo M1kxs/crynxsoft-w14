@@ -1,0 +1,1 @@
+Phase07 final records: native Game1 process exited0; isolated victory render fixture logged Victory/None and exited0. Visual inspection of the latter was not executed because Computer Use was stopped. No further Computer Use was invoked.

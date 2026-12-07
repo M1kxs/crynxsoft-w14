@@ -1,0 +1,10 @@
+Phase07 final repository audit — 7 December 2026
+HEAD unchanged: b421b8c
+Original collision, camera, contact/path, patrol code and earlier phase archives/prompts unchanged.
+Existing player integration methods unchanged; only explicit reset/extracted recovery and reset signal/API comment differ.
+Existing movement/camera/drone tuning and all27 original solids unchanged after removing only Phase07 configuration.
+Earlier AGENTS rules retained and session rules appended.
+GameSession exact restoration SHA256: 32357A65FD3D7E11D2DFAE8398EB48B1775A98977C473ECD20A727F2CEDAC3C0
+Original prompt copied byte for byte.
+Final automated checks: 161 passed, 0 failed.
+No staged files, remote, commit or push created. User changes were absent initially and approved work is retained.

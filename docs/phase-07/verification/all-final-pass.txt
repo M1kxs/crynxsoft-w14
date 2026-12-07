@@ -1,0 +1,206 @@
+PASS: Ground remains stable for 600 updates
+PASS: Standing position does not sink
+PASS: A begins movement in intended direction
+PASS: A release brakes a small initial velocity to rest
+PASS: Left begins movement in intended direction
+PASS: Left release brakes a small initial velocity to rest
+PASS: D begins movement in intended direction
+PASS: D release brakes a small initial velocity to rest
+PASS: Right begins movement in intended direction
+PASS: Right release brakes a small initial velocity to rest
+PASS: Opposite input cancels: A+D
+PASS: Opposite input cancels: Left+Right
+PASS: Opposite input cancels: A+Right
+PASS: Left boundary clamps
+PASS: Right boundary clamps
+PASS: Fresh Space jumps
+PASS: Fresh airborne Space does not double jump
+PASS: Held Space lands without automatic jumping
+PASS: Landing corrects position
+PASS: Release and press permits next grounded jump
+PASS: Large downward step crosses and lands on ground
+PASS: Swept landing prevents tunnelling
+PASS: Fall velocity is capped
+PASS: Acceleration distance is consistent across update rates
+All 24 player regression checks passed.
+PASS: Falling onto platform
+PASS: Right-side obstruction
+PASS: Left-side obstruction
+PASS: Ceiling collision
+PASS: Walking off edge
+PASS: Standing stability
+PASS: Large displacement thin solids
+PASS: Falling through gap
+PASS: Nearest horizontal surface independent of order
+PASS: Nearest vertical surface independent of order
+PASS: Side contact is not support
+PASS: Fractional movement precision
+PASS: Support requires foot overlap
+PASS: No jump after support loss
+PASS: Ceiling does not restore jump
+PASS: Explicit reset preserves held Space after falling
+PASS: Horizontal world boundaries cancel velocity
+PASS: Thin underside blocks large upward movement
+ROUTE: landed at (188.00, 488.00), surface y=552
+ROUTE: landed at (360.69, 416.00), surface y=480
+ROUTE: landed at (548.93, 336.00), surface y=400
+ROUTE: landed at (738.94, 256.00), surface y=320
+ROUTE: landed at (1003.47, 416.00), surface y=480
+PASS: Level route is traversable without teleporting
+PASS: No unrelated platform snap
+Collision cases: 20 passed, 0 failed, 0 not executed.
+PASS: Progressive acceleration
+PASS: Maximum running speed
+PASS: Ground deceleration
+PASS: Directional braking
+PASS: Opposite input is neutral while moving
+PASS: Momentum jump and air control
+PASS: Air deceleration preserves more momentum
+PASS: Air acceleration uses airborne rate
+PASS: Dash activation and both Shift keys
+PASS: Dash duration and exact displacement
+PASS: Partial update at dash expiry
+PASS: Cooldown rejects immediate grounded retry
+PASS: Held Shift and cooldown input are not queued
+PASS: Air dash restriction and landing refill
+PASS: Ground dash leaving ledge consumes allowance
+PASS: Air wall contact does not refill allowance
+PASS: Dash suspends and resumes gravity
+PASS: Dash collision both directions
+PASS: Maximum running collision
+PASS: Dash cannot tunnel through thin wall
+PASS: Dash world boundary interruption
+PASS: Dash direction locked while facing updates
+PASS: Jump ignored during active dash
+PASS: Explicit reset clears dash and effects
+PASS: Movement at 30 60 120 updates
+PASS: Dash timing at 30 60 120 updates
+PASS: Trail threshold fade expiry and capacity
+PASS: Visual effects cannot change movement
+PASS: Running jump travels farther
+Speedster cases: 29 passed, 0 failed, 0 not executed.
+PASS: Camera initialization
+PASS: Horizontal tracking
+PASS: Persistent horizontal dead zone
+PASS: Vertical dead zone and tracking
+PASS: Smooth tracking does not overshoot
+PASS: Fixed-target smoothing at 30 60 120 updates
+PASS: Positive velocity lookahead
+PASS: Negative velocity lookahead
+PASS: Lookahead caps both directions
+PASS: Lookahead settles without oscillation
+PASS: Direction reversal does not snap lookahead
+PASS: Left world boundary
+PASS: Right world boundary
+PASS: Vertical world boundaries
+PASS: Small world top-left alignment
+PASS: World-to-screen conversion
+PASS: Screen-to-world conversion
+PASS: Coordinate round trip
+PASS: Transform matches conversions
+PASS: Immediate camera recovery
+PASS: Visibility safeguard and world clamp
+PASS: Dash-speed tracking remains visible
+PASS: Interrupted dash lookahead returns toward zero
+PASS: Stationary camera remains stable
+PASS: Nonzero world origin
+Camera cases: 25 passed, 0 failed, 0 not executed.
+PASS: Expanded geometry stays in world bounds
+PASS: Player crosses viewport and reaches world boundary
+WORLD ROUTE: landed (2124.00,1056.00) on {X:1760 Y:1120 Width:840 Height:80}
+WORLD ROUTE: landed (3623.10,1056.00) on {X:3440 Y:1120 Width:660 Height:80}
+WORLD ROUTE: landed (5124.99,1056.00) on {X:4980 Y:1120 Width:420 Height:80}
+WORLD ROUTE: cleared obstacle and landed {X:5308.1665 Y:1056}
+WORLD ROUTE: landed (5511.25,968.00) on {X:5480 Y:1032 Width:180 Height:24}
+WORLD ROUTE: landed (5686.30,888.00) on {X:5660 Y:952 Width:180 Height:24}
+WORLD ROUTE: landed (5859.49,808.00) on {X:5840 Y:872 Width:180 Height:24}
+WORLD ROUTE: landed (6039.58,728.00) on {X:6020 Y:792 Width:180 Height:24}
+WORLD ROUTE: landed (6219.67,648.00) on {X:6200 Y:712 Width:180 Height:24}
+WORLD ROUTE: landed (6401.72,568.00) on {X:6380 Y:632 Width:180 Height:24}
+WORLD ROUTE: landed (6579.50,488.00) on {X:6560 Y:552 Width:180 Height:24}
+WORLD ROUTE: landed (6847.45,648.00) on {X:6800 Y:712 Width:180 Height:24}
+WORLD ROUTE: landed (7074.23,808.00) on {X:7020 Y:872 Width:180 Height:24}
+WORLD ROUTE: landed (7293.83,968.00) on {X:7240 Y:1032 Width:180 Height:24}
+WORLD ROUTE: 2017 updates, minimum camera Y=76.92, final player {X:7643.009 Y:1056}
+PASS: Continuous six-section route and vertical scrolling
+PASS: Explicit reset of camera trails and player
+World cases: 4 passed, 0 failed, 0 not executed.
+PASS: Autonomous right movement
+PASS: Movement speed is nonzero and time based
+PASS: Right patrol boundary reversal
+PASS: Left patrol boundary reversal
+PATROL CYCLE: travelled 1500.00px; both endpoint reversals observed; all positions in [100,300].
+PASS: Complete patrol cycle production defaults
+PASS: Right-side obstacle reaction
+PASS: Left-side obstacle reaction
+PASS: Right platform edge reaction
+PASS: Left platform edge reaction
+PASS: Adjoining platform seam stays traversable
+PASS: Both directions blocked remain stable
+PASS: Independent instances and reset isolation
+PASS: Reset restores configured state
+PASS: Large update boundary safety
+PASS: Large update cannot skip a gap
+PASS: Zero speed and zero range are valid stationary states
+PASS: Invalid configurations fail explicitly
+PASS: Ceiling and floor are not horizontal walls
+PASS: Distant lower platform is not support
+PASS: Configurable dimensions and speed
+PASS: Time-based travel at 30 60 120 updates
+PASS: Off-screen drones continue independently
+PASS: Level reset preserves drone identities and count
+PASS: Configured level patrols remain supported
+Patrol cases: 24 passed, 0 failed, 0 not executed.
+PASS: Reversal excursion is not lost between endpoints
+PASS: Solid wall occludes the resolved dash path
+PASS: Moving drone stop uses the shared update clock
+PASS: Resolved running and falling contact at supported rates
+PASS: Player overlap begins contact
+PASS: Nearby and exact-edge touch are not contact
+PASS: High-speed transient crossing
+PASS: Moving drone contact uses relative movement
+PASS: Equal parallel movement stays separated
+PASS: Vertical jumping path contact
+PASS: Real dash has no contact immunity
+PASS: Begin continue end and reentry remain stable
+PASS: Independent per-drone contact states
+PASS: Contact indicator expires and reset clears
+PASS: Explicit reset clears drones contact camera and trails
+PASS: Placed drones admit a jumping avoidance route
+ELEVATED AVOIDANCE: landed {X:6042.3335 Y:728}; drone {X:5942 Y:832}.
+PASS: Elevated drone admits a jumping avoidance route
+Drone contact cases: 17 passed, 0 failed, 0 not executed.
+PASS: Initial session and relay configuration
+WORLD ROUTE: landed (2124.00,1056.00) on {X:1760 Y:1120 Width:840 Height:80}
+WORLD ROUTE: landed (3623.10,1056.00) on {X:3440 Y:1120 Width:660 Height:80}
+WORLD ROUTE: landed (5127.88,1056.00) on {X:4980 Y:1120 Width:420 Height:80}
+WORLD ROUTE: cleared obstacle and landed {X:5308.1665 Y:1056}
+WORLD ROUTE: landed (5511.25,968.00) on {X:5480 Y:1032 Width:180 Height:24}
+WORLD ROUTE: landed (5686.30,888.00) on {X:5660 Y:952 Width:180 Height:24}
+WORLD ROUTE: landed (5861.68,808.00) on {X:5840 Y:872 Width:180 Height:24}
+WORLD ROUTE: landed (6030.62,728.00) on {X:6020 Y:792 Width:180 Height:24}
+WORLD ROUTE: landed (6226.36,648.00) on {X:6200 Y:712 Width:180 Height:24}
+WORLD ROUTE: landed (6399.55,568.00) on {X:6380 Y:632 Width:180 Height:24}
+WORLD ROUTE: landed (6579.64,488.00) on {X:6560 Y:552 Width:180 Height:24}
+WORLD ROUTE: landed (6847.75,648.00) on {X:6800 Y:712 Width:180 Height:24}
+WORLD ROUTE: landed (7076.36,808.00) on {X:7020 Y:872 Width:180 Height:24}
+WORLD ROUTE: landed (7294.21,968.00) on {X:7240 Y:1032 Width:180 Height:24}
+WORLD ROUTE: 1792 updates, minimum camera Y=76.92, final player {X:7403.485 Y:968}
+PASS: Complete live-session route reaches relay
+PASS: Real relay contact wins once
+PASS: Real drone contact defeats without relay activation
+PASS: Falling defeats without automatic respawn
+PASS: Terminal states reject invalid transitions
+PASS: Relay exact-edge and decorative proximity do not activate
+PASS: Actual dash crossing activates relay
+PASS: Obstructed dash cannot activate relay
+PASS: Defeat wins simultaneous events deterministically
+PASS: Timer advances only in playing at supported rates
+PASS: Authoritative restart restores player position
+PASS: Restart restores all movement and world state
+PASS: Restart from each state increments exactly once
+PASS: Held restart and gameplay keys are not new presses
+PASS: Terminal coordinator freezes every simulated system
+PASS: Repeated restart reuses original entities
+PASS: Time formatting and objective hint
+Session cases: 18 passed, 0 failed, 0 not executed.

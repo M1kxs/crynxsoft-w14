@@ -9,6 +9,7 @@ public sealed class Level
 {
     public IReadOnlyList<Platform> Platforms { get; }
     public IReadOnlyList<PatrolDrone> Drones { get; }
+    public GoalRelay Relay { get; }
     public Vector2 SpawnPosition { get; } = new(Tuning.PlayerSpawnX, Tuning.PlayerSpawnY);
     public int Width => Tuning.WorldWidth;
     public int Height => Tuning.WorldHeight;
@@ -32,6 +33,15 @@ public sealed class Level
             drones[i] = new PatrolDrone(spawn.Position, spawn.Direction, spawn.MinX, spawn.MaxX, Platforms, Width);
         }
         Drones = Array.AsReadOnly(drones);
+        Relay = new GoalRelay(new Vector2(Width - Tuning.GoalRelayWorldEdgeMargin - Tuning.GoalRelayWidth,
+            Tuning.GroundTop - Tuning.GoalRelayHeight));
+        if (!Bounds.Contains(Relay.Bounds)
+            || Physics.CollisionSystem.OverlapsSolid(new Vector2(Relay.Bounds.X, Relay.Bounds.Y),
+                Relay.Bounds.Width, Relay.Bounds.Height, Platforms)
+            || !Physics.CollisionSystem.TryGetSupportSpan(new Vector2(Relay.Bounds.X, Relay.Bounds.Y),
+                Relay.Bounds.Width, Relay.Bounds.Height, Tuning.DroneSupportProbeDepth,
+                Tuning.DroneBoundaryTolerance, Platforms, out _, out _, out _))
+            throw new InvalidOperationException("Relay needs valid world bounds and complete solid support.");
     }
 
     public void UpdateDrones(float deltaSeconds)

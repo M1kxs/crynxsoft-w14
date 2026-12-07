@@ -31,7 +31,7 @@ internal static class CollisionChecks
             ("Support requires foot overlap", FootOverlap),
             ("No jump after support loss", NoEdgeJump),
             ("Ceiling does not restore jump", CeilingDoesNotRestoreJump),
-            ("Recovery resets state and preserves held Space", Recovery),
+            ("Explicit reset preserves held Space after falling", Recovery),
             ("Horizontal world boundaries cancel velocity", WorldBoundaries),
             ("Thin underside blocks large upward movement", ThinUnderside),
             ("Level route is traversable without teleporting", TraverseLevel),
@@ -277,10 +277,12 @@ internal static class CollisionChecks
         var level = new Level();
         var player = new Player(new Vector2(390, Tuning.FallingRecoveryY - 1), level.Platforms);
         player.Update(Step, new KeyboardState(Keys.D, Keys.Space), level.Platforms, level.Width, level.SpawnPosition);
-        // The first update falls less than a pixel; continue until recovery.
-        for (int i = 0; i < 120 && player.Position != level.SpawnPosition; i++)
+        // Falling no longer teleports; the production reset is explicit.
+        for (int i = 0; i < 120 && player.Position.Y <= Tuning.DefeatThresholdY; i++)
             player.Update(Step, new KeyboardState(Keys.D, Keys.Space), level.Platforms, level.Width, level.SpawnPosition);
-        Require(player.Position == level.SpawnPosition, "Fall must recover to exact level spawn");
+        Require(player.Position.Y > Tuning.DefeatThresholdY && !player.WasResetThisUpdate, "Falling must not auto-respawn");
+        player.Reset(level.SpawnPosition, level.Platforms, new KeyboardState(Keys.Space));
+        Require(player.Position == level.SpawnPosition, "Explicit reset restores exact spawn");
         Require(player.PreviousPosition == level.SpawnPosition, "Recovery must reset previous position");
         Require(player.Velocity == Vector2.Zero && player.IsGrounded, "Recovery must clear both velocities and recalculate support");
         player.Update(Step, new KeyboardState(Keys.Space), level.Platforms, level.Width, level.SpawnPosition);

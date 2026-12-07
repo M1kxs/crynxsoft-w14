@@ -1,0 +1,154 @@
+CRYNXSOFT — Phase07: Victory, Defeat and Restart
+Implementation and verification report — 7 December 2026, Europe/Lisbon
+
+Status
+Approved implementation and automated verification are ready for review. Documentation and evidence are retained. Manual visual acceptance remains Partial/Not executed where specified below; this report does not declare every Phase07 acceptance item manually verified.
+User supplied the complete Phase07 request and approved the proposed plan with "Approved." After stopping Computer Use, the user requested continuation of remaining work; records were completed without resuming Computer Use.
+No commit, staging, remote, push or history rewrite.
+
+Baseline and dependencies
+Repository: C:\Users\migue\RiderProjects\Crynxsoft_Solution.
+Baseline HEAD b421b8c, Phase06; working tree initially clean.
+Existing local SDK11.0.100, targetnet11.0, MonoGame.Framework.DesktopGL3.8.6.1.
+Initial restore succeeded; build succeeded with0 warnings/errors; all143 existing checks passed.
+No package, font file, content builder, external asset, physics engine or AI service was added. The solution/project names and target remain unchanged.
+
+Completed functionality
+Three-state gameplay session, relay objective and victory, enemy/falling defeat with reasons, complete explicit restart, attempt timer/count, procedural relay, bitmap HUD and terminal interfaces.
+Game1 uses the actual graphics-independent GameSession update gate, so session integration checks exercise production simulation rather than duplicated UI coordination.
+Original player movement values, drone patrols/placements, camera implementation, contact-path implementation and all27 solids remain.
+
+Files created
+Core/GameState.cs; Core/DefeatReason.cs; Core/GameSession.cs.
+Entities/GoalRelay.cs.
+UI/BitmapFont.cs; UI/GameplayHud.cs; UI/ResultScreen.cs.
+checks/SessionChecks.cs; checks/SessionRouteChecks.cs.
+docs/prompts/007-phase-07.md.
+docs/phase-07/original-prompt.txt, approved-plan.txt, implementation-report.txt, agent-final-response.txt, SHA256SUMS.txt and verification records/scripts.
+
+Files modified
+Core/Tuning.cs — additive relay/session/UI settings and named defeat threshold; retain historical FallingRecoveryY coordinate alias.
+Entities/Player.cs — extract explicit Reset, remove automatic fall teleport, rename reset signal to WasResetThisUpdate. Existing Update spawn argument remains for earlier fixture call compatibility; it cannot cause automatic recovery.
+Effects/SpeedTrail.cs — read explicit reset signal under its new name; lifetime/buffer behaviour unchanged.
+World/Level.cs — create one supported, world-valid relay, retain all geometry and drone identities.
+Game1.cs — delegate simulation to session, handle Escape/debug independently, render relay/HUD/results, place F3 bars below HUD.
+checks/PlayerPhysicsChecks.cs — dispatch/aggregate session checks.
+checks/CollisionChecks.cs, SpeedsterChecks.cs, WorldTraversalChecks.cs, DroneContactChecks.cs — explicitly reset in former auto-recovery fixtures; require falling not to teleport and retain old reset assertions. Update reset-signal references and route fall guards.
+README.md — current loop, controls, architecture, thresholds, text solution, actual results and manual limitations.
+AGENTS.md — preserve prior rules and append session/outcome/restart verification rules.
+Earlier phase archives/prompts and Git history remain historical and unchanged.
+
+Gameplay states and terminal policy
+Initial: Playing, DefeatReason.None, elapsed0, no final time, attempt1.
+Allowed: Playing->Victory, Playing->Defeat; restart from any state->Playing.
+Victory/Defeat ignore further outcome requests until restart, preventing repeated or contradictory terminal events.
+ResolveTerminalConditions is the single production priority/transition operation.
+Reliable exact event times are unavailable under the inherited contact approximation. Same-update priority is DroneContact, then FallenOutOfWorld, then relay victory. Any defeat prevents relay activation. Only one result is accepted.
+During each active update: update player and drones once, evaluate contacts/fall/relay, update final camera/trails once, advance elapsed time, accept outcome. The accepted terminal view is then stable; subsequent updates skip all ordinary movement, collisions, patrols, timers, camera and effects.
+Escape is handled by Game1 before session processing in every state. Restart input is handled before the session's terminal update gate.
+
+Relay and defeat geometry
+World7680x1440; viewport1280x720; original spawn(120,1056).
+Relay body Rectangle(7424,960,96,160).
+Activation Rectangle(7432,980,80,120), centred within the body.
+Supported by original final ground Rectangle(6800,1120,880,80), clear of final raised step endingX7420 and far beyond all drone patrols. Constructor integration checks world containment, solid non-overlap and complete support.
+Relay is non-solid and automatically activated by positive-area gameplay contact with the activation region or a crossing along the resolved MotionPath. No undocumented interaction key.
+Reuses DroneContactSystem.HasContact with a stationary relay path, including real dash crossings with separated endpoints. A focused wall-clipped dash fixture cannot activate a relay behind the wall.
+GoalRelay query does not mark success. GameSession activates it only after defeat priority is resolved; activation is once per attempt.
+Enemy contact uses the existing trace-aware real-Player contact API, with no dash immunity or effect/decorative contact.
+Falling uses strict PLAYER TOP Y>1568, retaining128px below world bottom1440. Exact threshold touch is not defeat. No viewport condition or invisible floor. The player remains at the failed position until restart; no auto-respawn.
+
+Final tuning
+GoalRelayWidth96; GoalRelayHeight160; ActivationWidth80; ActivationHeight120; WorldEdgeMargin160px.
+DefeatThresholdMargin=PlayerHeight*2=128px; DefeatThresholdY=1568.
+ResultOverlayOpacity0.78; HudMargin24px; ObjectiveHintDuration5s; InitialAttemptNumber1.
+Relay frame inset6px; lightning-symbol unit8px; energy-column opacity0.3. Success green/cyan, UI navy/muted silver.
+Font scales2/3/4/5 for labels/body/title/final time. UI panels are fixed for the existing1280x720 viewport.
+The proposed160px defeat margin was adjusted to128px to preserve the actual existing threshold, as explained in the approved plan. Other proposed gameplay values were retained. No player, drone or camera movement tuning was changed.
+
+Authoritative restart and input
+GameSession.RestartLevel resets the existing player through Player.Reset, original drones through Level.ResetDrones, contact states/feedback, relay activation, camera/base/lookahead, trail buffer, state/reason, elapsed/final time and objective hint. Increments attempts exactly once.
+Player.Reset restores current/previous spawn, zero velocity, actual grounded support, default facing/dash direction, no active dash, zero remaining dash/cooldown, initial air allowance, contact trace and current keyboard history.
+Camera snaps to spawn framing(0,692) with zero current/target lookahead.
+Repeated restarts preserve the same player, level, relay and all three drone object references. No new graphics resource is created on restart.
+Fresh R works from Playing/Victory/Defeat; restart consumes that update. Held R cannot repeat. Current R/Space/Shift state is synchronized, so held jump/dash cannot be interpreted as a fresh action. Movement may resume on the next ordinary update.
+The historical FallingRecoveryY alias and Player.Update spawn parameter remain for fixture compatibility only; they do not enable a second reset path.
+
+Timer, attempts and interfaces
+Timer accumulates simulated float delta into double seconds only while Playing. Final time includes the completed outcome update and remains frozen. Precision is update-level, not exact impact time or wall-clock timing.
+Attempt starts1; valid restart increments, terminal outcomes/held updates do not. Counter is session-only and resets on application relaunch.
+HUD displays objective, MM:SS time, attempt, movement/jump/dash/R/Escape controls and dash status from existing player state. Five-second non-blocking guidance explains avoiding Sentinels/falling. Screen-space rendering is unaffected by camera.
+Victory/Defeat render over a dark translucent overlay preserving final world view. Both show mission result, reason, MM:SS.mmm time, attempt and R/Escape instructions. Failure reasons are Sentinel security contact or traversal route lost. No full-screen flashing, combat/health, scoring or countdown.
+Original5x7 pixel glyphs cover all uppercase UI text/numerals/punctuation, drawn with the shared white texture. No external font/licence/path/content-build requirement; source ships with the game. Existing SpriteBatch/texture disposal is retained.
+HUD, relay, font and results are placeholders and do not count toward the five required AI-generated images. No final art/audio/animation.
+
+Tests and actual results
+Final161 passed,0 failed,0 filtered out.
+Groups: player24; collision20; speedster29; camera25; world4; patrol24; drone contact17; session18.
+The prior143 cases remain, with the four auto-recovery fixtures intentionally adapted to explicit reset/falling defeat. Their reset/physics assertions were not weakened to conceal failures.
+Session cases cover initial state/placement, real relay victory, actual dash/drone defeat, falling without respawn, stable terminal transitions, exact-edge/proximity, high-speed relay crossing, wall obstruction, event priority, supported-rate timing, restart spawn and full state, R from every state, held input, actual simulation freeze, repeated identity/reset stability, formatting/hint and the full live route.
+Comprehensive reset test initializes real dash/trails, displaced camera/lookahead, contact feedback and relay activation before invoking production RestartLevel.
+
+Live route evidence
+SessionRouteChecks uses the actual GameSession from spawn with drones/contact defeat enabled. It never writes player position, resets, disables enemies or modifies level geometry during the route.
+It clears all gaps and the thin wall, uses ordinary running-jump avoidance, waits safely on the preceding step for the elevated drone to move away, then climbs/descends and activates the relay.
+Final route:1792 update calls, including120 frozen terminal checks; minimum cameraY76.92; final player approximately(7403.485,968); Victory on attempt1.
+This proves one deterministic complete route under the documented contact contract, not universal encounter fairness or novice2–3-minute playtime. Phase08 final level design remains future work.
+First/second route drivers lost to ground droneB; the next lost on landing over B, then the elevated approach lost to C. Those actual failures are retained. The final driver's controlled inputs were corrected to sustain a running jump and time the elevated ascent. Production movement/AI/world values were not changed to force a pass.
+
+Restart mutation green/red/green
+Selected actual production test: Authoritative restart restores player position.
+Independent expected spawn: current and previous position exactly(120,1056).
+Original:1 passed,0 failed,17 not executed.
+Only authoritative production Player.Reset spawn argument was temporarily changed to Level.SpawnPosition + Vector2(1f,0f).
+Actual mutation exit1:0 passed,1 failed,17 not executed.
+Actual assertion: Restart must restore exact player spawn.
+Original Core/GameSession.cs source bytes restored in finally; original/restored SHA256 identical. Restored test:1 passed,0 failed,17 not executed.
+All161 checks and final build passed afterward. Exact hashes are in verification/restart-restoration.txt. No mutation remains.
+Existing Sentinel-01 production-speed mutation evidence from Phases05/06 is preserved unchanged; DronePatrolSpeed remains150f and the existing24-case patrol suite passes. Restart demonstration supplements, not replaces, that evidence.
+
+Build and test commands
+Use the existing local SDK:
+C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe
+From repository root:
+dotnet restore Crynxsoft_Solution.slnx — baseline passed.
+dotnet build Crynxsoft_Solution.slnx --no-restore — final passed,0 warnings/errors.
+dotnet run --project checks/Crynxsoft.Checks.csproj — final161 passed.
+dotnet run --project checks/Crynxsoft.Checks.csproj -- --session-only — new session suite.
+dotnet run --project checks/Crynxsoft.Checks.csproj -- --session-only "--filter=Authoritative restart restores player position" — actual selected green/red/green command.
+Checks are a separate dependency-free executable, not a conventional discovered dotnet-test project.
+
+Genuine implementation corrections
+The first core build failed with two old Game1 references to WasRecoveredThisUpdate while staged coordinator changes were not yet copied. Integration was completed; the subsequent UI build passed. Failure output remains in core-build.txt.
+A temporary Python migration helper could not execute through the local Windows app alias. Its intended four recovery-test edits had not applied, so the first suite correctly failed four old auto-recovery expectations while all17 initial session cases passed. Direct reviewed edits completed the approved migration; the adapted full160-case suite passed. No failure output was suppressed.
+The final live-route test was then added and corrected through the real failures described above, yielding161 passing cases.
+These are actual integration/driver corrections, distinct from the deliberate restart mutation. No fictional mistake, prompt, commit or rejection was created. Work remained within the approved plan.
+
+Native/manual verification
+Passed: actual Phase07 Game1 opened and rendered readable objective/HUD, timer, attempt01, controls and dash readiness. Timer progression was observed.
+Partial: movement, trails and camera-relative scenery were observed during user activity; exact keys and encounter sequence were not independently verified. An automated R tap was interrupted by detected user input, so it is not counted as a restart pass.
+Passed: actual game later closed with tracked exit0.
+A separate static review renderer outside the repository launched the production victory fixture and logged Victory/None. Computer Use was stopped by the user before visual inspection; no result-screen visual pass is claimed. That process later exited0. No further Computer Use was performed.
+
+Remaining manual checklist (Passed/Failed/Partial/Not executed must be recorded honestly)
+[ ] Playing introduction/objective/attempt1/time; move with A/D/arrows, jump and both Shift keys.
+[ ] Traverse to the relay; inspect activation colour, victory overlay, final time, frozen world/drones/camera/effects and R restart.
+[ ] Contact a drone walking/jumping/dashing; inspect the correct defeat reason, frozen state and R restart.
+[ ] Fall through a gap; inspect FallenOutOfWorld reason, no automatic respawn, stable result and R restart.
+[ ] Restart while Playing and after each terminal state; hold R, Space and Shift; confirm one attempt increment, no unintended jump/dash and immediate spawn camera.
+[ ] Repeat attempts; count three drones and verify original positions/directions, unactivated relay, cleared trails/contact/result state.
+[ ] Inspect text/overlay readability and HUD stability during scrolling; F3/F4/F5 remain independent and aligned.
+[ ] Escape exits from Playing, Victory and Defeat.
+
+Remaining limitations and project status
+Phase06 piecewise-linear interpolation/arrival timing remains approximate. The selected wall/route cases pass; this is not exact general continuous collision or proof of every corner/occlusion case.
+Static axis-aligned solids, timestep-dependent patrol reversal phase and fixed1280x720 layout remain.
+Attempt count uses a checked32-bit integer; overflow after int.MaxValue is outside supported session duration.
+Text is a limited original uppercase placeholder alphabet, not a general multilingual font.
+Result interfaces exist and compile, but their final visual acceptance and several live controls remain unverified following the stopped Computer Use.
+No substantial deviation from the approved architecture. One session class consolidates update/reset responsibility; no screen framework or duplicated contact system.
+No final Phase08 level design/playtime, final Phase09 art, audio/animation, new abilities, combat/health, menus/save systems, countdowns or online features.
+Review changes and complete the remaining manual acceptance before declaring full graphical acceptance. No specific performance gain is claimed.
+Suggested commit message after review/checks:
+feat: complete Crynxsoft gameplay loop with victory defeat and restart
+No Phase07 commit created.

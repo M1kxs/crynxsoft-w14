@@ -1,0 +1,74 @@
+using Crynxsoft.Core;
+using Crynxsoft.UI;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+
+using var review = new RenderReview(args.FirstOrDefault() ?? "playing");
+review.Run();
+
+// Review-only static renderer outside the repository. Uses real production session and UI.
+sealed class RenderReview : Game
+{
+    private readonly string _mode;
+    private readonly GraphicsDeviceManager _graphics;
+    private readonly GameSession _session = new();
+    private readonly GameplayHud _hud = new();
+    private readonly ResultScreen _result = new();
+    private SpriteBatch _batch = null!;
+    private Texture2D _pixel = null!;
+    public RenderReview(string mode)
+    {
+        _mode = mode;
+        _graphics = new GraphicsDeviceManager(this) { PreferredBackBufferWidth = 1280, PreferredBackBufferHeight = 720 };
+        Window.Title = "Crynxsoft Render Review";
+        IsMouseVisible = true;
+    }
+    protected override void Initialize()
+    {
+        _graphics.ApplyChanges();
+        for (int i = 0; i < 120; i++) _session.Update(1f / 60f, new KeyboardState());
+        if (_mode != "playing")
+        {
+            Vector2 fixture = _mode == "victory" ? new(7420, 1056)
+                : _mode == "drone" ? new(2050, 1056) : new(1655, 1569);
+            _session.Player.Reset(fixture, _session.Level.Platforms);
+            _session.Camera.Reset(_session.Player.Center);
+            _session.Update(1f / 60f, new KeyboardState());
+        }
+        Console.WriteLine($"Static production render fixture: {_mode}; state {_session.State}; reason {_session.DefeatReason}.");
+        base.Initialize();
+    }
+    protected override void LoadContent()
+    {
+        _batch = new SpriteBatch(GraphicsDevice);
+        _pixel = new Texture2D(GraphicsDevice, 1, 1);
+        _pixel.SetData(new[] { Color.White });
+    }
+    protected override void Update(GameTime gameTime)
+    {
+        if (Keyboard.GetState().IsKeyDown(Keys.Escape)) Exit();
+        base.Update(gameTime);
+    }
+    protected override void Draw(GameTime gameTime)
+    {
+        GraphicsDevice.Clear(new Color(8, 15, 32));
+        _batch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _session.Camera.TransformMatrix);
+        _session.Level.Draw(_batch, _pixel);
+        _session.Relay.Draw(_batch, _pixel);
+        _session.Level.DrawDrones(_batch, _pixel);
+        _session.Trails.Draw(_batch, _pixel);
+        _session.Player.Draw(_batch, _pixel);
+        _batch.End();
+        _batch.Begin(samplerState: SamplerState.PointClamp);
+        _hud.Draw(_batch, _pixel, _session);
+        _result.Draw(_batch, _pixel, _session);
+        _batch.End();
+        base.Draw(gameTime);
+    }
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) { _pixel?.Dispose(); _batch?.Dispose(); }
+        base.Dispose(disposing);
+    }
+}
