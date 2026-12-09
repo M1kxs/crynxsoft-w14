@@ -274,13 +274,13 @@ internal static class CollisionChecks
 
     private static void Recovery()
     {
-        var level = new Level();
-        var player = new Player(new Vector2(390, Tuning.FallingRecoveryY - 1), level.Platforms);
+        var level = DevelopmentLevelFixture.Create();
+        var player = new Player(new Vector2(390, DevelopmentLevelFixture.Definition.DefeatThresholdY - 1), level.Platforms);
         player.Update(Step, new KeyboardState(Keys.D, Keys.Space), level.Platforms, level.Width, level.SpawnPosition);
         // Falling no longer teleports; the production reset is explicit.
-        for (int i = 0; i < 120 && player.Position.Y <= Tuning.DefeatThresholdY; i++)
+        for (int i = 0; i < 120 && player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY; i++)
             player.Update(Step, new KeyboardState(Keys.D, Keys.Space), level.Platforms, level.Width, level.SpawnPosition);
-        Require(player.Position.Y > Tuning.DefeatThresholdY && !player.WasResetThisUpdate, "Falling must not auto-respawn");
+        Require(player.Position.Y > DevelopmentLevelFixture.Definition.DefeatThresholdY && !player.WasResetThisUpdate, "Falling must not auto-respawn");
         player.Reset(level.SpawnPosition, level.Platforms, new KeyboardState(Keys.Space));
         Require(player.Position == level.SpawnPosition, "Explicit reset restores exact spawn");
         Require(player.PreviousPosition == level.SpawnPosition, "Recovery must reset previous position");

@@ -244,7 +244,7 @@ internal static class DroneContactChecks
     }
     private static void Recovery()
     {
-        var level = new Level(); var system = new DroneContactSystem(level.Drones.Count);
+        var level = DevelopmentLevelFixture.Create(); var system = new DroneContactSystem(level.Drones.Count);
         PatrolDrone[] identities = level.Drones.ToArray();
         level.UpdateDrones(1f);
         Vector2 contact = level.Drones[0].Position;
@@ -256,9 +256,9 @@ internal static class DroneContactChecks
         running.Update(0.03f, new KeyboardState(Keys.LeftShift), level.Platforms, level.Width, level.SpawnPosition);
         trail.Update(0.03f, running);
         Require(trail.Count > 0, "Fixture needs previous speed effects");
-        var p = new Player(new Vector2(6500, Tuning.FallingRecoveryY + 1), level.Platforms);
+        var p = new Player(new Vector2(6500, DevelopmentLevelFixture.Definition.DefeatThresholdY + 1), level.Platforms);
         p.Update(Step, new KeyboardState(Keys.LeftShift), level.Platforms, level.Width, level.SpawnPosition);
-        Require(p.Position.Y > Tuning.DefeatThresholdY, "Falling cannot auto-respawn");
+        Require(p.Position.Y > DevelopmentLevelFixture.Definition.DefeatThresholdY, "Falling cannot auto-respawn");
         p.Reset(level.SpawnPosition, level.Platforms, new KeyboardState(Keys.LeftShift));
         Require(p.WasResetThisUpdate, "Explicit reset must occur");
         if (p.WasResetThisUpdate) { level.ResetDrones(); system.Reset(); camera.Reset(p.Center); }
@@ -270,11 +270,11 @@ internal static class DroneContactChecks
         Require(p.ContactPath.Count == 1 && p.ContactPath.PositionAt(0f) == level.SpawnPosition
             && p.ContactPath.PositionAt(Step) == level.SpawnPosition, "Recovery clears the previous contact path");
         for (int i = 0; i < 3; i++) Require(ReferenceEquals(identities[i], level.Drones[i])
-            && level.Drones[i].Position == Tuning.DroneSpawns[i].Position, "Recovery preserves and resets original drones");
+            && level.Drones[i].Position == DevelopmentLevelFixture.Definition.Drones[i].Position, "Recovery preserves and resets original drones");
     }
     private static void ElevatedAvoidance()
     {
-        var level = new Level();
+        var level = DevelopmentLevelFixture.Create();
         PatrolDrone drone = level.Drones[2];
         // Fixture starts on the actual elevated support, beside (not inside) the drone.
         var player = new Player(new Vector2(5850, 808), level.Platforms);
@@ -287,7 +287,7 @@ internal static class DroneContactChecks
                 : new KeyboardState(Keys.D), level.Platforms, level.Width, level.SpawnPosition);
             drone.Update(Step, level.Platforms);
             system.Update(Step, player, drones);
-            Require(!system.HasContactThisUpdate && player.Position.Y <= Tuning.DefeatThresholdY,
+            Require(!system.HasContactThisUpdate && player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY,
                 "Elevated jumping route must avoid contact and recovery");
             if (frame > 0 && player.IsGrounded)
             {
@@ -306,7 +306,7 @@ internal static class DroneContactChecks
         // Verify simple, real-controller avoidance for the two ground placements.
         foreach (int index in new[] { 0, 1 })
         {
-            var level = new Level();
+            var level = DevelopmentLevelFixture.Create();
             PatrolDrone drone = level.Drones[index];
             var p = new Player(new Vector2(drone.Position.X - 300, Tuning.PlayerSpawnY), level.Platforms);
             var system = new DroneContactSystem(1);
@@ -316,7 +316,7 @@ internal static class DroneContactChecks
                 p.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
                 drone.Update(Step, level.Platforms);
                 system.Update(Step, p, drones);
-                Require(!system.HasContactThisUpdate && p.Position.Y <= Tuning.DefeatThresholdY, "Avoidance route must not touch or recover");
+                Require(!system.HasContactThisUpdate && p.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY, "Avoidance route must not touch or recover");
             }
             for (int i = 0; i < 18; i++) Tick(new KeyboardState(Keys.D));
             Tick(new KeyboardState(Keys.D, Keys.Space));

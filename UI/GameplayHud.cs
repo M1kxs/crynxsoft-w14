@@ -27,8 +27,10 @@ public sealed class GameplayHud
         batch.Draw(pixel, Tuning.ControlsPanel, Tuning.UiPanelColor * 0.94f);
         int left = Tuning.HudMargin + 12, right = Tuning.TimerPanel.X + 12;
         Text("CRYNXSOFT", left, 36, Color.White, Tuning.UiMediumScale);
-        Text("OBJECTIVE", left, 70, Color.Cyan);
-        Text("REACH THE EMERGENCY ENERGY RELAY.", left, 98, Tuning.UiMutedColor);
+        Text(session.Level.Definition.Name == "BLACKOUT DISTRICT" ? "LEVEL 01 - BLACKOUT DISTRICT" : "DEVELOPMENT FIXTURE",
+            left, 70, Tuning.UiMutedColor);
+        Text("OBJECTIVE", left, 98, Color.Cyan);
+        Text("REACH THE EMERGENCY ENERGY RELAY.", left, 126, Tuning.UiMutedColor);
         Text("TIME", right, 36, Tuning.UiMutedColor);
         Text(_time, right, 62, Color.White, Tuning.UiMediumScale);
         Text(_attempt, right, 102, Tuning.UiMutedColor);
@@ -41,8 +43,8 @@ public sealed class GameplayHud
         if (session.ShowObjectiveHint)
         {
             batch.Draw(pixel, Tuning.HintPanel, Tuning.UiPanelColor * 0.94f);
-            BitmapFont.Center(batch, pixel, "EMERGENCY PROTOCOL", Tuning.HintPanel.Center.X, 154, Color.Cyan, 2);
-            BitmapFont.Center(batch, pixel, "AVOID SENTINELS. FALLING ENDS ATTEMPT.", Tuning.HintPanel.Center.X, 188, Color.White, 2);
+            BitmapFont.Center(batch, pixel, "EMERGENCY PROTOCOL", Tuning.HintPanel.Center.X, 186, Color.Cyan, 2);
+            BitmapFont.Center(batch, pixel, "AVOID SENTINELS. FALLING ENDS ATTEMPT.", Tuning.HintPanel.Center.X, 220, Color.White, 2);
         }
         void Text(string text, int x, int y, Color color, int scale = Tuning.UiSmallScale) =>
             BitmapFont.Draw(batch, pixel, text, x, y, color, scale);

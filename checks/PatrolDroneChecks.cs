@@ -292,7 +292,7 @@ internal static class PatrolDroneChecks
     }
     private static void Offscreen()
     {
-        var level = new Level();
+        var level = DevelopmentLevelFixture.Create();
         var camera = new Camera2D(level.Bounds, 1280, 720);
         camera.Reset(level.SpawnPosition + new Vector2(16, 32));
         Vector2 first = level.Drones[0].Position;
@@ -302,20 +302,20 @@ internal static class PatrolDroneChecks
     }
     private static void LevelReset()
     {
-        var level = new Level();
+        var level = DevelopmentLevelFixture.Create();
         PatrolDrone[] identities = level.Drones.ToArray();
         level.UpdateDrones(1f);
         for (int reset = 0; reset < 100; reset++) level.ResetDrones();
         Require(level.Drones.Count == 3, "Recovery must not duplicate drones");
         for (int i = 0; i < 3; i++)
             Require(ReferenceEquals(identities[i], level.Drones[i])
-                && level.Drones[i].Position == Tuning.DroneSpawns[i].Position
-                && level.Drones[i].Direction == Tuning.DroneSpawns[i].Direction,
+                && level.Drones[i].Position == DevelopmentLevelFixture.Definition.Drones[i].Position
+                && level.Drones[i].Direction == DevelopmentLevelFixture.Definition.Drones[i].Direction,
                 "Level reset must reuse each original instance and configuration");
     }
     private static void Placements()
     {
-        var level = new Level();
+        var level = DevelopmentLevelFixture.Create();
         bool edgeReversed = false;
         for (int frame = 0; frame < 3600; frame++)
         {

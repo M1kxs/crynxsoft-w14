@@ -1,0 +1,2 @@
+Exit0: git diff --check. New source files separately formatted using dotnet format whitespace.
+Exit0: git diff --check. New source files separately formatted using dotnet format whitespace.

@@ -1,0 +1,8 @@
+  Crynxsoft -> C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.dll
+  Crynxsoft.Checks -> C:\Users\migue\RiderProjects\Crynxsoft_Solution\checks\bin\Debug\net11.0\Crynxsoft.Checks.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.22

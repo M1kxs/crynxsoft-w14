@@ -38,7 +38,7 @@ internal static class WorldTraversalChecks
     }
     private static void Geometry()
     {
-        var level = new Level();
+        var level = DevelopmentLevelFixture.Create();
         Require(level.Width == 7680 && level.Height == 1440 && level.Platforms.Count == 27,
             "Expected explicit six-section fixture dimensions and geometry count");
         foreach (Platform platform in level.Platforms)
@@ -46,7 +46,7 @@ internal static class WorldTraversalChecks
     }
     private static void PlayerWorldBounds()
     {
-        var level = new Level();
+        var level = DevelopmentLevelFixture.Create();
         var openFloor = new[] { new Platform(new Rectangle(0, 1120, 7680, 80)) };
         var p = new Player(level.SpawnPosition, openFloor);
         var reference = new Player(level.SpawnPosition, openFloor);
@@ -66,7 +66,7 @@ internal static class WorldTraversalChecks
     }
     private static void Recovery()
     {
-        var level = new Level();
+        var level = DevelopmentLevelFixture.Create();
         var camera = new Camera2D(level.Bounds, 1280, 720);
         camera.Reset(new Vector2(6500, 500));
         camera.Update(Step, new Vector2(6500, 500), 1500, new Vector2(32, 64));
@@ -76,9 +76,9 @@ internal static class WorldTraversalChecks
         trail.Update(0.03f, p);
         Require(trail.Count > 0 && camera.LookAhead > 0, "Fixture requires live effects and displaced camera");
         // Component reset coverage retained; SessionChecks exercises the authoritative coordinator.
-        p = new Player(new Vector2(6500, Tuning.FallingRecoveryY + 1), level.Platforms);
+        p = new Player(new Vector2(6500, DevelopmentLevelFixture.Definition.DefeatThresholdY + 1), level.Platforms);
         p.Update(Step, new KeyboardState(Keys.LeftShift), level.Platforms, level.Width, level.SpawnPosition);
-        Require(p.Position.Y > Tuning.DefeatThresholdY, "Falling must remain out of world until restart");
+        Require(p.Position.Y > DevelopmentLevelFixture.Definition.DefeatThresholdY, "Falling must remain out of world until restart");
         p.Reset(level.SpawnPosition, level.Platforms, new KeyboardState(Keys.LeftShift));
         Require(p.WasResetThisUpdate, "Explicit reset must occur");
         if (p.WasResetThisUpdate) camera.Reset(p.Center);
@@ -92,7 +92,7 @@ internal static class WorldTraversalChecks
     }
     private static void Traverse()
     {
-        var level = new Level();
+        var level = DevelopmentLevelFixture.Create();
         var player = new Player(level.SpawnPosition, level.Platforms);
         var camera = new Camera2D(level.Bounds, 1280, 720); camera.Reset(player.Center);
         float minimumCameraY = camera.Position.Y;
@@ -100,7 +100,7 @@ internal static class WorldTraversalChecks
         void Tick(KeyboardState keyboard)
         {
             player.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
-            Require(player.Position.Y <= Tuning.DefeatThresholdY, $"Route fell out of world at update {updates}");
+            Require(player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY, $"Route fell out of world at update {updates}");
             camera.Update(Step, player.Center, player.Velocity.X, new Vector2(player.Width, player.Height));
             minimumCameraY = MathF.Min(minimumCameraY, camera.Position.Y);
             updates++;

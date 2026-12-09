@@ -1,0 +1,39 @@
+PASS: Blackout default structural validation and safe spawn
+PASS: Invalid level definitions are rejected meaningfully
+PASS: Intentional solid intersections are diagnostic warnings
+PASS: Seven independent patrols remain supported
+FINAL CROSSINGS: all positive-gap route links landed/stopped at30/60/120Hz; minimum forward room after stopping=79.60px.
+PASS: Every mandatory crossing lands and stops at supported rates
+PASS: Far-coordinate collision and final camera clamps
+PASS: Final-world defeat victory and authoritative restart
+ROUTE MOMENTUM: section 1 at 0.017s
+ROUTE: beginning P01->P02 at {X:614.43774 Y:1056}
+ROUTE: beginning P02->P03 at {X:1046.4783 Y:1056}
+ROUTE: beginning P03->P05 at {X:1806.0862 Y:1056}
+ROUTE MOMENTUM: section 2 at 9.167s
+ROUTE: beginning P05->P06 at {X:2525.7163 Y:1056}
+ROUTE: beginning P06->P07 at {X:3165.9949 Y:976}
+ROUTE: beginning P07->P08 at {X:3705.9739 Y:896}
+ROUTE: beginning P08->P09 at {X:4346.48 Y:896}
+ROUTE: cleared patrol on P08, waited 0.000s, launch 5003.01 speed 709.17
+ROUTE: beginning P09->P10 at {X:5343.714 Y:976}
+ROUTE: beginning P10->P11 at {X:5828.3843 Y:1056}
+ROUTE MOMENTUM: section 3 at 23.183s
+ROUTE: beginning P11->P12 at {X:6125.8193 Y:1056}
+FAIL: Complete momentum route through seven live patrols: route player invisible {X:7138.6665 Y:1746.832}
+ROUTE CAUTIOUS: section 1 at 0.017s
+ROUTE: beginning P01->P02 at {X:614.43774 Y:1056}
+ROUTE: beginning P02->P03 at {X:1022.6195 Y:1056}
+ROUTE: beginning P03->P05 at {X:1783.0024 Y:1056}
+ROUTE CAUTIOUS: section 2 at 10.267s
+ROUTE: beginning P05->P06 at {X:2525.799 Y:1056}
+ROUTE: beginning P06->P07 at {X:3166.0776 Y:976}
+ROUTE: beginning P07->P08 at {X:3706.0566 Y:896}
+ROUTE: beginning P08->P09 at {X:4323.038 Y:896}
+ROUTE: cleared patrol on P08, waited 0.000s, launch 5003.24 speed 709.17
+ROUTE: beginning P09->P10 at {X:5343.938 Y:976}
+ROUTE: beginning P10->P11 at {X:5828.6084 Y:1056}
+ROUTE CAUTIOUS: section 3 at 26.283s
+ROUTE: beginning P11->P12 at {X:6126.0435 Y:1056}
+FAIL: Complete cautious route through seven live patrols: route player invisible {X:7138.6665 Y:1746.832}
+Blackout cases: 7 passed, 2 failed, 0 not executed.

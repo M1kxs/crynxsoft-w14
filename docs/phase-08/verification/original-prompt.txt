@@ -1,0 +1,2326 @@
+# CRYNXSOFT — Phase 08: Final Level Design, Difficulty Progression and Gameplay Balancing
+
+## 1. Goal
+
+Transform the existing expanded development environment into the final playable Crynxsoft vertical slice.
+
+Design and implement a coherent side-scrolling level named Blackout District that combines all previously implemented gameplay systems into a complete, engaging and progressively challenging experience.
+
+The level must meaningfully utilize:
+
+- Progressive acceleration.
+- Momentum-based movement.
+- Directional braking.
+- Precision jumping.
+- Airborne movement.
+- Horizontal dashing.
+- Dash cooldown management.
+- Platform collision physics.
+- Side-scrolling camera tracking.
+- Velocity-based camera lookahead.
+- Sentinel-01 reflex-based patrol drones.
+- Player-contact defeat.
+- Falling defeat.
+- Emergency energy relay activation.
+- Victory and restart mechanics.
+
+Target approximately 2–3 minutes for a new player's successful traversal, subject to actual playtesting.
+
+Prioritize gameplay quality, fairness, readability, environmental consistency and a satisfying sense of progression.
+
+Do not introduce unnecessary gameplay systems.
+
+Preserve all working functionality from Phases 01–07.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing local Git repository
+- Development stage: Phases 01–07 completed.
+- Current phase: Final level design and gameplay balancing.
+
+The existing project should already contain:
+
+- A functioning MonoGame application.
+- Player movement and jumping.
+- Progressive acceleration and deceleration.
+- Directional braking.
+- Momentum-based jumping.
+- Grounded and airborne movement.
+- Horizontal dash abilities.
+- Dash cooldown.
+- Airborne dash restrictions.
+- Reliable platform collision physics.
+- High-speed collision handling.
+- Temporary speed trails and afterimages.
+- An expanded side-scrolling development world.
+- Smooth camera tracking.
+- Horizontal and vertical camera dead zones.
+- Velocity-based camera lookahead.
+- World boundaries.
+- World-space and screen-space rendering.
+- Sentinel-01 patrol drones.
+- Reliable player-drone contact detection.
+- Playing, Victory and Defeat states.
+- Emergency energy relay objective.
+- Falling and enemy-contact defeat conditions.
+- Comprehensive restart functionality.
+- Gameplay timer.
+- Attempt counter.
+- Temporary gameplay HUD.
+- Victory and defeat interfaces.
+- Centralized gameplay constants.
+- Automated gameplay tests.
+- README.md.
+- AGENTS.md.
+- Existing technical audit and agent mutation-test evidence.
+
+Inspect the actual implementation before making changes.
+
+Do not assume the previous development prompts were implemented exactly as written.
+
+Read AGENTS.md and follow its instructions.
+
+Do not recreate the project, replace the solution or unnecessarily rewrite working systems.
+
+## 3. Game design context
+
+Crynxsoft is an original 2D action platformer set in a futuristic metropolis experiencing a catastrophic energy-grid failure.
+
+The protagonist is a human speedster wearing a predominantly white futuristic suit with silver details and cyan energy accents.
+
+Following a malfunction within the central energy core, the city's infrastructure has become unstable.
+
+Entire districts are losing power, transportation systems have failed and automated Sentinel-01 security units continue patrolling restricted industrial facilities.
+
+The protagonist must traverse damaged infrastructure and activate an emergency energy relay capable of stabilizing the city's power network.
+
+The environment should communicate:
+
+- An industrial metropolis experiencing a blackout.
+- Damaged transportation infrastructure.
+- Abandoned energy facilities.
+- Automated security systems.
+- Technological deterioration.
+- A sense of urgency and forward momentum.
+- A gradually approaching final objective.
+
+The level should feel like a continuous journey through one coherent location rather than disconnected demonstrations of individual mechanics.
+
+## 4. Final level identity
+
+Level number: 01.
+
+Level name: Blackout District.
+
+Environment: Abandoned futuristic industrial district.
+
+Primary objective: Reach and activate the emergency energy relay.
+
+Failure conditions:
+
+- Contact with Sentinel-01.
+- Falling beyond the valid world traversal area.
+
+Target successful first-time completion duration: Approximately 120–180 seconds.
+
+The target duration must be evaluated using actual playtesting.
+
+Experienced players may complete the level faster.
+
+The game must not punish players simply for completing the level slowly.
+
+Do not introduce a mandatory countdown timer.
+
+The existing elapsed gameplay timer remains informational.
+
+## 5. Level design philosophy
+
+The level must be designed around the following principles.
+
+### Teach
+
+Introduce gameplay mechanics through safe, understandable environmental challenges.
+
+Give the player sufficient space to learn acceleration, braking, jumping and dashing.
+
+### Test
+
+Introduce obstacles that require the player to apply previously learned mechanics.
+
+Avoid presenting multiple unfamiliar challenges simultaneously.
+
+### Combine
+
+Combine established mechanics into more demanding traversal sequences.
+
+Later sections should reward confident use of movement, jumping and dashing.
+
+### Resolve
+
+Finish with a clear, satisfying final approach to the emergency energy relay.
+
+Avoid unnecessary difficulty immediately before the victory objective.
+
+### Fairness
+
+Every mandatory obstacle must have at least one physically achievable solution.
+
+The player should be able to understand why an attempt failed.
+
+Avoid:
+
+- Blind jumps.
+- Unavoidable enemy contact.
+- Impossible platform distances.
+- Unreachable mandatory elevations.
+- Enemies hidden behind the camera boundary.
+- Unexpected hazards immediately after landing.
+- Arbitrary difficulty spikes.
+- Required actions that have not been communicated.
+
+### Momentum
+
+The level should reward maintaining speed where appropriate.
+
+However, slower and more cautious traversal should remain possible through most sections.
+
+The player should not need frame-perfect input to complete the level.
+
+## 6. Project architecture
+
+Extend the existing architecture toward the following structure where appropriate:
+
+    Crynxsoft_Solution/
+        Crynxsoft/
+            Crynxsoft.csproj
+            Program.cs
+            Game1.cs
+            Core/
+                Tuning.cs
+                GameState.cs
+                GameSession.cs
+            Camera/
+                Camera2D.cs
+            Entities/
+                Player.cs
+                PatrolDrone.cs
+                GoalRelay.cs
+            Physics/
+                CollisionSystem.cs
+            World/
+                Platform.cs
+                Level.cs
+                LevelSection.cs
+                BlackoutDistrict.cs
+                LevelValidator.cs
+            Effects/
+                SpeedTrail.cs
+            UI/
+                GameplayHud.cs
+                ResultScreen.cs
+            Content/
+                Content.mgcb
+        Crynxsoft.Tests/
+            LevelValidationTests.cs
+            BlackoutDistrictTests.cs
+        Assets_generated/
+        Documentation/
+            Phase08_Level_Design.md
+        README.md
+        AGENTS.md
+        .gitignore
+
+The proposed structure is a guideline.
+
+Reuse existing files, classes and namespaces.
+
+Only create additional classes where they provide meaningful separation of responsibilities.
+
+Avoid unnecessarily introducing a level-loading framework for a single playable level.
+
+### World/Level.cs
+
+Preserve the existing level abstraction.
+
+Ensure the level can expose:
+
+- World dimensions.
+- Player spawn position.
+- Solid platform geometry.
+- Drone configurations.
+- Emergency energy relay position.
+- Falling defeat threshold.
+- Optional decorative elements.
+- Optional section metadata.
+
+### World/BlackoutDistrict.cs
+
+Create a dedicated level-definition class if appropriate.
+
+Responsibilities:
+
+- Define the final Blackout District geometry.
+- Define section boundaries.
+- Define platform positions.
+- Define drone placements.
+- Define the player spawn.
+- Define the energy relay.
+- Define optional environmental guidance.
+
+Prefer clearly organized, readable level configuration.
+
+Do not place hundreds of unrelated geometry declarations directly inside Game1.cs.
+
+### World/LevelSection.cs
+
+Optionally introduce a lightweight representation of named level sections.
+
+Possible information:
+
+- Section name.
+- Minimum world X coordinate.
+- Maximum world X coordinate.
+- Design purpose.
+- Optional environmental guidance.
+
+Section metadata should primarily support level organization and development documentation.
+
+Do not introduce complex trigger-management architecture.
+
+### World/LevelValidator.cs
+
+Create a lightweight level-validation component where appropriate.
+
+Responsibilities:
+
+- Validate world dimensions.
+- Validate platform dimensions.
+- Validate player spawn configuration.
+- Validate drone placements.
+- Validate patrol ranges.
+- Validate relay placement.
+- Detect invalid mandatory traversal geometry where practical.
+
+The validator must remain independently testable.
+
+It does not need to become a complete automated level-solving engine.
+
+## 7. Existing gameplay tuning assessment
+
+Before designing the final level, inspect the actual production gameplay values.
+
+Record:
+
+- Player collision width.
+- Player collision height.
+- Maximum running speed.
+- Ground acceleration.
+- Ground deceleration.
+- Direction-change deceleration.
+- Air acceleration.
+- Air deceleration.
+- Jump velocity.
+- Gravity.
+- Maximum falling speed.
+- Dash speed.
+- Dash duration.
+- Dash cooldown.
+- Dash exit velocity.
+- Airborne dash allowance.
+- Drone collision dimensions.
+- Drone patrol speed.
+- Camera viewport dimensions.
+- Camera lookahead limits.
+
+Do not blindly assume previously proposed values were implemented unchanged.
+
+Use the actual current production values when designing the final geometry.
+
+Do not begin with arbitrary platform spacing.
+
+The level must be designed around the real movement capabilities of the player.
+
+## 8. Traversal capability analysis
+
+Calculate and verify representative player traversal capabilities before defining mandatory jumps.
+
+For a simplified jump with constant gravity and no additional vertical movement effects:
+
+    MaximumJumpHeight =
+        JumpVelocity² / (2 × Gravity)
+
+    SameHeightAirTime =
+        2 × JumpVelocity / Gravity
+
+    ApproximateRunningJumpDistance =
+        HorizontalRunningSpeed × SameHeightAirTime
+
+For an unobstructed horizontal dash:
+
+    ApproximateDashDistance =
+        DashSpeed × DashDuration
+
+For acceleration from rest:
+
+    ApproximateAccelerationTime =
+        MaxRunSpeed / GroundAcceleration
+
+    ApproximateAccelerationDistance =
+        MaxRunSpeed² / (2 × GroundAcceleration)
+
+For braking from maximum speed:
+
+    ApproximateBrakingDistance =
+        MaxRunSpeed² / (2 × GroundDeceleration)
+
+These calculations are estimates.
+
+The actual production movement system may differ due to:
+
+- Discrete simulation updates.
+- Air acceleration.
+- Air deceleration.
+- Collision dimensions.
+- Gravity suspension during dashing.
+- Dash exit velocity.
+- Platform elevations.
+- Falling-speed limits.
+- Movement-state transitions.
+
+Do not simply add running-jump distance and dash distance together without accounting for the actual dash timing and vertical physics.
+
+Where practical, simulate representative jumps using the real production player controller.
+
+Determine:
+
+- Standing jump distance.
+- Running jump distance.
+- Maximum reachable elevation.
+- Dash-assisted jump distance.
+- Required acceleration approach.
+- Required braking distance.
+- Landing-space requirements.
+- Practical minimum gap width.
+- Practical maximum gap width.
+
+Use these measurements to establish comfortable traversal margins.
+
+## 9. Proposed world dimensions
+
+The final world should be substantially larger than the original technical development environment if necessary to support the target playtime.
+
+Initial proposed design range:
+
+- World width: 18,000–24,000 pixels.
+- World height: Approximately 1,440–2,160 pixels.
+- Viewport dimensions: Preserve the existing game viewport.
+
+These values are provisional.
+
+Do not treat world width as a guaranteed measure of gameplay duration.
+
+A speedster can cross a long flat corridor very quickly.
+
+Level duration should primarily come from meaningful traversal, elevation changes, controlled movement, enemy encounters and increasingly complex platforming.
+
+Do not extend the level with excessively long empty corridors.
+
+Adjust the final dimensions according to measured gameplay duration.
+
+Document the final world dimensions and reasons for selecting them.
+
+## 10. Level structure
+
+Divide Blackout District into six connected sections.
+
+Each section must have:
+
+- A distinct gameplay purpose.
+- A recognizable environmental identity.
+- A logical connection to the previous section.
+- A readable route toward the objective.
+- Appropriate difficulty.
+- Valid and achievable mandatory traversal.
+
+The proposed sections are:
+
+1. Emergency Departure.
+2. Industrial Rooftops.
+3. Collapsed Infrastructure.
+4. Restricted Security Sector.
+5. Energy Relay Approach.
+6. Emergency Relay Station.
+
+The complete level remains one continuous world.
+
+Do not load separate maps between sections.
+
+Do not introduce loading screens or level-selection menus.
+
+## 11. Section 01 — Emergency Departure
+
+Suggested world allocation: Approximately 10–15% of the final level.
+
+Target gameplay duration: Approximately 15–25 seconds.
+
+Difficulty: Introductory.
+
+### Narrative context
+
+The speedster enters the industrial district as emergency systems begin losing power.
+
+The initial area should provide a relatively safe opportunity to understand the controls and objective.
+
+### Design objectives
+
+Introduce:
+
+- Basic movement.
+- Progressive acceleration.
+- Braking.
+- Basic jumping.
+- Dash activation.
+- The emergency energy relay objective.
+
+### Required geometry
+
+Include:
+
+- A safe initial spawn.
+- A sufficiently long acceleration corridor.
+- A small raised platform.
+- One forgiving gap.
+- A straightforward dash-testing opportunity.
+- A safe landing surface.
+- Clear forward progression.
+
+### Enemy placement
+
+Do not place a drone immediately beside the spawn.
+
+Prefer no mandatory drone encounter until the player has had an opportunity to practice movement.
+
+### Environmental guidance
+
+Suggested temporary signs:
+
+    EMERGENCY ACCESS
+
+    MOVE — A / D
+
+    JUMP — SPACE
+
+    DASH — SHIFT
+
+Use existing text-rendering infrastructure where appropriate.
+
+Do not interrupt gameplay with mandatory tutorial screens.
+
+### Acceptance criteria
+
+A new player should be able to:
+
+- Understand the primary controls.
+- Experiment with acceleration.
+- Perform a basic jump.
+- Experiment with the dash.
+- Continue into the next area without requiring advanced movement precision.
+
+## 12. Section 02 — Industrial Rooftops
+
+Suggested world allocation: Approximately 15–20% of the final level.
+
+Target gameplay duration: Approximately 25–35 seconds.
+
+Difficulty: Easy to moderate.
+
+### Narrative context
+
+The speedster reaches the rooftops of abandoned industrial facilities.
+
+Damaged access routes require the player to move between raised platforms.
+
+### Design objectives
+
+Introduce:
+
+- Elevated platform traversal.
+- Controlled jumps.
+- Direction changes.
+- Camera vertical tracking.
+- The first Sentinel-01 encounter.
+
+### Required geometry
+
+Include:
+
+- Several platforms at progressively different elevations.
+- Comfortable landing surfaces.
+- Moderate gaps.
+- At least one opportunity to stop and observe an enemy.
+- A safe approach to the first drone.
+- A clearly readable route toward the next section.
+
+### Enemy placement
+
+Suggested initial quantity: One or two Sentinel-01 drones.
+
+The first drone encounter must be understandable and avoidable.
+
+Provide sufficient space for the player to observe its patrol pattern.
+
+Avoid placing the first enemy directly beyond a blind landing.
+
+### Environmental guidance
+
+Suggested temporary signs:
+
+    INDUSTRIAL ROOFTOPS
+
+    SECURITY PATROL AHEAD
+
+    TIME YOUR JUMP
+
+Use environmental geometry and visual cues rather than excessive instructions.
+
+### Acceptance criteria
+
+The player should understand that:
+
+- Higher platforms are traversable.
+- Sentinel-01 moves predictably.
+- Enemy contact causes defeat.
+- Jumping and timing allow safe progression.
+
+## 13. Section 03 — Collapsed Infrastructure
+
+Suggested world allocation: Approximately 20% of the final level.
+
+Target gameplay duration: Approximately 25–35 seconds.
+
+Difficulty: Moderate.
+
+### Narrative context
+
+The player reaches damaged industrial transport routes.
+
+Collapsed structures have created wider traversal gaps that reward momentum and dash usage.
+
+### Design objectives
+
+Emphasize:
+
+- Running jumps.
+- Momentum preservation.
+- Long-distance traversal.
+- Dash-assisted jumping.
+- Controlled landing.
+- Dash cooldown awareness.
+
+### Required geometry
+
+Include:
+
+- Long enough approaches for meaningful acceleration.
+- Wider gaps than previous sections.
+- Clearly visible landing areas.
+- Elevated or lowered receiving platforms.
+- At least one traversal sequence that rewards dash usage.
+- Safe space between mandatory dash challenges.
+
+Do not create a required second airborne dash.
+
+Do not place consecutive mandatory dash challenges closer together than the actual cooldown permits unless a safe waiting surface exists.
+
+Where a dash is necessary, provide clear visual communication and a forgiving timing window.
+
+### Enemy placement
+
+Keep enemy density relatively low.
+
+The primary challenge in this section should be traversal rather than enemy avoidance.
+
+A drone may be placed on a broad, clearly visible platform after a landing if it does not make the traversal unfair.
+
+### Environmental guidance
+
+Suggested temporary signs:
+
+    STRUCTURAL FAILURE
+
+    MOMENTUM REQUIRED
+
+    DASH ACROSS THE GAP
+
+### Acceptance criteria
+
+The player should be able to apply previously learned movement abilities to wider traversal gaps without needing undocumented mechanics or frame-perfect inputs.
+
+## 14. Section 04 — Restricted Security Sector
+
+Suggested world allocation: Approximately 20% of the final level.
+
+Target gameplay duration: Approximately 25–40 seconds.
+
+Difficulty: Moderate to challenging.
+
+### Narrative context
+
+The speedster enters a restricted energy-distribution facility.
+
+Sentinel-01 security units patrol the remaining operational infrastructure.
+
+### Design objectives
+
+Emphasize:
+
+- Enemy avoidance.
+- Observation.
+- Timing.
+- Controlled acceleration.
+- Precise braking.
+- Jumping past patrol drones.
+- Maintaining awareness at high speed.
+
+### Required geometry
+
+Include:
+
+- Supported patrol platforms.
+- Safe player approach areas.
+- Clearly visible drones.
+- Appropriate overhead clearance.
+- Meaningful opportunities to jump over or traverse around patrol drones.
+- Safe spaces between encounters.
+- Platforms that allow the player to observe patrol behaviour before committing.
+
+### Enemy placement
+
+Suggested initial quantity: Two or three Sentinel-01 drones.
+
+Use the existing independently configured reflex-agent system.
+
+Different drones may have different patrol ranges where appropriate.
+
+Do not introduce additional AI behaviour.
+
+Avoid overlapping patrol configurations that make a mandatory route impossible.
+
+Enemy contact must remain consistent with existing defeat rules.
+
+### Fairness requirements
+
+- The player must have a viable route through every mandatory encounter.
+- A drone must not occupy every possible landing location simultaneously.
+- The camera must reveal upcoming encounters early enough to allow a reasonable reaction.
+- No encounter may require combat mechanics.
+- No encounter may rely on the player having temporary invulnerability.
+
+### Environmental guidance
+
+Suggested temporary signs:
+
+    RESTRICTED SECTOR
+
+    SENTINEL PATROLS ACTIVE
+
+### Acceptance criteria
+
+The section should reward understanding the predictable reflex-agent behaviour rather than random success.
+
+## 15. Section 05 — Energy Relay Approach
+
+Suggested world allocation: Approximately 20–25% of the final level.
+
+Target gameplay duration: Approximately 25–40 seconds.
+
+Difficulty: Challenging but fair.
+
+### Narrative context
+
+The protagonist approaches the damaged energy-distribution infrastructure surrounding the emergency relay station.
+
+This is the final major traversal challenge.
+
+### Design objectives
+
+Combine:
+
+- Acceleration.
+- Momentum-based jumping.
+- Airborne control.
+- Directional braking.
+- Dash usage.
+- Elevated platform traversal.
+- Sentinel-01 avoidance.
+- Camera lookahead awareness.
+
+### Required geometry
+
+Include a short sequence of increasingly demanding but achievable traversal challenges.
+
+Possible elements:
+
+- A running approach.
+- A wide but verified traversable gap.
+- An elevated landing platform.
+- A controlled braking area.
+- A final drone encounter.
+- A short vertical traversal sequence.
+- A final dash-assisted crossing where appropriate.
+
+Each obstacle must use mechanics already introduced earlier in the level.
+
+Avoid introducing unfamiliar rules at the final challenge.
+
+### Enemy placement
+
+Suggested initial quantity: One or two drones.
+
+Do not make every landing surface hazardous.
+
+Provide meaningful safe areas between challenges.
+
+The most difficult encounter should still allow a reasonably forgiving successful solution.
+
+### Environmental guidance
+
+Suggested temporary signs:
+
+    EMERGENCY RELAY AHEAD
+
+    POWER DISTRIBUTION ACCESS
+
+### Acceptance criteria
+
+The section should feel like the culmination of the player's learned abilities.
+
+Successful completion should feel earned through understandable gameplay rather than arbitrary difficulty.
+
+## 16. Section 06 — Emergency Relay Station
+
+Suggested world allocation: Approximately 5–10% of the final level.
+
+Target gameplay duration: Approximately 5–10 seconds.
+
+Difficulty: Low.
+
+### Narrative context
+
+The speedster reaches the emergency power station.
+
+The final relay is visible and ready to be activated.
+
+### Design objectives
+
+Provide:
+
+- A clear sense of arrival.
+- A short recovery period after the final challenge.
+- A recognizable final objective.
+- A satisfying victory transition.
+
+### Required geometry
+
+Include:
+
+- A stable and sufficiently wide final platform.
+- A safe approach.
+- A clearly visible emergency energy relay.
+- Valid world boundaries.
+- No unnecessary mandatory hazard immediately beside the relay.
+
+### Enemy placement
+
+Prefer no drones within the final safe objective area.
+
+Do not create an unavoidable defeat condition near the relay.
+
+### Environmental guidance
+
+Suggested temporary signs:
+
+    EMERGENCY ENERGY RELAY
+
+    BACKUP POWER STATION
+
+    ACTIVATE RELAY
+
+### Acceptance criteria
+
+The player reaches the relay, activates the objective through valid contact and enters the existing Victory state.
+
+The final completion time is recorded.
+
+The victory screen remains functional.
+
+Restart returns the player to the beginning of Blackout District.
+
+## 17. Difficulty progression
+
+Implement a gradual difficulty progression.
+
+Suggested relative difficulty:
+
+| Section | Difficulty |
+|---|---|
+| Emergency Departure | 1/5 |
+| Industrial Rooftops | 2/5 |
+| Collapsed Infrastructure | 3/5 |
+| Restricted Security Sector | 4/5 |
+| Energy Relay Approach | 5/5 |
+| Emergency Relay Station | 1/5 |
+
+Difficulty should increase through:
+
+- Wider gaps.
+- Greater elevation differences.
+- More demanding landing positions.
+- Meaningful momentum requirements.
+- Carefully placed enemies.
+- Combined traversal sequences.
+
+Do not increase difficulty through:
+
+- Random enemy behaviour.
+- Artificially reduced input responsiveness.
+- Hidden collision geometry.
+- Unavoidable contact.
+- Arbitrary changes to movement physics.
+- Invisible hazards.
+- Excessively narrow mandatory timing windows.
+
+Include brief safe areas between demanding sequences.
+
+The proposed difficulty ratings are design intentions, not measured player difficulty.
+
+Validate them through actual playtesting where possible.
+
+## 18. Platform geometry design
+
+Use the existing solid rectangular platform architecture.
+
+Create platform geometry with clear gameplay purposes.
+
+Possible platform categories:
+
+### Ground sections
+
+Long, stable surfaces used for acceleration and ordinary movement.
+
+### Intermediate platforms
+
+Surfaces used to connect different elevations.
+
+### Landing platforms
+
+Surfaces designed to receive the player after a jump or dash-assisted crossing.
+
+### Patrol platforms
+
+Surfaces supporting Sentinel-01 drones.
+
+### Observation platforms
+
+Safe locations where the player can pause and inspect upcoming challenges.
+
+### Final objective platform
+
+A stable surface supporting the emergency energy relay.
+
+These categories do not require new gameplay classes unless they provide a demonstrated technical benefit.
+
+They may simply represent organizational metadata.
+
+Requirements:
+
+- All platforms must have positive dimensions.
+- Platforms must be placed within valid world bounds according to the existing coordinate convention.
+- Platform collision geometry must match visible geometry.
+- Mandatory landing surfaces must provide sufficient player clearance.
+- Platforms must not create unintended inaccessible spaces.
+- Platform seams must not introduce unintended collision defects.
+- The player must not become permanently trapped inside the level.
+
+Do not introduce moving platforms, slopes or one-way platforms.
+
+## 19. Gap balancing
+
+Design all mandatory gaps using verified production movement capabilities.
+
+Suggested initial difficulty margins:
+
+- Introductory gaps: Approximately 25–40% of practical running-jump capability.
+- Easy gaps: Approximately 40–55%.
+- Moderate gaps: Approximately 55–70%.
+- Challenging gaps: Approximately 70–80%.
+- Dash-oriented gaps: Based on separately verified dash-assisted traversal capability.
+
+These percentages are provisional design guidelines.
+
+Do not apply them blindly to jumps involving different elevations.
+
+Account for:
+
+- Player collision dimensions.
+- Launch position.
+- Landing position.
+- Horizontal velocity.
+- Approach distance.
+- Vertical displacement.
+- Air control.
+- Dash availability.
+- Dash timing.
+- Collision geometry.
+- Camera visibility.
+
+Do not require the player to jump from the final possible pixel of a platform.
+
+Prefer a practical margin between the required movement and theoretical maximum capability.
+
+Every mandatory gap must have a documented successful traversal route.
+
+Where a proposed jump cannot be verified, reduce its difficulty or provide an intermediate platform.
+
+## 20. Vertical traversal balancing
+
+Use elevation changes to provide visual variety and meaningful platforming.
+
+Requirements:
+
+- Mandatory raised platforms must be reachable using existing jump physics.
+- The player must have sufficient overhead clearance.
+- Vertical transitions must remain readable through the camera.
+- Upward routes must not require double jumping.
+- Descending routes must have visible or clearly indicated landing areas.
+- Falling from an elevated route must interact correctly with the existing defeat threshold.
+
+Avoid excessively tall mandatory vertical sequences.
+
+Preserve the primarily horizontal speedster identity of the game.
+
+Where possible, use a mixture of horizontal and vertical progression instead of creating isolated vertical climbing sections.
+
+## 21. Dash-oriented level design
+
+Ensure the dash has a meaningful purpose within the final level.
+
+Include opportunities where dashing:
+
+- Extends horizontal traversal.
+- Helps cross wider verified gaps.
+- Preserves the feeling of high-speed movement.
+- Allows faster completion of familiar routes.
+
+At least one clearly communicated traversal challenge should meaningfully reward dash usage.
+
+A mandatory dash challenge is acceptable only if its feasibility is verified against the actual production movement system.
+
+Requirements:
+
+- Provide sufficient takeoff space.
+- Provide adequate landing space.
+- Respect the existing airborne dash allowance.
+- Respect the existing dash cooldown.
+- Avoid requiring chained airborne dashes.
+- Avoid requiring immediate dash reuse after landing if the cooldown has not expired.
+- Avoid placing an unseen obstacle directly along the required dash path.
+
+Dashing must not bypass collision physics or enemy-contact defeat.
+
+Do not add dash invulnerability.
+
+Do not introduce new dash directions or abilities.
+
+## 22. Sentinel-01 placement strategy
+
+Use the existing Sentinel-01 simple reflex-agent implementation.
+
+Suggested total enemy count: Approximately six to eight drones.
+
+The exact number should depend on level geometry and actual playtesting.
+
+Avoid excessive enemy density.
+
+Each drone placement should serve a specific gameplay purpose.
+
+Possible purposes:
+
+- Introduce patrol behaviour.
+- Encourage a controlled jump.
+- Encourage timing.
+- Interrupt uncontrolled running.
+- Require observation before crossing a platform.
+- Provide a final combined traversal challenge.
+
+For every drone, document:
+
+- Unique identifier.
+- Section.
+- Spawn position.
+- Initial direction.
+- Patrol minimum X.
+- Patrol maximum X.
+- Supporting platform.
+- Intended player traversal solution.
+
+Validate that:
+
+- The drone spawns in a supported position.
+- The drone does not overlap solid obstacles.
+- The complete patrol route remains valid.
+- Patrol boundaries match the established coordinate convention.
+- The drone cannot make a mandatory traversal route permanently inaccessible.
+- The drone remains independent of other instances.
+
+Do not modify Sentinel-01 into a different agent type.
+
+Preserve existing condition-action rules unless a genuine defect requires correction.
+
+## 23. Environmental guidance
+
+Introduce minimal environmental guidance using existing graphics and text resources.
+
+Possible guidance elements:
+
+- Directional arrows.
+- Section labels.
+- Industrial warning signs.
+- Dash crossing indicators.
+- Energy infrastructure markings.
+- Objective direction indicators.
+- Platform-edge markings.
+
+Requirements:
+
+- Guidance must be understandable without verbal explanation.
+- Guidance must remain readable during ordinary gameplay.
+- Decorative guidance must not alter collision geometry.
+- World-space guidance must render using the existing camera transformation.
+- Screen-space objective information must remain independent of camera movement.
+- Essential instructions must not rely exclusively on colour.
+
+Use existing text-rendering infrastructure.
+
+Avoid adding a complex tutorial manager.
+
+Do not stop the gameplay timer merely to display optional guidance.
+
+Do not use excessive text.
+
+Phase 09 will replace or improve temporary visual assets.
+
+## 24. Environmental storytelling
+
+Use simple procedural placeholders to establish a coherent environmental identity.
+
+Suggested environmental motifs:
+
+### Emergency Departure
+
+- Emergency access signs.
+- Inactive industrial structures.
+- Isolated functioning cyan lights.
+
+### Industrial Rooftops
+
+- Rooftop ventilation structures.
+- Mechanical installations.
+- Distant city silhouettes.
+
+### Collapsed Infrastructure
+
+- Damaged transport surfaces.
+- Broken structural beams.
+- Interrupted energy conduits.
+
+### Restricted Security Sector
+
+- Security markings.
+- Red warning indicators.
+- Automated facility structures.
+
+### Energy Relay Approach
+
+- Larger power-distribution installations.
+- Industrial support structures.
+- Increasing cyan visual emphasis.
+
+### Emergency Relay Station
+
+- Recognizable technological housing.
+- Distinctive objective lighting.
+- A clearer and more stable environment.
+
+All environmental placeholders must remain visually subordinate to gameplay-critical geometry.
+
+Do not introduce final AI-generated assets during this phase.
+
+Do not generate an excessive number of decorative objects.
+
+The main purpose is to establish level composition before final artwork integration.
+
+## 25. Camera and visibility balancing
+
+Evaluate the existing camera behaviour throughout the new level.
+
+Verify:
+
+- Upcoming gaps are visible before the player reaches them.
+- Drone encounters are revealed early enough for fair traversal.
+- Dash-assisted landing surfaces become visible in time.
+- The player remains visible during ordinary movement.
+- Vertical routes remain understandable.
+- Camera boundary clamping works with the final world dimensions.
+- The final relay becomes visible during the final approach.
+
+If small camera tuning changes are necessary, explain the reason.
+
+Do not rewrite the camera architecture.
+
+Do not introduce camera zoom, rotation or shaking.
+
+Do not design mandatory challenges that depend on the camera being unable to show essential information.
+
+Where a visibility problem can be solved through better level geometry rather than camera modification, prefer the simpler level-design solution.
+
+## 26. Gameplay HUD integration
+
+Preserve the existing Phase 07 gameplay HUD.
+
+Ensure it communicates:
+
+- Game title.
+- Level name.
+- Primary objective.
+- Elapsed gameplay time.
+- Attempt number.
+- Relevant controls.
+- Existing dash availability information.
+
+Suggested persistent objective:
+
+    REACH THE EMERGENCY ENERGY RELAY
+
+Suggested level identifier:
+
+    LEVEL 01 — BLACKOUT DISTRICT
+
+Do not introduce a new complex HUD system.
+
+If displaying section names is useful, use lightweight temporary messages.
+
+Do not add an elaborate progress bar unless it accurately represents the intended route.
+
+Do not display misleading completion percentages based solely on horizontal position when the level contains meaningful backtracking or vertical traversal.
+
+Preserve readable screen-space placement.
+
+## 27. Victory, defeat and restart integration
+
+Preserve the complete gameplay loop developed during Phase 07.
+
+The new level must remain compatible with:
+
+- Playing state.
+- Victory state.
+- Defeat state.
+- Enemy-contact defeat.
+- Falling defeat.
+- Gameplay timer.
+- Attempt counter.
+- R-based restart.
+- Comprehensive gameplay reset.
+- Existing result interfaces.
+
+Verify that the final level's world dimensions do not invalidate the falling defeat threshold.
+
+Verify that restarting restores:
+
+- Original player spawn.
+- Player movement state.
+- Dash state and cooldown.
+- Camera position and lookahead.
+- All drone positions and directions.
+- Relay activation state.
+- Contact tracking.
+- Temporary visual effects.
+- Gameplay time.
+- Correct attempt numbering.
+
+Do not introduce checkpoints during this phase.
+
+The level must remain sufficiently short and fair that restarting from the beginning is reasonable.
+
+If playtesting indicates that repeated complete restarts become excessively frustrating, first reduce unnecessary difficulty or level length.
+
+Do not silently expand the gameplay scope.
+
+## 28. Playtime balancing
+
+Target approximately 120–180 seconds for a successful new-player traversal.
+
+Measure actual completion times whenever possible.
+
+Do not invent measured gameplay duration.
+
+Suggested initial section pacing:
+
+| Section | Target duration |
+|---|---:|
+| Emergency Departure | 15–25 seconds |
+| Industrial Rooftops | 25–35 seconds |
+| Collapsed Infrastructure | 25–35 seconds |
+| Restricted Security Sector | 25–40 seconds |
+| Energy Relay Approach | 25–40 seconds |
+| Emergency Relay Station | 5–10 seconds |
+
+The section ranges are provisional and may collectively exceed the overall target.
+
+The overall successful-run target takes precedence.
+
+Evaluate:
+
+- Time spent learning controls.
+- Time spent accelerating.
+- Time spent completing platforming sequences.
+- Time spent observing enemy patrols.
+- Time spent preparing dash-assisted jumps.
+- Time spent traversing safe areas.
+- Time spent approaching the final objective.
+
+Do not artificially increase playtime through:
+
+- Mandatory waiting periods.
+- Excessively long empty corridors.
+- Repetitive obstacle sequences.
+- Forced walking.
+- Unnecessary backtracking.
+- Artificial restrictions on speedster movement.
+
+Experienced players should be permitted to complete the level significantly faster.
+
+Record successful-run duration separately from total time spent across failed attempts and retries.
+
+If no actual new-player playtest is available, mark the new-player duration target as unverified.
+
+## 29. Level validation
+
+Implement lightweight validation of the final level configuration where appropriate.
+
+Validate the following.
+
+### World
+
+- Width is positive.
+- Height is positive.
+- World bounds are internally consistent.
+- Camera viewport compatibility is preserved.
+- Falling defeat threshold is valid.
+
+### Player spawn
+
+- Spawn lies within valid world bounds.
+- Spawn does not overlap solid geometry.
+- Spawn has a safe initial traversal area.
+- Spawn does not overlap a drone.
+- Spawn does not immediately trigger victory or defeat.
+
+### Platforms
+
+- Width is positive.
+- Height is positive.
+- Coordinates are valid.
+- Geometry follows the project's documented world-coordinate convention.
+- Accidental duplicate geometry is detected or documented.
+- Invalid intersections are identified where practical.
+
+Intentional platform intersections may be acceptable if they produce correct collision behaviour.
+
+Do not reject all overlapping platform geometry indiscriminately.
+
+### Drones
+
+- Spawn positions are valid.
+- Patrol minimum does not exceed patrol maximum.
+- Initial position lies within the patrol range.
+- Supporting geometry exists.
+- Initial collision bounds do not overlap invalid obstacles.
+
+### Relay
+
+- Exactly one final relay exists.
+- Relay position is within valid world bounds.
+- Activation bounds are valid.
+- Relay placement is compatible with a supported final approach.
+- Relay does not overlap invalid solid geometry.
+
+### Traversal
+
+Where practical, validate representative mandatory jumps and dash-assisted crossings using production simulation.
+
+Clearly distinguish structural validation from full gameplay reachability.
+
+A structurally valid level is not automatically a proven playable level.
+
+## 30. Automated testing
+
+Extend the existing automated test infrastructure.
+
+Reuse the current test project and framework.
+
+Tests must exercise production level data and production gameplay logic.
+
+Do not independently recreate the final level geometry inside the tests.
+
+### Test 01 — Valid world dimensions
+
+Load the production Blackout District level definition.
+
+Verify that world dimensions and bounds are valid.
+
+### Test 02 — Valid player spawn
+
+Verify that the production spawn position is inside the world and does not overlap invalid solid geometry.
+
+### Test 03 — Safe initial spawn
+
+Verify that the player does not begin in contact with a drone or the relay.
+
+### Test 04 — Platform dimensions
+
+Verify that all production solid platforms have positive dimensions.
+
+### Test 05 — Platform coordinate validity
+
+Verify that production platform geometry follows the documented world-boundary convention.
+
+### Test 06 — Drone configuration validity
+
+Verify that each production drone has a valid initial position and patrol range.
+
+### Test 07 — Drone spawn support
+
+Verify that each production drone begins with valid platform support.
+
+### Test 08 — Drone obstacle clearance
+
+Verify that no production drone begins inside invalid solid geometry.
+
+### Test 09 — Relay configuration
+
+Verify that exactly one final objective exists and its activation bounds are valid.
+
+### Test 10 — Relay placement
+
+Verify that the production relay is placed within the world and has an appropriate final support area.
+
+### Test 11 — Section ordering
+
+Where section metadata exists, verify that sections are ordered consistently along the intended route.
+
+### Test 12 — Introductory jump feasibility
+
+Use the real production player simulation to verify a representative introductory mandatory jump.
+
+### Test 13 — Running jump feasibility
+
+Verify at least one representative momentum-oriented mandatory crossing using production movement logic.
+
+### Test 14 — Elevated jump feasibility
+
+Verify at least one representative mandatory upward traversal.
+
+### Test 15 — Dash-assisted crossing feasibility
+
+Verify a representative dash-oriented crossing using actual production dash duration, speed, cooldown and airborne restrictions.
+
+### Test 16 — Collision at final-world positions
+
+Verify that production collision logic remains functional at world coordinates substantially beyond the original viewport width.
+
+### Test 17 — Camera compatibility
+
+Verify that camera boundaries correctly reflect the final world dimensions.
+
+### Test 18 — Defeat-threshold compatibility
+
+Verify that falling beyond the final world's defeat threshold triggers the existing falling defeat condition.
+
+### Test 19 — Final-level restart
+
+Use the actual production restart operation.
+
+Verify that the player, drones, camera, relay and session reset correctly for Blackout District.
+
+### Test 20 — Existing gameplay regression
+
+Run the complete existing automated test suite.
+
+Verify that final-level changes have not broken:
+
+- Progressive acceleration.
+- Ground and airborne movement.
+- Directional braking.
+- Momentum-based jumping.
+- Dash activation.
+- Dash cooldown.
+- Airborne dash restrictions.
+- High-speed collision resolution.
+- Grounded-state detection.
+- Camera tracking.
+- Camera boundaries.
+- Sentinel-01 patrol behaviour.
+- Player-drone contact.
+- Victory.
+- Defeat.
+- Comprehensive restart.
+
+Adapt the proposed tests to the actual production interfaces.
+
+Prioritize meaningful verification rather than artificially increasing test count.
+
+Do not introduce a complete automated platforming solver solely for this phase.
+
+Do not claim that a few representative jump tests prove the entire level is reachable.
+
+## 31. Mandatory traversal-route documentation
+
+Create a clear record of the intended successful route.
+
+Recommended location:
+
+    Documentation/Phase08_Level_Design.md
+
+Document:
+
+- Final world dimensions.
+- Player spawn.
+- Section boundaries.
+- Main route through each section.
+- Mandatory jumps.
+- Mandatory dash-assisted crossings, if any.
+- Optional alternative routes.
+- Drone placements.
+- Safe observation areas.
+- Final relay placement.
+- Known traversal limitations.
+
+For every particularly demanding mandatory obstacle, record:
+
+- Starting platform.
+- Receiving platform.
+- Horizontal separation.
+- Vertical separation.
+- Required movement approach.
+- Required ability.
+- Relevant verification result.
+- Remaining uncertainty.
+
+The route documentation should be understandable without needing to inspect every coordinate declaration.
+
+Do not describe a route as successfully traversed unless it has actually been verified.
+
+## 32. Manual playtesting strategy
+
+Perform available manual playtesting using the actual MonoGame application.
+
+If graphical execution is unavailable in the coding-agent environment, provide a precise checklist for the user to perform in Rider.
+
+### Playtest A — First-time readability
+
+Evaluate whether a player can understand:
+
+- The objective.
+- Movement controls.
+- Jumping controls.
+- Dash controls.
+- Enemy avoidance.
+- Falling hazards.
+- Restart controls.
+- Forward progression.
+
+Record areas where instructions or visual guidance are unclear.
+
+### Playtest B — Complete traversal
+
+Attempt a complete successful run from the initial spawn to the emergency energy relay.
+
+Record:
+
+- Successful completion time.
+- Number of failed attempts before completion.
+- Difficult sections.
+- Unclear routes.
+- Unexpected collision behaviour.
+- Unfair enemy placements.
+- Camera visibility issues.
+
+Do not claim a successful run unless it was actually completed.
+
+### Playtest C — Momentum-focused traversal
+
+Attempt to complete the level using confident running and dash usage.
+
+Evaluate:
+
+- Whether speed feels meaningful.
+- Whether braking remains useful.
+- Whether upcoming obstacles are visible.
+- Whether high-speed contact remains reliable.
+- Whether the level unnecessarily forces slow movement.
+
+### Playtest D — Cautious traversal
+
+Attempt the level using controlled movement and deliberate preparation.
+
+Evaluate:
+
+- Whether most sections remain understandable at lower speeds.
+- Whether required momentum challenges are clearly communicated.
+- Whether safe observation areas are available.
+- Whether enemy encounters remain predictable.
+
+### Playtest E — Defeat and retry
+
+Trigger:
+
+- Enemy-contact defeat.
+- Falling defeat.
+
+Verify:
+
+- Correct result screen.
+- Correct failure reason.
+- Stable terminal state.
+- Correct restart behaviour.
+- Accurate attempt counting.
+
+### Playtest F — Final objective
+
+Reach the relay through the intended final approach.
+
+Verify:
+
+- Objective visibility.
+- Reliable activation.
+- Correct Victory state.
+- Correct completion time.
+- Successful restart.
+
+Use actual observed outcomes.
+
+Mark unavailable checks as Not executed.
+
+## 33. Playtest feedback and iteration
+
+Treat playtesting as an opportunity for genuine design improvement.
+
+For every confirmed significant issue, record:
+
+1. Section or obstacle.
+2. Expected gameplay experience.
+3. Observed gameplay experience.
+4. Reason the issue matters.
+5. Proposed adjustment.
+6. Actual modification.
+7. Verification after modification.
+
+Examples of possible genuine findings:
+
+- A mandatory jump is too wide.
+- A receiving platform is too narrow.
+- An enemy is positioned too close to a landing.
+- An approach is insufficient for reaching the required speed.
+- A dash challenge is unclear.
+- A camera visibility limitation makes an obstacle difficult to anticipate.
+- A section is repetitive.
+- The total level is significantly shorter than intended.
+- A section causes excessive frustration.
+
+These are examples, not claims about the existing implementation.
+
+Do not fabricate player feedback.
+
+Do not invent completion times.
+
+Do not manufacture AI mistakes.
+
+Preserve genuine corrections and iterations as assessment evidence.
+
+## 34. Optional gameplay tuning adjustments
+
+Prefer adjusting level geometry before changing established movement mechanics.
+
+Only modify existing movement tuning when:
+
+- A demonstrated gameplay problem cannot reasonably be resolved through level design.
+- The proposed change improves the overall experience.
+- Existing movement behaviour remains consistent with the speedster identity.
+- Relevant automated tests remain meaningful.
+- The change is documented and approved.
+
+Possible small adjustments may involve:
+
+- Ground acceleration.
+- Ground deceleration.
+- Air control.
+- Dash cooldown.
+- Camera lookahead.
+
+Do not casually alter multiple interdependent values simultaneously.
+
+When modifying a tuning value:
+
+1. Record the original value.
+2. Explain the problem.
+3. Explain the proposed value.
+4. Implement the smallest justified change.
+5. Run relevant automated tests.
+6. Reevaluate the affected gameplay section.
+7. Record the actual result.
+
+Do not weaken automated tests merely to accommodate accidental behaviour.
+
+Distinguish intentional design changes from regressions.
+
+## 35. Preparation for Phase 09 artwork integration
+
+Organize the final level so that future artwork can be added without modifying gameplay collision geometry.
+
+Preserve separation between:
+
+- Solid collision platforms.
+- Decorative scenery.
+- Player collision bounds.
+- Player rendering.
+- Drone collision bounds.
+- Drone rendering.
+- Relay activation bounds.
+- Relay artwork.
+- Background rendering.
+- Screen-space interface rendering.
+
+Identify the visual asset requirements for the final level.
+
+Recommended asset categories:
+
+1. Main speedster character.
+2. Sentinel-01 security drone.
+3. Futuristic industrial city background.
+4. Industrial platform or structural tiles.
+5. Emergency energy relay.
+6. Optional industrial decorations.
+7. Optional interface graphics.
+
+At least five actual AI-generated images must ultimately be integrated into the game according to the existing assignment plan.
+
+This phase should establish the asset requirements, not generate the final images.
+
+Create a concise asset-placement inventory if useful.
+
+For each required asset, record:
+
+- Asset name.
+- Intended use.
+- Approximate rendered dimensions.
+- World-space or screen-space placement.
+- Transparency requirement.
+- Repetition or tiling requirement.
+- Relevant visual design constraints.
+
+Maintain the established aesthetic:
+
+- Dark futuristic industrial environments.
+- Pixel-art-oriented presentation.
+- White and silver protagonist.
+- Cyan energy accents.
+- Metallic drone designs.
+- Red security indicators.
+- Consistent visual scale.
+- Strong gameplay readability.
+
+Do not introduce final textures or artwork without the appropriate generation and iteration log.
+
+## 36. Performance and stability
+
+The final level will contain more geometry and enemies than the earlier development environment.
+
+Verify that the existing architecture remains appropriate.
+
+Requirements:
+
+- Do not recreate the level every update.
+- Do not allocate new graphics resources for every platform.
+- Do not recreate drone instances during ordinary simulation.
+- Preserve bounded speed-trail collections.
+- Avoid unnecessary per-frame allocations.
+- Preserve existing camera-independent gameplay simulation.
+- Ensure off-screen drones continue behaving correctly.
+- Preserve reliable collision processing throughout the expanded world.
+- Avoid unbounded geometry-processing loops.
+- Preserve existing resource-disposal behaviour.
+
+If the existing rendering system already supports visibility culling, preserve it.
+
+If additional rendering-only culling becomes necessary, justify the change.
+
+Do not remove off-screen collision geometry from gameplay simulation merely to reduce rendering work.
+
+Do not introduce complex optimization systems without a demonstrated performance problem.
+
+Do not claim a measured frame rate unless it has actually been measured.
+
+## 37. Documentation
+
+### README.md
+
+Update the existing README.md to reflect Phase 08.
+
+Include:
+
+- Game title.
+- Game description.
+- Blackout District level name.
+- Story context.
+- Primary objective.
+- Complete gameplay loop.
+- Player controls.
+- Level section overview.
+- Final world dimensions.
+- Existing movement abilities.
+- Sentinel-01 enemy behaviour.
+- Victory conditions.
+- Defeat conditions.
+- Restart functionality.
+- Gameplay timer.
+- Attempt counter.
+- Build and run instructions.
+- Automated test instructions.
+- Actual level-verification results.
+- Known limitations.
+- Current placeholders.
+- Remaining artwork integration tasks.
+
+Clearly distinguish measured playtime from target playtime.
+
+Preserve existing agent classification and mutation-test evidence.
+
+### AGENTS.md
+
+Preserve existing instructions and add relevant level-design rules:
+
+- Mandatory traversal must be achievable using existing production movement abilities.
+- Level geometry must be designed around actual gameplay tuning.
+- Do not introduce impossible jumps.
+- Do not introduce unavoidable enemy encounters.
+- Preserve world-space collision geometry.
+- Keep decorative scenery independent of gameplay collision geometry.
+- Preserve existing victory, defeat and restart functionality.
+- Validate spawn positions, platform geometry, drone configurations and the relay.
+- Preserve meaningful automated tests.
+- Do not fabricate playtest results.
+- Distinguish target duration from measured duration.
+- Record genuine design corrections.
+- Preserve the existing artwork and coding prompt documentation requirements.
+
+Do not overwrite existing useful instructions.
+
+### Level-design documentation
+
+Create or update:
+
+    Documentation/Phase08_Level_Design.md
+
+Include:
+
+- Design goals.
+- Final level structure.
+- Section purposes.
+- Difficulty progression.
+- Traversal capability analysis.
+- Geometry rationale.
+- Drone-placement rationale.
+- Final objective placement.
+- Actual verification results.
+- Actual playtest findings.
+- Genuine design iterations.
+- Remaining limitations.
+- Phase 09 visual asset requirements.
+
+## 38. Assessment traceability
+
+Preserve the relationship between:
+
+- This development prompt.
+- The approved implementation plan.
+- Actual level-design decisions.
+- Gameplay tuning analysis.
+- Implementation changes.
+- Automated test results.
+- Actual manual playtests.
+- Genuine corrections.
+- Corresponding Git commits.
+
+Record the actual coding-agent model and mode used.
+
+Do not fabricate information that is unavailable.
+
+Do not rewrite existing Git history.
+
+Preserve existing Phase 05 and Phase 06 agent-system verification evidence.
+
+If a separate correction prompt is used for an identified level-design problem, preserve that prompt as a distinct chronological entry with its corresponding commit.
+
+Do not combine separately logged prompts into misleading historical evidence.
+
+## 39. Constraints
+
+- Use the existing Crynxsoft solution and project.
+- Preserve MonoGame and C#.
+- Preserve the existing .NET target framework.
+- Preserve working functionality from Phases 01–07.
+- Follow AGENTS.md.
+- Implement one coherent final playable level.
+- Preserve the existing movement system.
+- Preserve the existing dash system.
+- Preserve the existing collision architecture.
+- Preserve the existing camera architecture.
+- Preserve Sentinel-01's simple reflex-agent classification.
+- Preserve victory, defeat and restart.
+- Keep gameplay tuning centralized.
+- Design geometry around actual production movement capabilities.
+- Maintain world-space gameplay coordinates.
+- Maintain screen-space interface coordinates.
+- Keep decorative geometry separate from collision geometry.
+- Avoid unnecessary dependencies.
+- Avoid unnecessary architecture rewrites.
+- Avoid procedural level generation.
+- Avoid unrelated gameplay features.
+- Do not fabricate measured playtime.
+- Do not fabricate player feedback.
+- Do not fabricate test results.
+- Do not fabricate AI-generated mistakes.
+- Do not create another Git repository.
+- Do not create a remote repository.
+- Do not push files anywhere.
+- Do not delete previous commits.
+- Do not rewrite Git history.
+
+If an existing architectural decision conflicts with this prompt, explain the conflict and propose the smallest reasonable adjustment before implementing it.
+
+## 40. Workflow
+
+Begin in Plan mode, or provide a proposed implementation plan if the coding agent does not support a dedicated Plan mode.
+
+### Stage 1 — Existing implementation inspection
+
+Before modifying files:
+
+1. Read AGENTS.md.
+2. Inspect the existing solution structure.
+3. Inspect Game1.cs.
+4. Inspect Player.cs.
+5. Inspect Tuning.cs.
+6. Inspect Level.cs.
+7. Inspect Platform.cs.
+8. Inspect the collision architecture.
+9. Inspect Camera2D.cs.
+10. Inspect PatrolDrone.cs.
+11. Inspect GoalRelay.cs or its equivalent.
+12. Inspect the gameplay-state implementation.
+13. Inspect the authoritative restart operation.
+14. Inspect existing gameplay rendering.
+15. Inspect the existing HUD.
+16. Inspect existing automated tests.
+17. Inspect README.md.
+18. Inspect existing technical documentation.
+19. Inspect Git status and recent commit history.
+20. Establish actual baseline build and test results.
+
+### Stage 2 — Traversal analysis
+
+Before defining the final level:
+
+1. Record actual production movement tuning.
+2. Calculate theoretical jump height.
+3. Calculate approximate jump duration.
+4. Estimate ordinary running-jump distance.
+5. Estimate dash displacement.
+6. Determine acceleration approach requirements.
+7. Determine braking-space requirements.
+8. Evaluate representative elevated jumps.
+9. Evaluate dash-assisted movement using production behaviour.
+10. Establish practical traversal margins.
+
+Where independently testable, verify estimates against production simulation.
+
+### Stage 3 — Proposed final level plan
+
+Present:
+
+- Final proposed world dimensions.
+- Complete section structure.
+- Difficulty progression.
+- Proposed platform geometry.
+- Important mandatory traversal gaps.
+- Elevated platform transitions.
+- Drone placements.
+- Drone patrol configurations.
+- Safe observation areas.
+- Dash-oriented challenges.
+- Environmental guidance.
+- Final relay placement.
+- Camera visibility considerations.
+- Proposed automated tests.
+- Proposed playtesting strategy.
+- Proposed Phase 09 asset requirements.
+- Files expected to be created or modified.
+- Technical risks and limitations.
+
+Provide enough geometry information to evaluate the proposed design.
+
+Wait for approval before modifying production level data.
+
+### Stage 4 — Approved implementation
+
+After approval:
+
+1. Implement the final Blackout District level configuration.
+2. Organize geometry into understandable sections.
+3. Configure the player spawn.
+4. Configure all platform geometry.
+5. Configure Sentinel-01 placements.
+6. Configure environmental guidance.
+7. Configure the final relay placement.
+8. Verify world and camera bounds.
+9. Verify falling defeat threshold.
+10. Integrate level information into the existing HUD where appropriate.
+11. Add relevant validation.
+12. Implement meaningful production tests.
+13. Run targeted verification.
+14. Correct confirmed defects within the approved scope.
+
+### Stage 5 — Playtesting and iteration
+
+1. Perform available manual gameplay checks.
+2. Attempt complete traversal.
+3. Record actual completion times where available.
+4. Identify genuine difficulty or readability problems.
+5. Propose justified adjustments.
+6. Implement approved corrections.
+7. Reevaluate affected sections.
+8. Preserve genuine findings for assessment evidence.
+
+### Stage 6 — Final verification
+
+1. Run the final build.
+2. Run the complete automated test suite.
+3. Verify structural level validity.
+4. Verify representative mandatory traversal challenges.
+5. Verify the complete route where graphical playtesting is available.
+6. Verify all defeat conditions.
+7. Verify victory.
+8. Verify restart.
+9. Verify camera behaviour.
+10. Verify that no deliberate production mutation remains.
+11. Preserve existing mandatory agent-test evidence.
+12. Review Git differences.
+13. Update documentation.
+14. Present the final implementation report.
+
+If unexpected problems require substantial architectural changes, stop and explain the issue before proceeding beyond the approved scope.
+
+## 41. Done — Acceptance criteria
+
+Phase 08 is complete only when the following conditions have been checked.
+
+### Application
+
+- Existing Crynxsoft solution remains intact.
+- Project builds successfully.
+- MonoGame application opens.
+- Existing controls remain functional.
+- Escape closes the application.
+
+### Final level
+
+- Blackout District exists as the final playable level.
+- The temporary technical test environment has been replaced or separated from the default playable route.
+- The level contains a coherent beginning, middle and ending.
+- All intended sections are connected.
+- The player spawn is valid.
+- World dimensions are valid.
+- Platform geometry is valid.
+- The final relay is placed in a reachable location.
+
+### Difficulty progression
+
+- Introductory gameplay is forgiving.
+- Mechanics are introduced gradually.
+- Intermediate challenges build on established mechanics.
+- Later challenges combine established mechanics.
+- The final major challenge is demanding but achievable.
+- The relay approach provides a clear sense of completion.
+
+### Traversal
+
+- Mandatory introductory jumps are achievable.
+- Mandatory running jumps are achievable.
+- Mandatory elevated traversal is achievable.
+- Dash-oriented challenges respect production movement capabilities.
+- Required acceleration approaches are sufficient.
+- Required landing areas are sufficient.
+- Required dash cooldown constraints are respected.
+- No known mandatory obstacle requires an unimplemented mechanic.
+
+### Enemy encounters
+
+- Drone placements are valid.
+- Patrol ranges are valid.
+- Drones remain supported.
+- Enemy encounters are readable.
+- Mandatory encounters have viable avoidance routes.
+- Sentinel-01 remains a simple reflex agent.
+- Existing player-contact defeat remains functional.
+
+### Camera and visual guidance
+
+- Camera tracking remains functional.
+- Camera lookahead remains functional.
+- Camera boundaries match the final world.
+- Important upcoming obstacles are visible.
+- The player remains visible during ordinary traversal.
+- Environmental guidance is understandable.
+- Gameplay-critical geometry remains visually distinct.
+
+### Gameplay loop
+
+- The player can begin the level.
+- The player can encounter enemy-contact defeat.
+- The player can encounter falling defeat.
+- The player can restart.
+- The player can reach the final relay.
+- Relay activation triggers Victory.
+- The gameplay timer behaves correctly.
+- The attempt counter behaves correctly.
+- Restart resets the entire final level.
+
+### Playtime and playtesting
+
+- The target successful-run duration is documented.
+- Actual measured completion times are recorded where available.
+- Target duration is not falsely presented as measured duration.
+- Significant confirmed difficulty issues have been addressed.
+- Remaining unverified traversal or playtime claims are clearly documented.
+
+### Automated testing
+
+- Structural level-validation tests are implemented where practical.
+- Representative traversal tests exercise production behaviour.
+- Existing gameplay regression tests are rerun.
+- Actual build and test results are recorded.
+- Existing mandatory Sentinel-01 mutation-test evidence is preserved.
+- No deliberate defect remains in production code.
+
+### Documentation
+
+- README.md is updated.
+- AGENTS.md is updated where necessary.
+- Final level design is documented.
+- Drone placements are documented.
+- Important traversal challenges are documented.
+- Actual playtesting results are documented.
+- Genuine corrections are documented.
+- Temporary placeholders are declared.
+- Phase 09 asset requirements are identified.
+- Known limitations are documented.
+- No unrelated gameplay features are implemented.
+
+Do not mark unexecuted checks as passed.
+
+Do not claim that complete gameplay traversal has been verified unless the level has actually been completed or verified through an equivalent production simulation.
+
+## 42. Final implementation report
+
+After completing the approved implementation, provide a structured report containing:
+
+### Project baseline
+
+- Initial build result.
+- Initial test result.
+- Initial Git status.
+- Relevant production movement tuning.
+
+### Final level design
+
+- Final level name.
+- Final world dimensions.
+- Final section boundaries.
+- Final player spawn position.
+- Final platform count.
+- Section-by-section gameplay description.
+- Difficulty progression.
+- Intended successful traversal route.
+
+### Traversal analysis
+
+- Calculated jump capabilities.
+- Verified jump capabilities where measured.
+- Dash-assisted traversal capabilities.
+- Important mandatory gaps.
+- Important mandatory elevation changes.
+- Acceleration approach requirements.
+- Practical safety margins.
+- Remaining traversal uncertainty.
+
+### Enemy placement
+
+- Total drone count.
+- Individual drone spawn positions.
+- Patrol ranges.
+- Supporting platforms.
+- Intended avoidance routes.
+- Relevant validation results.
+
+### Objective and gameplay integration
+
+- Final relay position.
+- Relay approach design.
+- Falling defeat threshold.
+- Camera compatibility.
+- HUD changes.
+- Victory and defeat compatibility.
+- Restart compatibility.
+
+### Gameplay balancing
+
+- Target completion duration.
+- Actual completion durations where measured.
+- Observed difficulty issues.
+- Genuine level-design corrections.
+- Final tuning adjustments, if any.
+- Reasons for adjustments.
+
+### Automated testing
+
+- Tests added.
+- Tests modified.
+- Relevant production traversal tests.
+- Final build command and actual result.
+- Final test command and actual results.
+- Regression-test results.
+- Confirmation that existing agent-system evidence is preserved.
+
+### Manual verification
+
+- First-time readability checks.
+- Complete traversal checks.
+- Momentum-focused traversal checks.
+- Cautious traversal checks.
+- Enemy defeat checks.
+- Falling defeat checks.
+- Victory checks.
+- Restart checks.
+
+Use Passed, Failed, Partial or Not executed for each relevant check.
+
+### Phase 09 preparation
+
+- Required visual assets.
+- Intended asset placements.
+- Approximate rendered dimensions.
+- Transparency requirements.
+- Remaining procedural placeholders.
+- Recommended artwork integration order.
+
+### Final project status
+
+- Files created.
+- Files modified.
+- Dependencies added, if any.
+- Known bugs.
+- Remaining limitations.
+- Unverified behaviours.
+- Deviations from the approved plan.
+- Recommended next steps.
+- Suggested Git commit message.
+
+Suggested commit message:
+
+    feat: design and balance Crynxsoft Blackout District level
+
+Do not create the commit until the implementation has been reviewed and the necessary checks have been completed.
+
+If genuine corrections require separate coding prompts, preserve those prompts and their corresponding Git commits separately.
+
+## 43. Not now — Explicitly excluded features
+
+Do not implement:
+
+- Final AI-generated artwork.
+- Final character animations.
+- Final drone animations.
+- Advanced environmental artwork.
+- Complex texture-atlas systems.
+- Audio.
+- Music.
+- Sound effects.
+- Multiple levels.
+- Level-selection screens.
+- Main menus.
+- Pause menus.
+- Save systems.
+- Persistent high scores.
+- Online leaderboards.
+- Checkpoint systems.
+- Mandatory countdown timers.
+- New speedster abilities.
+- Additional dash directions.
+- Wall running.
+- Wall jumping.
+- Double jumping.
+- Time manipulation.
+- Player attacks.
+- Combat systems.
+- Weapons.
+- Health systems.
+- Damage values.
+- Enemy destruction.
+- Enemy pursuit.
+- Enemy projectiles.
+- Additional enemy types.
+- Boss encounters.
+- Advanced pathfinding.
+- Utility-based AI.
+- Goal-based AI.
+- Learning systems.
+- Moving platforms.
+- One-way platforms.
+- Slopes.
+- Collectibles.
+- Energy inventories.
+- Procedural level generation.
+- External level-editor dependencies.
+- Cinematic sequences.
+- Dialogue systems.
+- Advanced camera effects.
+- Advanced shaders.
+- External physics engines.
+- External AI services.
+- Multiplayer.
+- Unnecessary architecture rewrites.
+
+These features are reserved for later development phases or excluded from the final vertical slice.
+
+Stay strictly within Phase 08.
+
+Begin by inspecting the existing Crynxsoft implementation, establishing the actual baseline build and test results, analyzing the player's production traversal capabilities and presenting the proposed final Blackout District level design before modifying production code.

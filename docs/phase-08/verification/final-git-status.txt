@@ -1,0 +1,24 @@
+ M AGENTS.md
+ M Core/GameSession.cs
+ M Core/Tuning.cs
+ M README.md
+ M UI/GameplayHud.cs
+ M World/Level.cs
+ M checks/CollisionChecks.cs
+ M checks/DroneContactChecks.cs
+ M checks/PatrolDroneChecks.cs
+ M checks/PlayerPhysicsChecks.cs
+ M checks/SessionChecks.cs
+ M checks/SessionRouteChecks.cs
+ M checks/SpeedsterChecks.cs
+ M checks/WorldTraversalChecks.cs
+?? Documentation/
+?? World/BlackoutDistrict.cs
+?? World/LevelDefinition.cs
+?? World/LevelSection.cs
+?? World/LevelValidator.cs
+?? checks/BlackoutChecks.cs
+?? checks/BlackoutRouteChecks.cs
+?? checks/Fixtures/
+?? docs/phase-08/
+?? docs/prompts/008-phase-08.md

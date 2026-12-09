@@ -309,13 +309,13 @@ internal static class SpeedsterChecks
     }
     private static void Recovery()
     {
-        var p = new Player(new Vector2(120, Tuning.FallingRecoveryY + 1), Array.Empty<Platform>());
+        var p = new Player(new Vector2(120, DevelopmentLevelFixture.Definition.DefeatThresholdY + 1), Array.Empty<Platform>());
         var trail = new SpeedTrail();
         var running = Running();
         trail.Update(0.03f, running);
         Require(trail.Count > 0, "Recovery fixture must have historical effects");
         Tick(p, 0.03f, new KeyboardState(Keys.A, Keys.LeftShift));
-        Require(p.Position.Y > Tuning.DefeatThresholdY, "Falling cannot auto-recover");
+        Require(p.Position.Y > DevelopmentLevelFixture.Definition.DefeatThresholdY, "Falling cannot auto-recover");
         p.Reset(Spawn, Floor, new KeyboardState(Keys.A, Keys.LeftShift));
         trail.Update(0.03f, p);
         Require(p.WasResetThisUpdate && p.Position == Spawn && p.Velocity == Vector2.Zero, "Recovery resets position/velocity");
@@ -394,7 +394,7 @@ internal static class SpeedsterChecks
             for (int i = 0; i < 120 && !player.IsGrounded; i++)
             {
                 Tick(player, Step, Idle);
-                Require(player.Position.Y <= Tuning.DefeatThresholdY, "Jump fixture must land without recovery");
+                Require(player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY, "Jump fixture must land without recovery");
                 highest = MathF.Min(highest, player.Position.Y);
             }
             Require(player.IsGrounded, "Jump must actually land within the fixture duration");

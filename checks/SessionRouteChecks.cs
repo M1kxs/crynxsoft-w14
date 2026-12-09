@@ -10,7 +10,7 @@ internal static class SessionRouteChecks
     private static void Near(float actual, float expected, string message) => Require(MathF.Abs(actual - expected) < 0.1f, message);
     public static void Run()
     {
-        var session = new GameSession();
+        var session = new GameSession(DevelopmentLevelFixture.Create());
         var level = session.Level;
         var player = session.Player;
         var camera = session.Camera;
@@ -20,7 +20,7 @@ internal static class SessionRouteChecks
         {
             session.Update(Step, keyboard);
             Require(session.State != GameState.Defeat, $"Live route defeated: {session.DefeatReason}, update {updates}, player {player.Position}, drone A {level.Drones[0].Position}, B {level.Drones[1].Position}, C {level.Drones[2].Position}");
-            Require(player.Position.Y <= Tuning.DefeatThresholdY, $"Route fell out of world at update {updates}");
+            Require(player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY, $"Route fell out of world at update {updates}");
 
             minimumCameraY = MathF.Min(minimumCameraY, camera.Position.Y);
             updates++;

@@ -1,0 +1,140 @@
+CRYNXSOFT — Phase08 proposed Blackout District design
+9 December 2026 — Europe/Lisbon
+Stage1–3 proposal only. No production source, tests or level data changed.
+
+Goal
+Replace the default technical environment with one coherent Blackout District route, preserving the established speedster, patrol, contact and attempt loop. Teach, test, combine, then resolve with a safe relay approach.
+
+Context and actual baseline
+Repository C:\Users\migue\RiderProjects\Crynxsoft_Solution.
+Clean HEAD8699ae6 Phase07. Earlier phase commits and records exist.
+SDK11.0.100; net11.0; MonoGame.Framework.DesktopGL3.8.6.1.
+Baseline restore/build passed,0 warnings/errors. Existing161 checks passed.
+The references are conceptual blueprints/calculators/planners, not production coordinates, game screenshots or measured player results.
+
+Actual movement/configuration
+Player32x64px; run720px/s; ground acceleration2400, release deceleration3000, reversal4200px/s2.
+Air acceleration1200, release350, reversal1800px/s2.
+Jump650px/s; gravity1800px/s2; fall cap1000px/s.
+Dash1500px/s for0.16s; cooldown0.85s; exit720px/s; one airborne allowance, genuine landing restores allowance.
+Drone48x40px at150px/s. Existing left-edge patrol convention/probes/reflex rules retained.
+Viewport1280x720; lookahead0.30s capped280px. No camera or movement tuning change proposed.
+
+Theory versus production measurements
+Ideal continuous estimate: jump rise117.36px, same-height airtime0.7222s, running travel520px. Unobstructed dash displacement240px. Ground acceleration108px/0.30s; release stopping86.4px/0.24s.
+Isolated harness invokes the unmodified production Player from the current built assembly, without a replacement physics model, graphics or physical keys.
+60Hz measured: standing/no horizontal input0px; standing with D311.667px; full-speed held-D running jump516px, rise112px, landing after0.7167s; released-input running jump394.833px. Near-apex dash with D736.8px, rise111.667px, landing after0.85s, one dash.
+30Hz held-D running jump504px, rise106.667px;120Hz516px, rise114.667px. At30Hz the same timed dash fixture travelled724.8px;120Hz736.8px. These are fixture measurements, not arbitrary-step guarantees.
+Acceleration to720 measured108px/0.30s. Full-speed release stopped after86.4px; first zero-speed sampled update was0.25s at60Hz.
+Production fixture landings succeeded at60Hz for normal gaps140/240/340/380px, dash gaps500/560px, and200px gaps rising64/80/88px. Each used takeoff leftX940 with platform ending1000,700px-wide receiving platform and a run-up to full speed. Dash starts20 updates after launch. Actual final-level transitions remain unverified until implemented/tested.
+The dash-assisted measurement is not normal-jump distance plus240: dash changes vertical velocity, suspends gravity and changes airborne duration.
+
+Proposed world and pacing
+World21000x1800px. Ground baseline1120; spawn(120,1056). Falling defeat remains strict player-top>worldBottom+128, therefore1928 in this definition. Viewport unchanged.
+Difficulty intentions1/2/3/4/5/1. Overall new-player successful-run target120–180s; provisional section budget20/25/30/30/35/10=150s. These are design targets, NOT measured times or a guarantee. No first-time playtest has been run for this proposed level. Experienced players may finish much faster.
+There are no forced waits, countdowns, speed restrictions, empty-distance padding, checkpoints or unnecessary backtracking. Patrol observation is optional player choice; the route must offer understandable timing windows. If real runs miss the pacing target, report actual times and propose meaningful geometry changes rather than label the target achieved.
+
+Sections (world X intervals, right-exclusive except world end)
+01 Emergency Departure:0..2400, introductory. Safe run-up,64px hurdle with ground fallback,140/160px gaps, clear dash practice surface, no enemy.
+02 Industrial Rooftops:2400..6000, easy/moderate. Two80px rises, roomy roofs, visible first patrol, then two80px descents. Safe observation before the patrol.
+03 Collapsed Infrastructure:6000..10400, moderate.300px running gap, communicated560px dash crossing, large receiving deck, one later patrol and a gentler64px step.
+04 Restricted Security Sector:10400..14800, challenging. Three separated patrols, two80px ascents and two80px descents; safe front portions of receiving platforms before each patrol.
+05 Energy Relay Approach:14800..19400, final combined challenge.560px dash gap, two80px ascending transitions, two patrols with safe preparation/landing areas, then a short descent.
+06 Emergency Relay Station:19400..21000, easy resolution. Safe descent, broad stable ground, no patrol, visible final relay.
+
+Complete proposed collision geometry
+All rows are solid rectangles: ID | X start | X end | topY | width | height. Ends are exclusive. Touching ground pieces are intentional seams; the hurdle rests on the first ground slab. No invisible fallback floor spans the mandatory gaps.
+P01 |     0 |   800 |1120| 800|80
+P02 |   940 |  1560 |1120| 620|80
+P03 |  1720 |  2400 |1120| 680|80
+P04 |   360 |   560 |1056| 200|64  (intro hurdle on P01; landing fallback on both sides)
+P05 |  2400 |  2920 |1120| 520|80
+P06 |  3080 |  3460 |1040| 380|40
+P07 |  3620 |  4100 | 960| 480|40
+P08 |  4260 |  5060 | 960| 800|40
+P09 |  5220 |  5580 |1040| 360|40
+P10 |  5740 |  6000 |1120| 260|80
+P11 |  6000 |  6700 |1120| 700|80
+P12 |  7000 |  7700 |1120| 700|80
+P13 |  8260 |  9160 |1120| 900|80
+P14 |  9380 |  9800 |1056| 420|40
+P15 | 10000 | 10400 |1120| 400|80
+P16 | 10400 | 11120 |1120| 720|80
+P17 | 11320 | 12180 |1040| 860|40
+P18 | 12380 | 13080 | 960| 700|40
+P19 | 13280 | 14180 |1040| 900|40
+P20 | 14380 | 14800 |1120| 420|80
+P21 | 14800 | 15480 |1120| 680|80
+P22 | 16040 | 16940 |1120| 900|80
+P23 | 17140 | 17740 |1040| 600|40
+P24 | 17900 | 18540 | 960| 640|40
+P25 | 18700 | 19400 |1040| 700|40
+P26 | 19400 | 19840 |1120| 440|80
+P27 | 19840 | 21000 |1120|1160|80
+Count27 is a consequence of this draft layout, not a test-count/platform-count target. Most slabs now form the required route rather than the old technical environment's ground fallback and optional test steps.
+
+Important transitions and initial margins
+P01->P02:140px, same height; forgiving introductory jump. P02->P03:160px same-height.
+P05->P06 and P06->P07:160px gap,80px rise; use a short acceleration approach. P08->P09 and P09->P10:160px gap,80px descent with controlled landing.
+P11->P12:300px, same-height running jump. P12->P13:560px, same-height, communicated run/jump/near-apex dash; receiving width900px. No second air dash.
+P13->P14:220px gap,64px rise; P14->P15:200px gap,64px descent into continuous next ground, allowing braking after landing.
+P16->P17 and P17->P18:200px gap,80px rise. P18->P19 and P19->P20:200px gap,80px descent; patrols occupy far portions, not the expected landing zone.
+P21->P22:560px dash gap, same height, receiving width900px. P22->P23:200px/80px rise. P23->P24:160px/80px rise. P24->P25:160px/80px descent. P25->P26 is a safe80px downward ledge with no gap.
+Initial takeoff convention for full-speed fixtures: left edge60px before launch-platform end. Require at least200px clear approach and generally300px clear landing/braking space; every actual transition must verify its real landing position and clearance, not merely theoretical gap width.
+For the measured same-height dash profile, a560px gap leaves about116.8px of left-edge landing margin from a60px-inset takeoff and ample forward room on a900px receiving deck. The sample200px/80px-rise normal jump landed136px into a700px receiver; different receiver widths/layout still need direct tests.
+The two mandatory dash gaps are widely separated. Large receiving decks allow landing, stopping and cooldown completion; no immediate required dash reuse. Ordinary roofs can be approached cautiously, but some momentum jumps require a clearly signposted run-up.
+Normal mandatory rises are at most80px, below even the measured30Hz rise106.667px. No required double jump, one-way platform, flight, wall jump or hidden collision.
+
+Proposed Sentinel-01 configuration (all left-edge X limits; default48x40,150px/s)
+ID | Section | Spawn(left,top) | Direction | Min..Max | Support
+D1 |02| (4790,920)  |right|4720..4860   |P08
+D2 |03| (8960,1080) |left |8860..9040   |P13
+D3 |04| (10840,1080)|right|10720..10920 |P16
+D4 |04| (11800,1000)|left |11700..11940 |P17
+D5 |04| (13960,1000)|right|13880..14080 |P19
+D6 |05| (16640,1080)|left |16580..16780 |P22
+D7 |05| (18360,920) |right|18300..18440 |P24
+Total7; none in introductory or final station sections. Every configured endpoint keeps the whole body supported. Patrol decisions/probes/speed are unchanged.
+Intended solutions: stop on the safe front half of P08/P13/P16/P17/P19/P22/P24, observe direction, then make an ordinary jump over or time an ascending approach while the patrol moves away. P13/P22 keep several hundred pixels between dash landing and patrol minimum. P19/D5 is deliberately far from its descending landing zone. Local avoidance and full-session verification remain required; these are design intentions, not proven encounters yet.
+
+Relay and session integration
+Relay body(20744,960,96,160); activation(20752,980,80,120). Same160px right-edge margin and existing automatic activation contract. Stable supported final ground and no nearby patrol.
+Level exposes dimensions, spawn, solids, drones, relay and level-specific defeat threshold. GameSession reads the active level threshold instead of a global technical-world value; the actual restart operation remains authoritative and automatically resets all seven original drone instances.
+No state/contact/camera/physics rewrite. Existing contact interpolation limits remain explicit for enemies and relay.
+
+Small data/fixture architecture adjustment
+Add a simple immutable LevelDefinition (including small spawn/transition data), BlackoutDistrict definition, LevelSection metadata and a lightweight LevelValidator. Level consumes one definition; default gameplay is Blackout District.
+Preserve the exact old technical layout as an explicit checks-only DevelopmentLevelFixture. Older coordinate-specific regression cases request that fixture instead of silently relying on the new default. This is not a second selectable game level, menu or loading framework.
+Move level geometry/placements out of the crowded tuning file into the organized level definition; keep movement/camera/dash/patrol defaults centralized and unchanged. Avoid duplicate independent copies of the final production layout inside tests.
+
+Guidance and presentation
+Reuse existing bitmap text for world-space section labels and short RUN/JUMP/SHIFT, PATROL AHEAD and RELAY AHEAD markings before commitment points. Use direction/words/shape as well as colour. Keep critical gaps/enemies/landing areas visible ahead, checking actual Camera.WorldToScreen along traversals before takeoff.
+HUD adds LEVEL01 - BLACKOUT DISTRICT. Adjust its panel/intro spacing only as needed for readable layout; retain objective, timer, attempts, controls, dash status and terminal screens. No misleading percentage progress bar.
+Add only a small bounded set of dim non-solid industrial silhouettes/conduit/stripe motifs, drawn before or behind gameplay geometry. No final art, textures, new resource per platform, or simulation culling. Current small rectangle count does not justify a new spatial partitioning/rendering framework or unmeasured optimization claim.
+
+Validation and verification after approval
+Structural checks: finite positive world/bounds; ordered sections; positive contained solids; duplicate/invalid-intersection diagnostics with intentional contacts allowed; safe supported spawn; no spawn drone/relay overlap; validated independent drone configs; complete supported patrol ranges; one supported clear relay and correct falling threshold.
+Production traversal checks identify source/receiver by IDs in the actual final definition. Verify introductory, running, raised and both dash crossings, takeoff/landing margins, cooldown/one-air-dash constraints, far-coordinate collision and camera anticipation/visibility. Structural validity and a few jumps do not prove the entire route.
+Develop a deterministic controlled-input route through the actual GameSession with all seven drones/contact defeat enabled, no teleports or resets. Preserve genuine failed attempts/driver corrections. If any mandatory obstacle cannot be verified, propose a smaller gap/larger receiver/safe intermediate before treating it as final.
+Run all prior regressions using explicit legacy fixtures where layout-specific. Test final-world enemy/falling defeat, relay victory and repeated R restart with original object identities, timers, camera/traces/contact reset. Preserve earlier mutation evidence and verify no deliberate source defect remains.
+Playtest plans: first-time readability; complete run; momentum run; cautious run; defeat/retry; final relay. Record actual successful time separately from retries and simulated route time. Native visuals and new-player timing remain unverified until actually observed. Respect user control and stopped Computer Use.
+Archive original request, approved scope, final geometry/mandatory route, actual results/corrections and remaining manual checklist under existing docs/phase-08 and docs/prompts conventions. No historical evidence rewriting or invented playtest feedback.
+
+Phase09 asset inventory (requirements only; do not generate now)
+1 Player: transparent original white/silver/cyan character; render around48x80, preserve32x64 collision. World space, no tiling.
+2 Sentinel-01: transparent metallic/red-optic unit, render around64x56, preserve48x40 collision; reuse seven instances, keep directional readability.
+3 City background: dark industrial skyline, e.g.2048x1024 source for a reusable1280x720-view composition; opaque base or alpha layers, horizontally repeatable without visible seams, subordinate contrast.
+4 Industrial platform tile: e.g.64x64 opaque seamless metal/cyan-edge pieces; repeat within existing solid rectangles, never modify hitboxes to suit artwork.
+5 Relay: transparent96x160 artwork, stable base/energy column, preserve80x120 activation; visual activated variant without changing objective geometry.
+Integrate background/platforms first for composition, then character/drone/relay with collision overlays; HUD embellishments optional afterward. Final assets require their actual generation/iteration log and do not exist yet. Procedural placeholders do not count as those five images.
+
+Expected files
+New World/LevelDefinition.cs, BlackoutDistrict.cs, LevelSection.cs, LevelValidator.cs; checks-only DevelopmentLevelFixture and focused final-level validation/traversal/route checks; phase docs/asset inventory.
+Modify World/Level.cs, Core/Tuning.cs level defaults/data organization, Core/GameSession.cs level-specific threshold, UI/GameplayHud.cs level label, Game1.cs guidance/background drawing only as needed, test runner and affected old layout-specific tests, README.md and AGENTS.md.
+Keep Entities/Player.cs, PatrolDrone.cs, GoalRelay contact/activation behaviour, collision/contact/path algorithms, Camera2D.cs and SpeedTrail simulation unchanged unless a reproduced issue requires a new proposal.
+No new package, external level editor, generated final artwork, source commit, staging, remote, push or history rewrite.
+
+Risks and approval boundary
+This is a proposed layout. Actual mandatory transitions, enemy timing, camera anticipation and120–180s novice pacing are not yet certified. Narrower receivers versus the measurement fixtures and multiple supported rates need specific verification. The existing approximate movement-path contact is inherited, not upgraded in this phase.
+If the proposed layout needs meaningful geometry adjustment during testing, document the genuine failure and correction within approved conservative design scope; obtain a new proposal before changing mechanics or substantially expanding architecture.
+The original request explicitly says: 'Wait for approval before modifying production level data.' Repository remains unchanged. Await approval for the scope and geometry above.

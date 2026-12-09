@@ -98,3 +98,19 @@ Phase 01 establishes the window, controls, gravity, placeholders, and basic grou
 - Test the actual session coordinator, not a duplicate reset/update driver.
 - Preserve existing agent mutation evidence; restore any new deliberate restart mutation exactly before review/commit.
 - Keep procedural UI/font/relay placeholders explicit. Never claim unobserved graphical acceptance.
+
+## Final level design rules
+
+- Design mandatory traversal around measured production movement tuning, including real dash timing, approaches and braking room.
+- Preserve an achievable route; never introduce impossible jumps or unavoidable enemy encounters.
+- Keep Blackout District's single authored geometry in its level definition; do not introduce a loader/navigation framework without need.
+- Preserve world-space collision and keep decorative scenery out of solid geometry.
+- Preserve the existing camera, reflex-agent classification, victory, defeat and authoritative restart.
+- Validate dimensions, platform geometry, supported clear spawn, complete patrol ranges and supported relay; review intentional intersections.
+- Structural validation alone is not reachability proof. Exercise real production traversal and keep meaningful regression assertions.
+- Keep historical technical geometry explicit in the checks fixture rather than silently testing a different default level.
+- Record genuine failed attempts and corrections; never fabricate human playtime, feedback, graphical verification or AI mistakes.
+- Distinguish target duration from measured human time and prescribed simulated route time.
+- Keep chronological original prompts, approvals, reports and existing mutation evidence. Preserve artwork/coding prompt traceability.
+- Do not mark unexecuted manual checks passed; review remaining gameplay acceptance before committing.
+- Preserve collision and activation bounds when later artwork replaces procedural placeholders.

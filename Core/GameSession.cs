@@ -46,7 +46,7 @@ public sealed class GameSession
         Player.Update(seconds, keyboard, Level.Platforms, Level.Width, Level.SpawnPosition);
         Level.UpdateDrones(seconds);
         Contacts.Update(seconds, Player, Level.Drones);
-        bool fallen = Player.Position.Y > Tuning.DefeatThresholdY;
+        bool fallen = Player.Position.Y > Level.DefeatThresholdY;
         bool goalContact = Relay.HasContact(Player.ContactPath, new Vector2(Player.Width, Player.Height), seconds);
         // Present the resolved final update once, then freeze this view and all effects.
         Camera.Update(seconds, Player.Center, Player.Velocity.X, new Vector2(Player.Width, Player.Height));

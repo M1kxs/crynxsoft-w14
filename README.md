@@ -6,7 +6,7 @@ An energy-grid failure threatens a futuristic metropolis. Cross the damaged indu
 
 ## Development environment and commands
 
-Existing flat solution: `Crynxsoft_Solution.slnx`; game: `Crynxsoft.csproj`; target `net11.0`; existing package `MonoGame.Framework.DesktopGL 3.8.6.1`. Validation uses SDK **11.0.100** on Windows. No Phase 07 package, external font, content builder or asset dependency was added.
+Existing flat solution: `Crynxsoft_Solution.slnx`; game: `Crynxsoft.csproj`; target `net11.0`; existing package `MonoGame.Framework.DesktopGL 3.8.6.1`. Validation uses SDK **11.0.100** on Windows. No Phase 08 package, external font, content builder or asset dependency was added.
 
 ```powershell
 $crynxsoftDotnet = 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe'
@@ -15,7 +15,7 @@ Set-Location 'C:\Users\migue\RiderProjects\Crynxsoft_Solution'
 & $crynxsoftDotnet build .\Crynxsoft_Solution.slnx --no-restore
 & $crynxsoftDotnet run --project .\Crynxsoft.csproj --no-build
 & $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj
-& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --session-only
+& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --blackout-only
 ```
 
 With .NET 11 installed globally, use `dotnet` instead of the local executable. In Rider, open the existing solution and select that executable under Settings > Build, Execution, Deployment > Toolset and Build. The separate framework-free checks executable is not in the solution; run it explicitly rather than treating a solution build or `dotnet test` as gameplay-test execution.
@@ -52,22 +52,34 @@ The completed active update advances the double-precision elapsed accumulator, u
 
 The former player auto-recovery block was extracted into explicit `Player.Reset`. Falling never teleports automatically. `WasResetThisUpdate` is an explicit reset signal for component/effect checks. The old `Player.Update` spawn parameter and `FallingRecoveryY` tuning alias remain for existing fixture compatibility; they do not enable automatic recovery.
 
-## Objective and defeat geometry
+## Blackout District: final level and objective
 
-The unchanged development world is **7680×1440**, with 27 static solids, viewport 1280×720 and spawn **(120,1056)**. Sections A–F cover acceleration, precision, momentum gaps, dash/obstacle testing, ascent and descent. Ground gaps are 100, 240 and 360px. Ascending steps rise 80–88px and the thin 8px wall is jumpable.
+**Level 01 — Blackout District** is the default continuous world: **21000×1800px**, viewport1280×720, spawn **(120,1056)**, **27 solids and seven drones**. The old technical configuration is frozen under `checks/Fixtures/DevelopmentLevelFixture.cs` and is not selectable in the game. `World/BlackoutDistrict.cs` is the authoritative authored layout; `Level` validates and instantiates it once.
+
+| Section | World X [start,end) | Intended difficulty | Gameplay |
+| --- | --- | --- | --- |
+| Emergency Departure | 0..2400 | 1/5 | Acceleration,64px hurdle, forgiving140/160px gaps, dash practice space |
+| Industrial Rooftops | 2400..6000 | 2/5 | 80px rises, precision landings, first patrol |
+| Collapsed Infrastructure | 6000..10400 | 3/5 | 300px running gap,560px dash crossing, timed patrol |
+| Restricted Security Sector | 10400..14800 | 4/5 | Three patrols combined with elevated transfers |
+| Energy Relay Approach | 14800..19400 | 5/5 | Second560px dash gap, later patrols and elevated challenge |
+| Emergency Relay Station | 19400..21000 | 1/5 | Safe connected floor and relay resolution |
+
+Gap receivers are visible in the tested camera approaches. World-space section signs announce patrols and movement; cyan takeoff signs explain RUN - JUMP - THEN SHIFT. Dim industrial silhouettes are decorative, never collision geometry. Movement values remain unchanged; geometry follows real controller measurements. Descending short platforms reward braking rather than holding full speed.
 
 | Relay setting | Value |
 | --- | --- |
-| Body | (7424,960), 96×160 |
-| Activation region | (7432,980), 80×120 |
+| Body | (20744,960),96×160 |
+| Activation region | (20752,980),80×120 |
 | Right world-edge margin | 160px |
-| Support | Existing final ground, (6800,1120,880,80) |
-| Falling defeat | Player **top edge >1568**, strictly |
+| Support | P27,(19840,1120,1160,80) |
+| Falling defeat | Player **top edge >1928**, strictly |
 
-The 128px defeat margin preserves the previous threshold below world bottom1440. Viewport visibility never determines defeat. The relay is non-solid, clear of the final raised step and outside drone patrols. Activation requires positive-area overlap with its activation region or a crossing along the resolved contact path; exact edge/corner touch and decorative graphics are not activation. One activation wins an attempt.
+The128px defeat margin is derived from each level's height; the old fixture remains1568. Viewport visibility never determines defeat. The relay is non-solid and outside patrols. Activation requires positive-area overlap or a crossing along the resolved production contact path; exact edge/corner touch and decorative graphics are not activation. One activation wins an attempt.
 
-Relay queries reuse `DroneContactSystem.HasContact` against a stationary path, not a second high-speed contact algorithm. A real dash crossing with separated endpoints activates; a dash clipped by a solid wall cannot activate the relay behind it under the tested fixture.
+Relay queries reuse `DroneContactSystem.HasContact` against a stationary path. A dash crossing with separated endpoints activates; a dash clipped by a solid wall cannot activate the relay behind it under the tested fixture.
 
+The target new-player successful-run duration is **120–180seconds, not yet human verified**. Two prescribed actual-session input drivers reach Victory at **67.400s and77.650s of simulated gameplay**. They know the route and choose patrol windows; these results establish viable routes, not novice duration or user feedback. No countdown, forced waiting or slow-play penalty was introduced.
 ## Preserved movement, collision and camera
 
 | Movement setting | Value |
@@ -94,14 +106,17 @@ Percepts are remaining patrol distance, nearest blocking solid and connected cop
 
 Limits constrain the drone's **left edge**. Width/height48×40px, speed150px/s, obstacle clearance12px, edge lookahead10px, support depth4px and tolerance0.1px remain unchanged. Connected coplanar platforms allow seams; disconnected or distant lower platforms do not provide support across gaps. Unused movement time at the first limit is discarded, so reversal phase can vary by timestep.
 
-| Drone | Spawn | Direction | Left-edge range |
-| --- | --- | --- | --- |
-| A | (2050,1080) | Right | 1980..2240 |
-| B | (3760,1080) | Left | 3600..4000 |
-| C | (5900,832) | Right | 5840..5972 |
+| Drone | Spawn | Direction | Left-edge range | Support |
+| --- | --- | --- | --- | --- |
+| D1 | (4790,920) | Right | 4720..4860 | P08 |
+| D2 | (8960,1080) | Left | 8860..9040 | P13 |
+| D3 | (10840,1080) | Right | 10720..10920 | P16 |
+| D4 | (11800,1000) | Left | 11700..11940 | P17 |
+| D5 | (13960,1000) | Right | 13880..14080 | P19 |
+| D6 | (16640,1080) | Left | 16580..16780 | P22 |
+| D7 | (18360,920) | Right | 18300..18440 | P24 |
 
-C's effective turning positions reserve10px inside the platform edges. Off-screen drones update during Playing; camera position never enters decisions. F5 only draws bounds, ranges, local probes and direction.
-
+Off-screen drones update during Playing; camera position never enters decisions. F5 draws bounds, ranges, local probes and direction. Safe landing/observation areas precede the patrols, and real full-session routes clear all seven with enemy-contact defeat enabled.
 Phase06's fixed16-point `MotionPath` records dash/braking portions, resolved clips/holds, vertical stops and drone travel/holds. Contact merges both paths' time boundaries, then sweeps shared linear intervals using float gameplay dimensions. Trails and decorative graphics do not count; dash gives no immunity. Per-drone Begin/Continuing/End state remains available; contact now causes formal defeat.
 
 **Remaining limit:** interpolation within accelerating portions and clipped arrival timing is approximate; vertical motion is overlaid on those times. This does not guarantee exact accelerated impact times, all corner/occlusion cases, arbitrary deltas or future speeds. Phase07 inherits that explicit contract for both relay and enemy contact.
@@ -118,22 +133,22 @@ Relay, text, HUD and results remain procedural placeholders and do not count tow
 
 ## Structure and verification
 
-Production additions: `Core/GameState.cs`, `DefeatReason.cs`, `GameSession.cs`, `Entities/GoalRelay.cs`, `UI/BitmapFont.cs`, `GameplayHud.cs`, `ResultScreen.cs`. Existing Player, PatrolDrone, CollisionSystem, MotionPath, DroneContactSystem, Camera2D, Level, Platform and SpeedTrail retain their focused responsibilities.
+`World/BlackoutDistrict` holds the single final layout; immutable `LevelDefinition` and lightweight `LevelSection` separate data from construction. `LevelValidator` checks bounds, dimensions, duplicates, clear supported spawn/relay, complete patrol ranges and metadata. Intersections produce review warnings. Structural validity is not a reachability proof. `GameSession` owns the unchanged live update/reset loop; only its fall threshold now comes from its actual level. There is no navigation framework or map loader.
 
-Baseline at **b421b8c (Phase06)**: clean tree; restore/build passed with zero warnings/errors;143 checks passed. Phase07 final: **161 passed,0 failed,0 filtered out**: prior143 cases (four auto-recovery fixtures intentionally adapted to explicit reset), plus18 session/relay/restart/integration cases. New checks run the actual GameSession gate rather than duplicating Game1 reset calls.
+Baseline **8699ae6 (Phase07)**: clean tree; restore/build passed,0 warnings/errors,161 checks passed. Phase08 final: **170 passed,0 failed,0 filtered**: prior161 cases against their explicit original development fixture plus9 Blackout groups. Final build passed with0 warnings/errors. Logs are in [Phase08 verification](docs/phase-08/verification/).
 
-A live-session route reaches the relay with contact defeat enabled, all three original drones active and no teleport/reset. It clears the gaps/wall, uses a running jump for the ground encounter and times the elevated ascent from a safe step. Earlier unsafe driver attempts genuinely lost to drones; logs preserve them. The final driver makes1792 update calls, including120 frozen terminal checks; this is a deterministic test result, not a measured novice playtime or Phase08's final2–3-minute level.
+Actual controller measurements at60Hz: full-running jump516px, standing jump with right input311.667px, rise112px; near-apex dash-assisted jump736.8px; acceleration108px in0.300s; release braking86.4px. All positive-gap final links land and stop at30/60/120Hz with±12px takeoff variation and±one-update dash variation; minimum remaining forward braking room67.60px. Short descending receivers use controlled360px/s approaches. The real camera sees receivers before those takeoffs, and far-coordinate collision/camera checks pass.
 
-The selected restart-position test passes at spawn(120,1056), fails when the authoritative reset alone is temporarily changed to X+1, then passes after exact byte restoration. Failure: **Restart must restore exact player spawn**. The full161 cases and final build pass afterward; restoration hashes and actual logs are archived.
+Two complete actual GameSession routes start from spawn and reach Victory on attempt1, with all seven drones active,27 jumps and two dashes. The live player is never teleported/reset and contact is never disabled. A bounded test-only rehearsal picks safe phases for prescribed patrol jumps using production component copies; the accepted keys are replayed into the live session. It is not production AI or a general solver. Simulated completion times67.400/77.650s are distinct from the unverified120–180s novice target. Original driver failures and corrections are archived honestly; approved geometry and gameplay tuning did not need alteration.
 
-Sentinel-01's existing production-speed mutation evidence from Phases05/06 is preserved unchanged; the original production cycle still passes. No deliberate mutation remains. Historical archives and commits are not rewritten.
+All original Phase05/06 agent speed-mutation evidence and Phase07 restart-mutation records remain unchanged. Current drone speed is150px/s and original full-cycle tests pass. No deliberate defect remains. No dependencies, graphics-resource churn or level/entity recreation during ordinary updates were introduced. No measured FPS is claimed.
 
-## Manual acceptance and remaining work
+## Manual acceptance and remaining artwork
 
-Actual Phase07 startup was observed with readable HUD, timer, attempt01, controls and dash status. Movement, trails and camera-relative scenery were observed during user activity. The game window was left under user control and later closed with exit0; this does not certify every key or encounter. Computer Use was subsequently stopped before the result-render fixture could be visually inspected; no result-screen visual pass is claimed.
+Phase08 native startup was observed with readable level line, objective, advancing timer, attempt01, controls, DASH READY and introductory hurdle/gap. Screenshot: [actual startup](docs/phase-08/verification/startup.png). The game closed with exit0 through the normal close control. Brief automated Space/R/Escape presses were inconclusive; they are not native input passes or confirmed application defects. Production input/outcome/reset checks pass independently.
 
-Remaining manual checks are recorded in the phase report: objective introduction, live relay/victory presentation, both defeat screens, terminal freezing, R from every state, held R/Space/Shift, immediate reset/camera/attempt behaviour, fixed HUD during scrolling, F3/F4/F5 and Escape in every state. Automated passes do not replace these observations.
+Human complete routes, first-time feedback/duration, all-section sign/HUD readability, introduction, native result screens, R from all states, held keys, F3/F4/F5 and Escape in all states remain to be verified. See the status table and procedure in [the Phase08 report](docs/phase-08/implementation-report.md). The implementation is ready for review; the phase is not yet fully human accepted. No human feedback or completion time is fabricated.
 
-The environment remains a temporary complete-loop development level. Phase08 final level design, Phase09 final artwork, animation/audio and other excluded features are not implemented. Contact approximation and axis-separated geometry limits remain. No performance benchmark is claimed.
+Existing axis-separated collision and approximate bounded16-point contact interpolation limits remain. Final art, animation and audio are excluded. Planned Phase09 assets: transparent original white/silver/cyan speedster (~48×80 artwork,32×64 hitbox); transparent Sentinel (~64×56 artwork,48×40 body); repeatable2048×1024 blackout city backdrop;64×64 industrial tile; transparent96×160 relay with80×120 activation. None was generated in Phase08. All current graphics/font/UI are explicit procedural placeholders. Integrate artwork after gameplay review while preserving collision/activation bounds.
 
-Records: Phase01 fb7ce5f; Phase02 9a4c606; Phase03 f68116c; Phase04 abacf55; Phase05 48171e6; Phase06 b421b8c. User confirmed Phase06 complete. Earlier reports retain historical pre-commit/manual-status wording. Phase07 original prompt, approved scope, report and verification are in `docs/phase-07/`; chronological record: `docs/prompts/007-phase-07.md`. Phase07 remains uncommitted for review; no remote or push was created.
+Records: Phase01 fb7ce5f; Phase02 9a4c606; Phase03 f68116c; Phase04 abacf55; Phase05 48171e6; Phase06 b421b8c; Phase07 **8699ae6**. Phase08 remains uncommitted for review. Original prompt, approved geometry, implementation report and genuine logs are in `docs/phase-08/`; chronological record: `docs/prompts/008-phase-08.md`; level-design copy: `Documentation/Phase08_Level_Design.md`. Prior records and commits are preserved. No staging, remote or push was performed.

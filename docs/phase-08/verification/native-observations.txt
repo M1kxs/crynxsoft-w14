@@ -1,0 +1,7 @@
+9 December2026, Europe/Lisbon. Actual final Crynxsoft DLL launched with local.NET11 SDK.
+Passed: native startup, readable added level line/objective/controls/dash status, initial solid/background contrast, advancing timer, normal close with exit0.
+Screenshot startup.png is actual game capture, not a conceptual preview.
+Partial: introductory readability observed only from spawn, not through all six sections.
+Inconclusive: short injected Space and R (including focus/retry) showed no observable response. Escape and Alt+F4 did not visibly close the game. Closing the observed title-bar close control ended the process with exit0. No claim that Escape passed, no confirmed diagnosis of key-sampling or application failure.
+Not executed: human completion, native full traversal, native contact/falling/relay result display, successful native R test, held controls, all debug keys and first-time duration/feedback. Production automated tests are separate.
+Do not interpret the time spent stationary during screenshots as a traversal duration. It is not a human gameplay timing result.

@@ -1,0 +1,783 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index a2102ef..cd68bf2 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -98,3 +98,19 @@ Phase 01 establishes the window, controls, gravity, placeholders, and basic grou
+ - Test the actual session coordinator, not a duplicate reset/update driver.
+ - Preserve existing agent mutation evidence; restore any new deliberate restart mutation exactly before review/commit.
+ - Keep procedural UI/font/relay placeholders explicit. Never claim unobserved graphical acceptance.
++
++## Final level design rules
++
++- Design mandatory traversal around measured production movement tuning, including real dash timing, approaches and braking room.
++- Preserve an achievable route; never introduce impossible jumps or unavoidable enemy encounters.
++- Keep Blackout District's single authored geometry in its level definition; do not introduce a loader/navigation framework without need.
++- Preserve world-space collision and keep decorative scenery out of solid geometry.
++- Preserve the existing camera, reflex-agent classification, victory, defeat and authoritative restart.
++- Validate dimensions, platform geometry, supported clear spawn, complete patrol ranges and supported relay; review intentional intersections.
++- Structural validation alone is not reachability proof. Exercise real production traversal and keep meaningful regression assertions.
++- Keep historical technical geometry explicit in the checks fixture rather than silently testing a different default level.
++- Record genuine failed attempts and corrections; never fabricate human playtime, feedback, graphical verification or AI mistakes.
++- Distinguish target duration from measured human time and prescribed simulated route time.
++- Keep chronological original prompts, approvals, reports and existing mutation evidence. Preserve artwork/coding prompt traceability.
++- Do not mark unexecuted manual checks passed; review remaining gameplay acceptance before committing.
++- Preserve collision and activation bounds when later artwork replaces procedural placeholders.
+diff --git a/Core/GameSession.cs b/Core/GameSession.cs
+index de3732a..5415ebd 100644
+--- a/Core/GameSession.cs
++++ b/Core/GameSession.cs
+@@ -46,7 +46,7 @@ public sealed class GameSession
+         Player.Update(seconds, keyboard, Level.Platforms, Level.Width, Level.SpawnPosition);
+         Level.UpdateDrones(seconds);
+         Contacts.Update(seconds, Player, Level.Drones);
+-        bool fallen = Player.Position.Y > Tuning.DefeatThresholdY;
++        bool fallen = Player.Position.Y > Level.DefeatThresholdY;
+         bool goalContact = Relay.HasContact(Player.ContactPath, new Vector2(Player.Width, Player.Height), seconds);
+         // Present the resolved final update once, then freeze this view and all effects.
+         Camera.Update(seconds, Player.Center, Player.Velocity.X, new Vector2(Player.Width, Player.Height));
+diff --git a/Core/Tuning.cs b/Core/Tuning.cs
+index 86250c1..0d5740e 100644
+--- a/Core/Tuning.cs
++++ b/Core/Tuning.cs
+@@ -41,8 +41,8 @@ public static class Tuning
+     public const int GroundHeight = 80;
+     public const int GroundTop = 1120;
+     public const float PlayerSpawnY = GroundTop - PlayerHeight;
+-    public const int WorldWidth = 7680;
+-    public const int WorldHeight = 1440;
++    public const int WorldWidth = 21000;
++    public const int WorldHeight = 1800;
+     public const float DefeatThresholdMargin = PlayerHeight * 2;
+     public const float DefeatThresholdY = WorldHeight + DefeatThresholdMargin;
+     // Historical fixture coordinate retained; crossing it no longer respawns the player.
+@@ -66,10 +66,10 @@ public static class Tuning
+     public const int UiMediumScale = 3;
+     public const int UiLargeScale = 4;
+     public const int UiTimeScale = 5;
+-    public static readonly Rectangle ObjectivePanel = new(HudMargin, HudMargin, 480, 104);
++    public static readonly Rectangle ObjectivePanel = new(HudMargin, HudMargin, 480, 132);
+     public static readonly Rectangle TimerPanel = new(WindowWidth - HudMargin - 220, HudMargin, 220, 104);
+     public static readonly Rectangle ControlsPanel = new(HudMargin, WindowHeight - HudMargin - 36, WindowWidth - HudMargin * 2, 36);
+-    public static readonly Rectangle HintPanel = new(360, 144, 560, 72);
++    public static readonly Rectangle HintPanel = new(360, 176, 560, 72);
+     public static readonly Rectangle ResultPanel = new(260, 160, 760, 400);
+     public const float CollisionContactTolerance = 0.001f;
+     public const int SurfaceAccentHeight = 2;
+@@ -113,50 +113,4 @@ public static class Tuning
+     public static readonly Color DroneDebugBoundsColor = Color.Red;
+     public static readonly Rectangle DroneContactIndicator = new(WindowWidth - 116, 16, 100, 8);
+ 
+-    // Positions/ranges are level data. Every tuple produces an independent drone instance.
+-    public static IReadOnlyList<(Vector2 Position, int Direction, float MinX, float MaxX)> DroneSpawns { get; }
+-        = Array.AsReadOnly(new[]
+-        {
+-            (new Vector2(2050, GroundTop - DroneHeight), 1, 1980f, 2240f),
+-            (new Vector2(3760, GroundTop - DroneHeight), -1, 3600f, 4000f),
+-            (new Vector2(5900, 872 - DroneHeight), 1, 5840f, 5972f)
+-        });
+-
+-    // Explicit, hand-authored development layout. Camera movement never changes this data.
+-    public static IReadOnlyList<Rectangle> LevelGeometry { get; } = Array.AsReadOnly(new[]
+-    {
+-        // A: acceleration corridor and optional steps.
+-        new Rectangle(0, GroundTop, 1200, GroundHeight),
+-        new Rectangle(600, 1032, 180, 24),
+-        new Rectangle(840, 952, 180, 24),
+-        // B: precision platforms and a moderate ground gap.
+-        new Rectangle(1200, GroundTop, 460, GroundHeight),
+-        new Rectangle(1760, GroundTop, 840, GroundHeight),
+-        new Rectangle(1260, 1032, 180, 24),
+-        new Rectangle(1480, 952, 180, 24),
+-        new Rectangle(1700, 872, 180, 24),
+-        new Rectangle(1920, 872, 180, 24),
+-        new Rectangle(2300, 1032, 180, 24),
+-        // C: long approaches around a 240px gap.
+-        new Rectangle(2600, GroundTop, 600, GroundHeight),
+-        new Rectangle(3440, GroundTop, 660, GroundHeight),
+-        // D: 360px dash gap and a thin, jumpable solid obstacle.
+-        new Rectangle(4100, GroundTop, 520, GroundHeight),
+-        new Rectangle(4980, GroundTop, 420, GroundHeight),
+-        new Rectangle(5200, 1024, 8, 96),
+-        // E: ground fallback plus a reachable ascending route.
+-        new Rectangle(5400, GroundTop, 1400, GroundHeight),
+-        new Rectangle(5480, 1032, 180, 24),
+-        new Rectangle(5660, 952, 180, 24),
+-        new Rectangle(5840, 872, 180, 24),
+-        new Rectangle(6020, 792, 180, 24),
+-        new Rectangle(6200, 712, 180, 24),
+-        new Rectangle(6380, 632, 180, 24),
+-        new Rectangle(6560, 552, 180, 24),
+-        // F: safe descending steps and boundary stopping area.
+-        new Rectangle(6800, GroundTop, 880, GroundHeight),
+-        new Rectangle(6800, 712, 180, 24),
+-        new Rectangle(7020, 872, 180, 24),
+-        new Rectangle(7240, 1032, 180, 24)
+-    });
+ }
+diff --git a/README.md b/README.md
+index de91cad..599fb36 100644
+--- a/README.md
++++ b/README.md
+@@ -6,7 +6,7 @@ An energy-grid failure threatens a futuristic metropolis. Cross the damaged indu
+ 
+ ## Development environment and commands
+ 
+-Existing flat solution: `Crynxsoft_Solution.slnx`; game: `Crynxsoft.csproj`; target `net11.0`; existing package `MonoGame.Framework.DesktopGL 3.8.6.1`. Validation uses SDK **11.0.100** on Windows. No Phase 07 package, external font, content builder or asset dependency was added.
++Existing flat solution: `Crynxsoft_Solution.slnx`; game: `Crynxsoft.csproj`; target `net11.0`; existing package `MonoGame.Framework.DesktopGL 3.8.6.1`. Validation uses SDK **11.0.100** on Windows. No Phase 08 package, external font, content builder or asset dependency was added.
+ 
+ ```powershell
+ $crynxsoftDotnet = 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe'
+@@ -15,7 +15,7 @@ Set-Location 'C:\Users\migue\RiderProjects\Crynxsoft_Solution'
+ & $crynxsoftDotnet build .\Crynxsoft_Solution.slnx --no-restore
+ & $crynxsoftDotnet run --project .\Crynxsoft.csproj --no-build
+ & $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj
+-& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --session-only
++& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --blackout-only
+ ```
+ 
+ With .NET 11 installed globally, use `dotnet` instead of the local executable. In Rider, open the existing solution and select that executable under Settings > Build, Execution, Deployment > Toolset and Build. The separate framework-free checks executable is not in the solution; run it explicitly rather than treating a solution build or `dotnet test` as gameplay-test execution.
+@@ -52,22 +52,34 @@ The completed active update advances the double-precision elapsed accumulator, u
+ 
+ The former player auto-recovery block was extracted into explicit `Player.Reset`. Falling never teleports automatically. `WasResetThisUpdate` is an explicit reset signal for component/effect checks. The old `Player.Update` spawn parameter and `FallingRecoveryY` tuning alias remain for existing fixture compatibility; they do not enable automatic recovery.
+ 
+-## Objective and defeat geometry
++## Blackout District: final level and objective
+ 
+-The unchanged development world is **7680×1440**, with 27 static solids, viewport 1280×720 and spawn **(120,1056)**. Sections A–F cover acceleration, precision, momentum gaps, dash/obstacle testing, ascent and descent. Ground gaps are 100, 240 and 360px. Ascending steps rise 80–88px and the thin 8px wall is jumpable.
++**Level 01 — Blackout District** is the default continuous world: **21000×1800px**, viewport1280×720, spawn **(120,1056)**, **27 solids and seven drones**. The old technical configuration is frozen under `checks/Fixtures/DevelopmentLevelFixture.cs` and is not selectable in the game. `World/BlackoutDistrict.cs` is the authoritative authored layout; `Level` validates and instantiates it once.
++
++| Section | World X [start,end) | Intended difficulty | Gameplay |
++| --- | --- | --- | --- |
++| Emergency Departure | 0..2400 | 1/5 | Acceleration,64px hurdle, forgiving140/160px gaps, dash practice space |
++| Industrial Rooftops | 2400..6000 | 2/5 | 80px rises, precision landings, first patrol |
++| Collapsed Infrastructure | 6000..10400 | 3/5 | 300px running gap,560px dash crossing, timed patrol |
++| Restricted Security Sector | 10400..14800 | 4/5 | Three patrols combined with elevated transfers |
++| Energy Relay Approach | 14800..19400 | 5/5 | Second560px dash gap, later patrols and elevated challenge |
++| Emergency Relay Station | 19400..21000 | 1/5 | Safe connected floor and relay resolution |
++
++Gap receivers are visible in the tested camera approaches. World-space section signs announce patrols and movement; cyan takeoff signs explain RUN - JUMP - THEN SHIFT. Dim industrial silhouettes are decorative, never collision geometry. Movement values remain unchanged; geometry follows real controller measurements. Descending short platforms reward braking rather than holding full speed.
+ 
+ | Relay setting | Value |
+ | --- | --- |
+-| Body | (7424,960), 96×160 |
+-| Activation region | (7432,980), 80×120 |
++| Body | (20744,960),96×160 |
++| Activation region | (20752,980),80×120 |
+ | Right world-edge margin | 160px |
+-| Support | Existing final ground, (6800,1120,880,80) |
+-| Falling defeat | Player **top edge >1568**, strictly |
++| Support | P27,(19840,1120,1160,80) |
++| Falling defeat | Player **top edge >1928**, strictly |
+ 
+-The 128px defeat margin preserves the previous threshold below world bottom1440. Viewport visibility never determines defeat. The relay is non-solid, clear of the final raised step and outside drone patrols. Activation requires positive-area overlap with its activation region or a crossing along the resolved contact path; exact edge/corner touch and decorative graphics are not activation. One activation wins an attempt.
++The128px defeat margin is derived from each level's height; the old fixture remains1568. Viewport visibility never determines defeat. The relay is non-solid and outside patrols. Activation requires positive-area overlap or a crossing along the resolved production contact path; exact edge/corner touch and decorative graphics are not activation. One activation wins an attempt.
+ 
+-Relay queries reuse `DroneContactSystem.HasContact` against a stationary path, not a second high-speed contact algorithm. A real dash crossing with separated endpoints activates; a dash clipped by a solid wall cannot activate the relay behind it under the tested fixture.
++Relay queries reuse `DroneContactSystem.HasContact` against a stationary path. A dash crossing with separated endpoints activates; a dash clipped by a solid wall cannot activate the relay behind it under the tested fixture.
+ 
++The target new-player successful-run duration is **120–180seconds, not yet human verified**. Two prescribed actual-session input drivers reach Victory at **67.400s and77.650s of simulated gameplay**. They know the route and choose patrol windows; these results establish viable routes, not novice duration or user feedback. No countdown, forced waiting or slow-play penalty was introduced.
+ ## Preserved movement, collision and camera
+ 
+ | Movement setting | Value |
+@@ -94,14 +106,17 @@ Percepts are remaining patrol distance, nearest blocking solid and connected cop
+ 
+ Limits constrain the drone's **left edge**. Width/height48×40px, speed150px/s, obstacle clearance12px, edge lookahead10px, support depth4px and tolerance0.1px remain unchanged. Connected coplanar platforms allow seams; disconnected or distant lower platforms do not provide support across gaps. Unused movement time at the first limit is discarded, so reversal phase can vary by timestep.
+ 
+-| Drone | Spawn | Direction | Left-edge range |
+-| --- | --- | --- | --- |
+-| A | (2050,1080) | Right | 1980..2240 |
+-| B | (3760,1080) | Left | 3600..4000 |
+-| C | (5900,832) | Right | 5840..5972 |
+-
+-C's effective turning positions reserve10px inside the platform edges. Off-screen drones update during Playing; camera position never enters decisions. F5 only draws bounds, ranges, local probes and direction.
+-
++| Drone | Spawn | Direction | Left-edge range | Support |
++| --- | --- | --- | --- | --- |
++| D1 | (4790,920) | Right | 4720..4860 | P08 |
++| D2 | (8960,1080) | Left | 8860..9040 | P13 |
++| D3 | (10840,1080) | Right | 10720..10920 | P16 |
++| D4 | (11800,1000) | Left | 11700..11940 | P17 |
++| D5 | (13960,1000) | Right | 13880..14080 | P19 |
++| D6 | (16640,1080) | Left | 16580..16780 | P22 |
++| D7 | (18360,920) | Right | 18300..18440 | P24 |
++
++Off-screen drones update during Playing; camera position never enters decisions. F5 draws bounds, ranges, local probes and direction. Safe landing/observation areas precede the patrols, and real full-session routes clear all seven with enemy-contact defeat enabled.
+ Phase06's fixed16-point `MotionPath` records dash/braking portions, resolved clips/holds, vertical stops and drone travel/holds. Contact merges both paths' time boundaries, then sweeps shared linear intervals using float gameplay dimensions. Trails and decorative graphics do not count; dash gives no immunity. Per-drone Begin/Continuing/End state remains available; contact now causes formal defeat.
+ 
+ **Remaining limit:** interpolation within accelerating portions and clipped arrival timing is approximate; vertical motion is overlaid on those times. This does not guarantee exact accelerated impact times, all corner/occlusion cases, arbitrary deltas or future speeds. Phase07 inherits that explicit contract for both relay and enemy contact.
+@@ -118,22 +133,22 @@ Relay, text, HUD and results remain procedural placeholders and do not count tow
+ 
+ ## Structure and verification
+ 
+-Production additions: `Core/GameState.cs`, `DefeatReason.cs`, `GameSession.cs`, `Entities/GoalRelay.cs`, `UI/BitmapFont.cs`, `GameplayHud.cs`, `ResultScreen.cs`. Existing Player, PatrolDrone, CollisionSystem, MotionPath, DroneContactSystem, Camera2D, Level, Platform and SpeedTrail retain their focused responsibilities.
++`World/BlackoutDistrict` holds the single final layout; immutable `LevelDefinition` and lightweight `LevelSection` separate data from construction. `LevelValidator` checks bounds, dimensions, duplicates, clear supported spawn/relay, complete patrol ranges and metadata. Intersections produce review warnings. Structural validity is not a reachability proof. `GameSession` owns the unchanged live update/reset loop; only its fall threshold now comes from its actual level. There is no navigation framework or map loader.
+ 
+-Baseline at **b421b8c (Phase06)**: clean tree; restore/build passed with zero warnings/errors;143 checks passed. Phase07 final: **161 passed,0 failed,0 filtered out**: prior143 cases (four auto-recovery fixtures intentionally adapted to explicit reset), plus18 session/relay/restart/integration cases. New checks run the actual GameSession gate rather than duplicating Game1 reset calls.
++Baseline **8699ae6 (Phase07)**: clean tree; restore/build passed,0 warnings/errors,161 checks passed. Phase08 final: **170 passed,0 failed,0 filtered**: prior161 cases against their explicit original development fixture plus9 Blackout groups. Final build passed with0 warnings/errors. Logs are in [Phase08 verification](docs/phase-08/verification/).
+ 
+-A live-session route reaches the relay with contact defeat enabled, all three original drones active and no teleport/reset. It clears the gaps/wall, uses a running jump for the ground encounter and times the elevated ascent from a safe step. Earlier unsafe driver attempts genuinely lost to drones; logs preserve them. The final driver makes1792 update calls, including120 frozen terminal checks; this is a deterministic test result, not a measured novice playtime or Phase08's final2–3-minute level.
++Actual controller measurements at60Hz: full-running jump516px, standing jump with right input311.667px, rise112px; near-apex dash-assisted jump736.8px; acceleration108px in0.300s; release braking86.4px. All positive-gap final links land and stop at30/60/120Hz with±12px takeoff variation and±one-update dash variation; minimum remaining forward braking room67.60px. Short descending receivers use controlled360px/s approaches. The real camera sees receivers before those takeoffs, and far-coordinate collision/camera checks pass.
+ 
+-The selected restart-position test passes at spawn(120,1056), fails when the authoritative reset alone is temporarily changed to X+1, then passes after exact byte restoration. Failure: **Restart must restore exact player spawn**. The full161 cases and final build pass afterward; restoration hashes and actual logs are archived.
++Two complete actual GameSession routes start from spawn and reach Victory on attempt1, with all seven drones active,27 jumps and two dashes. The live player is never teleported/reset and contact is never disabled. A bounded test-only rehearsal picks safe phases for prescribed patrol jumps using production component copies; the accepted keys are replayed into the live session. It is not production AI or a general solver. Simulated completion times67.400/77.650s are distinct from the unverified120–180s novice target. Original driver failures and corrections are archived honestly; approved geometry and gameplay tuning did not need alteration.
+ 
+-Sentinel-01's existing production-speed mutation evidence from Phases05/06 is preserved unchanged; the original production cycle still passes. No deliberate mutation remains. Historical archives and commits are not rewritten.
++All original Phase05/06 agent speed-mutation evidence and Phase07 restart-mutation records remain unchanged. Current drone speed is150px/s and original full-cycle tests pass. No deliberate defect remains. No dependencies, graphics-resource churn or level/entity recreation during ordinary updates were introduced. No measured FPS is claimed.
+ 
+-## Manual acceptance and remaining work
++## Manual acceptance and remaining artwork
+ 
+-Actual Phase07 startup was observed with readable HUD, timer, attempt01, controls and dash status. Movement, trails and camera-relative scenery were observed during user activity. The game window was left under user control and later closed with exit0; this does not certify every key or encounter. Computer Use was subsequently stopped before the result-render fixture could be visually inspected; no result-screen visual pass is claimed.
++Phase08 native startup was observed with readable level line, objective, advancing timer, attempt01, controls, DASH READY and introductory hurdle/gap. Screenshot: [actual startup](docs/phase-08/verification/startup.png). The game closed with exit0 through the normal close control. Brief automated Space/R/Escape presses were inconclusive; they are not native input passes or confirmed application defects. Production input/outcome/reset checks pass independently.
+ 
+-Remaining manual checks are recorded in the phase report: objective introduction, live relay/victory presentation, both defeat screens, terminal freezing, R from every state, held R/Space/Shift, immediate reset/camera/attempt behaviour, fixed HUD during scrolling, F3/F4/F5 and Escape in every state. Automated passes do not replace these observations.
++Human complete routes, first-time feedback/duration, all-section sign/HUD readability, introduction, native result screens, R from all states, held keys, F3/F4/F5 and Escape in all states remain to be verified. See the status table and procedure in [the Phase08 report](docs/phase-08/implementation-report.md). The implementation is ready for review; the phase is not yet fully human accepted. No human feedback or completion time is fabricated.
+ 
+-The environment remains a temporary complete-loop development level. Phase08 final level design, Phase09 final artwork, animation/audio and other excluded features are not implemented. Contact approximation and axis-separated geometry limits remain. No performance benchmark is claimed.
++Existing axis-separated collision and approximate bounded16-point contact interpolation limits remain. Final art, animation and audio are excluded. Planned Phase09 assets: transparent original white/silver/cyan speedster (~48×80 artwork,32×64 hitbox); transparent Sentinel (~64×56 artwork,48×40 body); repeatable2048×1024 blackout city backdrop;64×64 industrial tile; transparent96×160 relay with80×120 activation. None was generated in Phase08. All current graphics/font/UI are explicit procedural placeholders. Integrate artwork after gameplay review while preserving collision/activation bounds.
+ 
+-Records: Phase01 fb7ce5f; Phase02 9a4c606; Phase03 f68116c; Phase04 abacf55; Phase05 48171e6; Phase06 b421b8c. User confirmed Phase06 complete. Earlier reports retain historical pre-commit/manual-status wording. Phase07 original prompt, approved scope, report and verification are in `docs/phase-07/`; chronological record: `docs/prompts/007-phase-07.md`. Phase07 remains uncommitted for review; no remote or push was created.
++Records: Phase01 fb7ce5f; Phase02 9a4c606; Phase03 f68116c; Phase04 abacf55; Phase05 48171e6; Phase06 b421b8c; Phase07 **8699ae6**. Phase08 remains uncommitted for review. Original prompt, approved geometry, implementation report and genuine logs are in `docs/phase-08/`; chronological record: `docs/prompts/008-phase-08.md`; level-design copy: `Documentation/Phase08_Level_Design.md`. Prior records and commits are preserved. No staging, remote or push was performed.
+diff --git a/UI/GameplayHud.cs b/UI/GameplayHud.cs
+index 6ee4a6b..b1a1d06 100644
+--- a/UI/GameplayHud.cs
++++ b/UI/GameplayHud.cs
+@@ -27,8 +27,10 @@ public sealed class GameplayHud
+         batch.Draw(pixel, Tuning.ControlsPanel, Tuning.UiPanelColor * 0.94f);
+         int left = Tuning.HudMargin + 12, right = Tuning.TimerPanel.X + 12;
+         Text("CRYNXSOFT", left, 36, Color.White, Tuning.UiMediumScale);
+-        Text("OBJECTIVE", left, 70, Color.Cyan);
+-        Text("REACH THE EMERGENCY ENERGY RELAY.", left, 98, Tuning.UiMutedColor);
++        Text(session.Level.Definition.Name == "BLACKOUT DISTRICT" ? "LEVEL 01 - BLACKOUT DISTRICT" : "DEVELOPMENT FIXTURE",
++            left, 70, Tuning.UiMutedColor);
++        Text("OBJECTIVE", left, 98, Color.Cyan);
++        Text("REACH THE EMERGENCY ENERGY RELAY.", left, 126, Tuning.UiMutedColor);
+         Text("TIME", right, 36, Tuning.UiMutedColor);
+         Text(_time, right, 62, Color.White, Tuning.UiMediumScale);
+         Text(_attempt, right, 102, Tuning.UiMutedColor);
+@@ -41,8 +43,8 @@ public sealed class GameplayHud
+         if (session.ShowObjectiveHint)
+         {
+             batch.Draw(pixel, Tuning.HintPanel, Tuning.UiPanelColor * 0.94f);
+-            BitmapFont.Center(batch, pixel, "EMERGENCY PROTOCOL", Tuning.HintPanel.Center.X, 154, Color.Cyan, 2);
+-            BitmapFont.Center(batch, pixel, "AVOID SENTINELS. FALLING ENDS ATTEMPT.", Tuning.HintPanel.Center.X, 188, Color.White, 2);
++            BitmapFont.Center(batch, pixel, "EMERGENCY PROTOCOL", Tuning.HintPanel.Center.X, 186, Color.Cyan, 2);
++            BitmapFont.Center(batch, pixel, "AVOID SENTINELS. FALLING ENDS ATTEMPT.", Tuning.HintPanel.Center.X, 220, Color.White, 2);
+         }
+         void Text(string text, int x, int y, Color color, int scale = Tuning.UiSmallScale) =>
+             BitmapFont.Draw(batch, pixel, text, x, y, color, scale);
+diff --git a/World/Level.cs b/World/Level.cs
+index 88ea72b..16bad50 100644
+--- a/World/Level.cs
++++ b/World/Level.cs
+@@ -1,5 +1,6 @@
+ using Crynxsoft.Core;
+ using Crynxsoft.Entities;
++using Crynxsoft.UI;
+ using Microsoft.Xna.Framework;
+ using Microsoft.Xna.Framework.Graphics;
+ 
+@@ -7,61 +8,63 @@ namespace Crynxsoft.World;
+ 
+ public sealed class Level
+ {
++    private readonly (LevelSection Section, int Y)[] _sectionSigns;
++    private readonly Rectangle[] _dashTakeoffs;
++    public LevelDefinition Definition { get; }
+     public IReadOnlyList<Platform> Platforms { get; }
+     public IReadOnlyList<PatrolDrone> Drones { get; }
+     public GoalRelay Relay { get; }
+-    public Vector2 SpawnPosition { get; } = new(Tuning.PlayerSpawnX, Tuning.PlayerSpawnY);
+-    public int Width => Tuning.WorldWidth;
+-    public int Height => Tuning.WorldHeight;
++    public Vector2 SpawnPosition => Definition.Spawn;
++    public int Width => Definition.Width;
++    public int Height => Definition.Height;
++    public float DefeatThresholdY => Definition.DefeatThresholdY;
+     public Rectangle Bounds => new(0, 0, Width, Height);
+-
+-    public Level()
++    public Level(LevelDefinition? definition = null)
+     {
+-        var platforms = new Platform[Tuning.LevelGeometry.Count];
+-        for (int i = 0; i < platforms.Length; i++)
+-        {
+-            Rectangle bounds = Tuning.LevelGeometry[i];
+-            Color color = bounds.Y == Tuning.GroundTop ? Color.DarkSlateGray
+-                : bounds.Height == Tuning.ElevatedPlatformHeight ? Color.SlateGray : Color.SteelBlue;
+-            platforms[i] = new Platform(bounds, color);
+-        }
+-        Platforms = Array.AsReadOnly(platforms);
+-        var drones = new PatrolDrone[Tuning.DroneSpawns.Count];
+-        for (int i = 0; i < drones.Length; i++)
+-        {
+-            var spawn = Tuning.DroneSpawns[i];
+-            drones[i] = new PatrolDrone(spawn.Position, spawn.Direction, spawn.MinX, spawn.MaxX, Platforms, Width);
+-        }
+-        Drones = Array.AsReadOnly(drones);
+-        Relay = new GoalRelay(new Vector2(Width - Tuning.GoalRelayWorldEdgeMargin - Tuning.GoalRelayWidth,
+-            Tuning.GroundTop - Tuning.GoalRelayHeight));
+-        if (!Bounds.Contains(Relay.Bounds)
+-            || Physics.CollisionSystem.OverlapsSolid(new Vector2(Relay.Bounds.X, Relay.Bounds.Y),
+-                Relay.Bounds.Width, Relay.Bounds.Height, Platforms)
+-            || !Physics.CollisionSystem.TryGetSupportSpan(new Vector2(Relay.Bounds.X, Relay.Bounds.Y),
+-                Relay.Bounds.Width, Relay.Bounds.Height, Tuning.DroneSupportProbeDepth,
+-                Tuning.DroneBoundaryTolerance, Platforms, out _, out _, out _))
+-            throw new InvalidOperationException("Relay needs valid world bounds and complete solid support.");
++        Definition = definition ?? BlackoutDistrict.Definition;
++        LevelValidator.ValidateOrThrow(Definition);
++        _sectionSigns = Definition.Sections.Select(section => (section,
++            Definition.Platforms.First(p => p.Bounds.X >= section.MinX && p.Bounds.X < section.MaxX).Bounds.Top - 200)).ToArray();
++        _dashTakeoffs = Definition.Route.Where(link => link.Dash).Select(link => Definition.Platform(link.FromId)).ToArray();
++        Platforms = Array.AsReadOnly(Definition.Platforms.Select(p => new Platform(p.Bounds,
++            p.Bounds.Y == Tuning.GroundTop ? Color.DarkSlateGray : p.Bounds.Height <= 40 ? Color.SlateGray : Color.SteelBlue)).ToArray());
++        Drones = Array.AsReadOnly(Definition.Drones.Select(d =>
++            new PatrolDrone(d.Position, d.Direction, d.MinX, d.MaxX, Platforms, Width)).ToArray());
++        Relay = new GoalRelay(Definition.RelayPosition);
+     }
+-
+     public void UpdateDrones(float deltaSeconds)
+     {
+         for (int i = 0; i < Drones.Count; i++) Drones[i].Update(deltaSeconds, Platforms);
+     }
+-
+     public void ResetDrones()
+     {
+         for (int i = 0; i < Drones.Count; i++) Drones[i].Reset();
+     }
+-
+-    public void DrawDrones(SpriteBatch spriteBatch, Texture2D pixel)
++    public void DrawDrones(SpriteBatch batch, Texture2D pixel)
+     {
+-        for (int i = 0; i < Drones.Count; i++) Drones[i].Draw(spriteBatch, pixel);
++        for (int i = 0; i < Drones.Count; i++) Drones[i].Draw(batch, pixel);
+     }
+-
+-    public void Draw(SpriteBatch spriteBatch, Texture2D pixel)
++    public void Draw(SpriteBatch batch, Texture2D pixel)
+     {
+-        for (int i = 0; i < Platforms.Count; i++)
+-            Platforms[i].Draw(spriteBatch, pixel);
++        // Eighteen dim non-solid silhouettes; visual composition only.
++        foreach (var (section, _) in _sectionSigns)
++            for (int i = 0; i < 3; i++)
++            {
++                int x = section.MinX + 240 + i * (section.MaxX - section.MinX) / 3;
++                int height = 240 + i * 64;
++                batch.Draw(pixel, new Rectangle(x, Tuning.GroundTop - height, 180, height), new Color(13, 25, 42));
++                batch.Draw(pixel, new Rectangle(x + 16, Tuning.GroundTop - height + 24, 6, 40), new Color(19, 46, 61));
++            }
++        for (int i = 0; i < Platforms.Count; i++) Platforms[i].Draw(batch, pixel);
++        foreach (var (section, y) in _sectionSigns)
++        {
++            BitmapFont.Draw(batch, pixel, section.Name, section.MinX + 48, y, Tuning.UiMutedColor, 2);
++            BitmapFont.Draw(batch, pixel, section.Guidance, section.MinX + 48, y + 28, Color.Cyan, 2);
++            batch.Draw(pixel, new Rectangle(section.MinX + 48, y + 54, 72, 2), Color.Cyan);
++        }
++        foreach (Rectangle takeoff in _dashTakeoffs)
++        {
++            BitmapFont.Draw(batch, pixel, "RUN - JUMP - THEN SHIFT", takeoff.Right - 420, takeoff.Top - 112, Color.Cyan, 2);
++        }
+     }
+ }
+diff --git a/checks/CollisionChecks.cs b/checks/CollisionChecks.cs
+index dbe11ab..f6ccfc8 100644
+--- a/checks/CollisionChecks.cs
++++ b/checks/CollisionChecks.cs
+@@ -274,13 +274,13 @@ internal static class CollisionChecks
+ 
+     private static void Recovery()
+     {
+-        var level = new Level();
+-        var player = new Player(new Vector2(390, Tuning.FallingRecoveryY - 1), level.Platforms);
++        var level = DevelopmentLevelFixture.Create();
++        var player = new Player(new Vector2(390, DevelopmentLevelFixture.Definition.DefeatThresholdY - 1), level.Platforms);
+         player.Update(Step, new KeyboardState(Keys.D, Keys.Space), level.Platforms, level.Width, level.SpawnPosition);
+         // Falling no longer teleports; the production reset is explicit.
+-        for (int i = 0; i < 120 && player.Position.Y <= Tuning.DefeatThresholdY; i++)
++        for (int i = 0; i < 120 && player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY; i++)
+             player.Update(Step, new KeyboardState(Keys.D, Keys.Space), level.Platforms, level.Width, level.SpawnPosition);
+-        Require(player.Position.Y > Tuning.DefeatThresholdY && !player.WasResetThisUpdate, "Falling must not auto-respawn");
++        Require(player.Position.Y > DevelopmentLevelFixture.Definition.DefeatThresholdY && !player.WasResetThisUpdate, "Falling must not auto-respawn");
+         player.Reset(level.SpawnPosition, level.Platforms, new KeyboardState(Keys.Space));
+         Require(player.Position == level.SpawnPosition, "Explicit reset restores exact spawn");
+         Require(player.PreviousPosition == level.SpawnPosition, "Recovery must reset previous position");
+diff --git a/checks/DroneContactChecks.cs b/checks/DroneContactChecks.cs
+index 89186d8..e571db4 100644
+--- a/checks/DroneContactChecks.cs
++++ b/checks/DroneContactChecks.cs
+@@ -244,7 +244,7 @@ internal static class DroneContactChecks
+     }
+     private static void Recovery()
+     {
+-        var level = new Level(); var system = new DroneContactSystem(level.Drones.Count);
++        var level = DevelopmentLevelFixture.Create(); var system = new DroneContactSystem(level.Drones.Count);
+         PatrolDrone[] identities = level.Drones.ToArray();
+         level.UpdateDrones(1f);
+         Vector2 contact = level.Drones[0].Position;
+@@ -256,9 +256,9 @@ internal static class DroneContactChecks
+         running.Update(0.03f, new KeyboardState(Keys.LeftShift), level.Platforms, level.Width, level.SpawnPosition);
+         trail.Update(0.03f, running);
+         Require(trail.Count > 0, "Fixture needs previous speed effects");
+-        var p = new Player(new Vector2(6500, Tuning.FallingRecoveryY + 1), level.Platforms);
++        var p = new Player(new Vector2(6500, DevelopmentLevelFixture.Definition.DefeatThresholdY + 1), level.Platforms);
+         p.Update(Step, new KeyboardState(Keys.LeftShift), level.Platforms, level.Width, level.SpawnPosition);
+-        Require(p.Position.Y > Tuning.DefeatThresholdY, "Falling cannot auto-respawn");
++        Require(p.Position.Y > DevelopmentLevelFixture.Definition.DefeatThresholdY, "Falling cannot auto-respawn");
+         p.Reset(level.SpawnPosition, level.Platforms, new KeyboardState(Keys.LeftShift));
+         Require(p.WasResetThisUpdate, "Explicit reset must occur");
+         if (p.WasResetThisUpdate) { level.ResetDrones(); system.Reset(); camera.Reset(p.Center); }
+@@ -270,11 +270,11 @@ internal static class DroneContactChecks
+         Require(p.ContactPath.Count == 1 && p.ContactPath.PositionAt(0f) == level.SpawnPosition
+             && p.ContactPath.PositionAt(Step) == level.SpawnPosition, "Recovery clears the previous contact path");
+         for (int i = 0; i < 3; i++) Require(ReferenceEquals(identities[i], level.Drones[i])
+-            && level.Drones[i].Position == Tuning.DroneSpawns[i].Position, "Recovery preserves and resets original drones");
++            && level.Drones[i].Position == DevelopmentLevelFixture.Definition.Drones[i].Position, "Recovery preserves and resets original drones");
+     }
+     private static void ElevatedAvoidance()
+     {
+-        var level = new Level();
++        var level = DevelopmentLevelFixture.Create();
+         PatrolDrone drone = level.Drones[2];
+         // Fixture starts on the actual elevated support, beside (not inside) the drone.
+         var player = new Player(new Vector2(5850, 808), level.Platforms);
+@@ -287,7 +287,7 @@ internal static class DroneContactChecks
+                 : new KeyboardState(Keys.D), level.Platforms, level.Width, level.SpawnPosition);
+             drone.Update(Step, level.Platforms);
+             system.Update(Step, player, drones);
+-            Require(!system.HasContactThisUpdate && player.Position.Y <= Tuning.DefeatThresholdY,
++            Require(!system.HasContactThisUpdate && player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY,
+                 "Elevated jumping route must avoid contact and recovery");
+             if (frame > 0 && player.IsGrounded)
+             {
+@@ -306,7 +306,7 @@ internal static class DroneContactChecks
+         // Verify simple, real-controller avoidance for the two ground placements.
+         foreach (int index in new[] { 0, 1 })
+         {
+-            var level = new Level();
++            var level = DevelopmentLevelFixture.Create();
+             PatrolDrone drone = level.Drones[index];
+             var p = new Player(new Vector2(drone.Position.X - 300, Tuning.PlayerSpawnY), level.Platforms);
+             var system = new DroneContactSystem(1);
+@@ -316,7 +316,7 @@ internal static class DroneContactChecks
+                 p.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
+                 drone.Update(Step, level.Platforms);
+                 system.Update(Step, p, drones);
+-                Require(!system.HasContactThisUpdate && p.Position.Y <= Tuning.DefeatThresholdY, "Avoidance route must not touch or recover");
++                Require(!system.HasContactThisUpdate && p.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY, "Avoidance route must not touch or recover");
+             }
+             for (int i = 0; i < 18; i++) Tick(new KeyboardState(Keys.D));
+             Tick(new KeyboardState(Keys.D, Keys.Space));
+diff --git a/checks/PatrolDroneChecks.cs b/checks/PatrolDroneChecks.cs
+index 85ac230..7a45df7 100644
+--- a/checks/PatrolDroneChecks.cs
++++ b/checks/PatrolDroneChecks.cs
+@@ -292,7 +292,7 @@ internal static class PatrolDroneChecks
+     }
+     private static void Offscreen()
+     {
+-        var level = new Level();
++        var level = DevelopmentLevelFixture.Create();
+         var camera = new Camera2D(level.Bounds, 1280, 720);
+         camera.Reset(level.SpawnPosition + new Vector2(16, 32));
+         Vector2 first = level.Drones[0].Position;
+@@ -302,20 +302,20 @@ internal static class PatrolDroneChecks
+     }
+     private static void LevelReset()
+     {
+-        var level = new Level();
++        var level = DevelopmentLevelFixture.Create();
+         PatrolDrone[] identities = level.Drones.ToArray();
+         level.UpdateDrones(1f);
+         for (int reset = 0; reset < 100; reset++) level.ResetDrones();
+         Require(level.Drones.Count == 3, "Recovery must not duplicate drones");
+         for (int i = 0; i < 3; i++)
+             Require(ReferenceEquals(identities[i], level.Drones[i])
+-                && level.Drones[i].Position == Tuning.DroneSpawns[i].Position
+-                && level.Drones[i].Direction == Tuning.DroneSpawns[i].Direction,
++                && level.Drones[i].Position == DevelopmentLevelFixture.Definition.Drones[i].Position
++                && level.Drones[i].Direction == DevelopmentLevelFixture.Definition.Drones[i].Direction,
+                 "Level reset must reuse each original instance and configuration");
+     }
+     private static void Placements()
+     {
+-        var level = new Level();
++        var level = DevelopmentLevelFixture.Create();
+         bool edgeReversed = false;
+         for (int frame = 0; frame < 3600; frame++)
+         {
+diff --git a/checks/PlayerPhysicsChecks.cs b/checks/PlayerPhysicsChecks.cs
+index bf82826..0e70b01 100644
+--- a/checks/PlayerPhysicsChecks.cs
++++ b/checks/PlayerPhysicsChecks.cs
+@@ -4,6 +4,7 @@ using Crynxsoft.World;
+ using Microsoft.Xna.Framework;
+ using Microsoft.Xna.Framework.Input;
+ 
++if (args.Contains("--blackout-only")) { Environment.ExitCode = BlackoutChecks.Run(args); return; }
+ if (args.Contains("--session-only")) { Environment.ExitCode = SessionChecks.Run(args); return; }
+ if (args.Contains("--drone-only")) { Environment.ExitCode = PatrolDroneChecks.Run(args); return; }
+ if (args.Contains("--contact-only")) { Environment.ExitCode = DroneContactChecks.Run(args); return; }
+@@ -88,5 +89,6 @@ int worldResult = WorldTraversalChecks.Run(args);
+ int droneResult = PatrolDroneChecks.Run(args);
+ int contactResult = DroneContactChecks.Run(args);
+ int sessionResult = SessionChecks.Run(args);
++int blackoutResult = BlackoutChecks.Run(args);
+ Environment.ExitCode = collisionResult == 0 && movementResult == 0 && cameraResult == 0 && worldResult == 0
+-    && droneResult == 0 && contactResult == 0 && sessionResult == 0 ? 0 : 1;
++    && droneResult == 0 && contactResult == 0 && sessionResult == 0 && blackoutResult == 0 ? 0 : 1;
+diff --git a/checks/SessionChecks.cs b/checks/SessionChecks.cs
+index 1e76ce9..84cbdfd 100644
+--- a/checks/SessionChecks.cs
++++ b/checks/SessionChecks.cs
+@@ -51,7 +51,7 @@ internal static class SessionChecks
+ 
+     private static void Initial()
+     {
+-        var s = new GameSession();
++        var s = new GameSession(DevelopmentLevelFixture.Create());
+         Require(s.State == GameState.Playing && s.DefeatReason == DefeatReason.None && s.ElapsedSeconds == 0
+             && s.FinalSeconds is null && s.AttemptNumber == 1, "Initial attempt state");
+         Require(s.Level.Platforms.Count == 27 && s.Level.Drones.Count == 3, "Preserve original world");
+@@ -67,13 +67,13 @@ internal static class SessionChecks
+     }
+     private static void Victory()
+     {
+-        var s = new GameSession(); Win(s);
++        var s = new GameSession(DevelopmentLevelFixture.Create()); Win(s);
+         Require(s.Relay.IsActivated && s.DefeatReason == DefeatReason.None && s.FinalSeconds > 0, "Win result");
+         Require(!s.Relay.Activate(), "Relay activates once");
+     }
+     private static void DroneDefeat()
+     {
+-        var s = new GameSession();
++        var s = new GameSession(DevelopmentLevelFixture.Create());
+         s.Player.Reset(new Vector2(2050, 1056), s.Level.Platforms);
+         s.Update(Step, new KeyboardState(Keys.LeftShift));
+         Require(s.Contacts.HasContactThisUpdate && s.State == GameState.Defeat
+@@ -81,8 +81,8 @@ internal static class SessionChecks
+     }
+     private static void Falling()
+     {
+-        var s = new GameSession();
+-        Require(Tuning.DefeatThresholdY == 1568, "Retain existing top-edge threshold");
++        var s = new GameSession(DevelopmentLevelFixture.Create());
++        Require(DevelopmentLevelFixture.Definition.DefeatThresholdY == 1568, "Retain existing top-edge threshold");
+         s.Player.Reset(new Vector2(1655, 1568), s.Level.Platforms);
+         s.Update(0, Idle);
+         Require(s.State == GameState.Playing, "Exactly touching threshold is not defeat");
+@@ -92,9 +92,9 @@ internal static class SessionChecks
+     }
+     private static void TerminalTransitions()
+     {
+-        var won = new GameSession(); Win(won);
++        var won = new GameSession(DevelopmentLevelFixture.Create()); Win(won);
+         Require(!won.ResolveTerminalConditions(true, true, true) && won.State == GameState.Victory, "Victory is stable");
+-        var lost = new GameSession(); lost.ResolveTerminalConditions(true, false, false);
++        var lost = new GameSession(DevelopmentLevelFixture.Create()); lost.ResolveTerminalConditions(true, false, false);
+         Require(!lost.ResolveTerminalConditions(false, false, true) && lost.State == GameState.Defeat
+             && !lost.Relay.IsActivated, "Defeat rejects victory");
+     }
+@@ -129,7 +129,7 @@ internal static class SessionChecks
+     {
+         foreach (var condition in new[] { (true, false), (false, true), (true, true) })
+         {
+-            var s = new GameSession();
++            var s = new GameSession(DevelopmentLevelFixture.Create());
+             Require(s.ResolveTerminalConditions(condition.Item1, condition.Item2, true), "One accepted transition");
+             Require(s.State == GameState.Defeat && !s.Relay.IsActivated, "Defeat takes priority over relay");
+             Require(s.DefeatReason == (condition.Item1 ? DefeatReason.DroneContact : DefeatReason.FallenOutOfWorld),
+@@ -140,7 +140,7 @@ internal static class SessionChecks
+     {
+         foreach (int rate in new[] { 30, 60, 120 })
+         {
+-            var s = new GameSession();
++            var s = new GameSession(DevelopmentLevelFixture.Create());
+             for (int i = 0; i < rate * 2; i++) s.Update(1f / rate, Idle);
+             Near(s.ElapsedSeconds, 2, "Two seconds of simulation");
+             s.ResolveTerminalConditions(false, true, false);
+@@ -152,7 +152,7 @@ internal static class SessionChecks
+     }
+     private static void RestartPosition()
+     {
+-        var s = new GameSession();
++        var s = new GameSession(DevelopmentLevelFixture.Create());
+         s.Update(0.1f, new KeyboardState(Keys.D, Keys.LeftShift));
+         Require(s.Player.Position.X > 120, "Fixture needs real displacement");
+         s.RestartLevel();
+@@ -161,7 +161,7 @@ internal static class SessionChecks
+     }
+     private static void ComprehensiveReset()
+     {
+-        var s = new GameSession();
++        var s = new GameSession(DevelopmentLevelFixture.Create());
+         s.Update(0.1f, new KeyboardState(Keys.D, Keys.LeftShift));
+         Require(s.Player.IsDashing && s.Trails.Count > 0, "Live dash and effects fixture");
+         s.Camera.Reset(new Vector2(6500, 500)); s.Camera.Update(Step, new Vector2(6500, 500), 1500, new Vector2(32, 64));
+@@ -179,15 +179,15 @@ internal static class SessionChecks
+         Require(s.Trails.Count == 0 && !s.Contacts.HasContactThisUpdate && s.Contacts.IndicatorRemainingSeconds == 0
+             && s.Player.ContactPath.Count == 1, "Clear effects and contact traces");
+         for (int i = 0; i < 3; i++)
+-            Require(s.Level.Drones[i].Position == Tuning.DroneSpawns[i].Position
+-                && s.Level.Drones[i].Direction == Tuning.DroneSpawns[i].Direction
++            Require(s.Level.Drones[i].Position == DevelopmentLevelFixture.Definition.Drones[i].Position
++                && s.Level.Drones[i].Direction == DevelopmentLevelFixture.Definition.Drones[i].Direction
+                 && s.Contacts.GetState(i) == default, "Drone and contact state reset");
+     }
+     private static void RestartStates()
+     {
+         foreach (GameState state in Enum.GetValues<GameState>())
+         {
+-            var s = new GameSession();
++            var s = new GameSession(DevelopmentLevelFixture.Create());
+             if (state == GameState.Victory) Win(s);
+             if (state == GameState.Defeat) s.ResolveTerminalConditions(true, false, false);
+             s.Update(Step, new KeyboardState(Keys.R));
+@@ -196,7 +196,7 @@ internal static class SessionChecks
+     }
+     private static void HeldInput()
+     {
+-        var s = new GameSession();
++        var s = new GameSession(DevelopmentLevelFixture.Create());
+         var held = new KeyboardState(Keys.R, Keys.Space, Keys.LeftShift);
+         for (int i = 0; i < 120; i++) s.Update(Step, held);
+         Require(s.AttemptNumber == 2 && s.Player.IsGrounded && !s.Player.IsDashing, "Held R/Space/Shift cannot repeat");
+@@ -207,7 +207,7 @@ internal static class SessionChecks
+     {
+         foreach (bool victory in new[] { false, true })
+         {
+-            var s = new GameSession();
++            var s = new GameSession(DevelopmentLevelFixture.Create());
+             s.Update(0.03f, new KeyboardState(Keys.LeftShift));
+             s.ResolveTerminalConditions(!victory, false, victory);
+             var position = s.Player.Position; var camera = s.Camera.Position; var drone = s.Level.Drones[0].Position;
+@@ -221,7 +221,7 @@ internal static class SessionChecks
+     }
+     private static void Repeated()
+     {
+-        var s = new GameSession(); var player = s.Player; var level = s.Level; var relay = s.Relay;
++        var s = new GameSession(DevelopmentLevelFixture.Create()); var player = s.Player; var level = s.Level; var relay = s.Relay;
+         var drones = s.Level.Drones.ToArray();
+         for (int i = 0; i < 100; i++)
+         {
+@@ -239,7 +239,7 @@ internal static class SessionChecks
+     {
+         Require(GameplayHud.FormatTime(134.38, true) == "02:14.380", "Precise time format");
+         Require(GameplayHud.FormatTime(65, false) == "01:05", "HUD time format");
+-        var s = new GameSession(); Require(s.ShowObjectiveHint, "Introduction initially visible");
++        var s = new GameSession(DevelopmentLevelFixture.Create()); Require(s.ShowObjectiveHint, "Introduction initially visible");
+         s.Update(5, Idle); Require(!s.ShowObjectiveHint, "Hint ends after five simulated seconds");
+         s.RestartLevel(); Require(s.ShowObjectiveHint, "Hint returns for new attempt");
+     }
+diff --git a/checks/SessionRouteChecks.cs b/checks/SessionRouteChecks.cs
+index c5178b0..c40e01d 100644
+--- a/checks/SessionRouteChecks.cs
++++ b/checks/SessionRouteChecks.cs
+@@ -10,7 +10,7 @@ internal static class SessionRouteChecks
+     private static void Near(float actual, float expected, string message) => Require(MathF.Abs(actual - expected) < 0.1f, message);
+     public static void Run()
+     {
+-        var session = new GameSession();
++        var session = new GameSession(DevelopmentLevelFixture.Create());
+         var level = session.Level;
+         var player = session.Player;
+         var camera = session.Camera;
+@@ -20,7 +20,7 @@ internal static class SessionRouteChecks
+         {
+             session.Update(Step, keyboard);
+             Require(session.State != GameState.Defeat, $"Live route defeated: {session.DefeatReason}, update {updates}, player {player.Position}, drone A {level.Drones[0].Position}, B {level.Drones[1].Position}, C {level.Drones[2].Position}");
+-            Require(player.Position.Y <= Tuning.DefeatThresholdY, $"Route fell out of world at update {updates}");
++            Require(player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY, $"Route fell out of world at update {updates}");
+ 
+             minimumCameraY = MathF.Min(minimumCameraY, camera.Position.Y);
+             updates++;
+diff --git a/checks/SpeedsterChecks.cs b/checks/SpeedsterChecks.cs
+index 79e0fd8..16b5857 100644
+--- a/checks/SpeedsterChecks.cs
++++ b/checks/SpeedsterChecks.cs
+@@ -309,13 +309,13 @@ internal static class SpeedsterChecks
+     }
+     private static void Recovery()
+     {
+-        var p = new Player(new Vector2(120, Tuning.FallingRecoveryY + 1), Array.Empty<Platform>());
++        var p = new Player(new Vector2(120, DevelopmentLevelFixture.Definition.DefeatThresholdY + 1), Array.Empty<Platform>());
+         var trail = new SpeedTrail();
+         var running = Running();
+         trail.Update(0.03f, running);
+         Require(trail.Count > 0, "Recovery fixture must have historical effects");
+         Tick(p, 0.03f, new KeyboardState(Keys.A, Keys.LeftShift));
+-        Require(p.Position.Y > Tuning.DefeatThresholdY, "Falling cannot auto-recover");
++        Require(p.Position.Y > DevelopmentLevelFixture.Definition.DefeatThresholdY, "Falling cannot auto-recover");
+         p.Reset(Spawn, Floor, new KeyboardState(Keys.A, Keys.LeftShift));
+         trail.Update(0.03f, p);
+         Require(p.WasResetThisUpdate && p.Position == Spawn && p.Velocity == Vector2.Zero, "Recovery resets position/velocity");
+@@ -394,7 +394,7 @@ internal static class SpeedsterChecks
+             for (int i = 0; i < 120 && !player.IsGrounded; i++)
+             {
+                 Tick(player, Step, Idle);
+-                Require(player.Position.Y <= Tuning.DefeatThresholdY, "Jump fixture must land without recovery");
++                Require(player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY, "Jump fixture must land without recovery");
+                 highest = MathF.Min(highest, player.Position.Y);
+             }
+             Require(player.IsGrounded, "Jump must actually land within the fixture duration");
+diff --git a/checks/WorldTraversalChecks.cs b/checks/WorldTraversalChecks.cs
+index 874faa3..ec9b90b 100644
+--- a/checks/WorldTraversalChecks.cs
++++ b/checks/WorldTraversalChecks.cs
+@@ -38,7 +38,7 @@ internal static class WorldTraversalChecks
+     }
+     private static void Geometry()
+     {
+-        var level = new Level();
++        var level = DevelopmentLevelFixture.Create();
+         Require(level.Width == 7680 && level.Height == 1440 && level.Platforms.Count == 27,
+             "Expected explicit six-section fixture dimensions and geometry count");
+         foreach (Platform platform in level.Platforms)
+@@ -46,7 +46,7 @@ internal static class WorldTraversalChecks
+     }
+     private static void PlayerWorldBounds()
+     {
+-        var level = new Level();
++        var level = DevelopmentLevelFixture.Create();
+         var openFloor = new[] { new Platform(new Rectangle(0, 1120, 7680, 80)) };
+         var p = new Player(level.SpawnPosition, openFloor);
+         var reference = new Player(level.SpawnPosition, openFloor);
+@@ -66,7 +66,7 @@ internal static class WorldTraversalChecks
+     }
+     private static void Recovery()
+     {
+-        var level = new Level();
++        var level = DevelopmentLevelFixture.Create();
+         var camera = new Camera2D(level.Bounds, 1280, 720);
+         camera.Reset(new Vector2(6500, 500));
+         camera.Update(Step, new Vector2(6500, 500), 1500, new Vector2(32, 64));
+@@ -76,9 +76,9 @@ internal static class WorldTraversalChecks
+         trail.Update(0.03f, p);
+         Require(trail.Count > 0 && camera.LookAhead > 0, "Fixture requires live effects and displaced camera");
+         // Component reset coverage retained; SessionChecks exercises the authoritative coordinator.
+-        p = new Player(new Vector2(6500, Tuning.FallingRecoveryY + 1), level.Platforms);
++        p = new Player(new Vector2(6500, DevelopmentLevelFixture.Definition.DefeatThresholdY + 1), level.Platforms);
+         p.Update(Step, new KeyboardState(Keys.LeftShift), level.Platforms, level.Width, level.SpawnPosition);
+-        Require(p.Position.Y > Tuning.DefeatThresholdY, "Falling must remain out of world until restart");
++        Require(p.Position.Y > DevelopmentLevelFixture.Definition.DefeatThresholdY, "Falling must remain out of world until restart");
+         p.Reset(level.SpawnPosition, level.Platforms, new KeyboardState(Keys.LeftShift));
+         Require(p.WasResetThisUpdate, "Explicit reset must occur");
+         if (p.WasResetThisUpdate) camera.Reset(p.Center);
+@@ -92,7 +92,7 @@ internal static class WorldTraversalChecks
+     }
+     private static void Traverse()
+     {
+-        var level = new Level();
++        var level = DevelopmentLevelFixture.Create();
+         var player = new Player(level.SpawnPosition, level.Platforms);
+         var camera = new Camera2D(level.Bounds, 1280, 720); camera.Reset(player.Center);
+         float minimumCameraY = camera.Position.Y;
+@@ -100,7 +100,7 @@ internal static class WorldTraversalChecks
+         void Tick(KeyboardState keyboard)
+         {
+             player.Update(Step, keyboard, level.Platforms, level.Width, level.SpawnPosition);
+-            Require(player.Position.Y <= Tuning.DefeatThresholdY, $"Route fell out of world at update {updates}");
++            Require(player.Position.Y <= DevelopmentLevelFixture.Definition.DefeatThresholdY, $"Route fell out of world at update {updates}");
+             camera.Update(Step, player.Center, player.Velocity.X, new Vector2(player.Width, player.Height));
+             minimumCameraY = MathF.Min(minimumCameraY, camera.Position.Y);
+             updates++;

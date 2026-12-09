@@ -1,0 +1,4 @@
+Protected movement/camera/AI/contact/effects/session render sources, projects and prior phase records unchanged from HEAD.
+All 89 non-world constant declarations unchanged, including DronePatrolSpeed=150f; world dimensions only changed21000x1800.
+Original prompt exact-byte SHA256 matches user attachment.
+HEAD remains8699ae6; index empty; no commit or staging.

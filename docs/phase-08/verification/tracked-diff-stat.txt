@@ -1,0 +1,15 @@
+ AGENTS.md                      | 16 +++++++++
+ Core/GameSession.cs            |  2 +-
+ Core/Tuning.cs                 | 54 +++-------------------------
+ README.md                      | 71 +++++++++++++++++++++---------------
+ UI/GameplayHud.cs              | 10 +++---
+ World/Level.cs                 | 81 ++++++++++++++++++++++--------------------
+ checks/CollisionChecks.cs      |  8 ++---
+ checks/DroneContactChecks.cs   | 16 ++++-----
+ checks/PatrolDroneChecks.cs    | 10 +++---
+ checks/PlayerPhysicsChecks.cs  |  4 ++-
+ checks/SessionChecks.cs        | 36 +++++++++----------
+ checks/SessionRouteChecks.cs   |  4 +--
+ checks/SpeedsterChecks.cs      |  6 ++--
+ checks/WorldTraversalChecks.cs | 14 ++++----
+ 14 files changed, 162 insertions(+), 170 deletions(-)

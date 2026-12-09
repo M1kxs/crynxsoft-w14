@@ -1,0 +1,21 @@
+PASS: Blackout default structural validation and safe spawn
+PASS: Invalid level definitions are rejected meaningfully
+PASS: Intentional solid intersections are diagnostic warnings
+PASS: Seven independent patrols remain supported
+FINAL CROSSINGS: all positive-gap route links landed/stopped at30/60/120Hz; minimum forward room after stopping=79.60px.
+PASS: Every mandatory crossing lands and stops at supported rates
+PASS: Far-coordinate collision and final camera clamps
+PASS: Final-world defeat victory and authoritative restart
+ROUTE MOMENTUM: section 1 at 0.017s
+ROUTE: beginning P01->P02 at {X:617.076 Y:1056}
+ROUTE: beginning P02->P03 at {X:1049.4392 Y:1056}
+ROUTE: beginning P03->P05 at {X:1809.2 Y:1056}
+ROUTE MOMENTUM: section 2 at 10.350s
+FAIL: Complete momentum route through seven live patrols: cannot settle X2520, actual {X:2524.8518 Y:1056}
+ROUTE CAUTIOUS: section 1 at 0.017s
+ROUTE: beginning P01->P02 at {X:617.076 Y:1056}
+ROUTE: beginning P02->P03 at {X:1025.8 Y:1056}
+ROUTE: beginning P03->P05 at {X:1785.6919 Y:1056}
+ROUTE CAUTIOUS: section 2 at 11.450s
+FAIL: Complete cautious route through seven live patrols: cannot settle X2520, actual {X:2524.416 Y:1056}
+Blackout cases: 7 passed, 2 failed, 0 not executed.

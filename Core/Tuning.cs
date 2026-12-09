@@ -41,8 +41,8 @@ public static class Tuning
     public const int GroundHeight = 80;
     public const int GroundTop = 1120;
     public const float PlayerSpawnY = GroundTop - PlayerHeight;
-    public const int WorldWidth = 7680;
-    public const int WorldHeight = 1440;
+    public const int WorldWidth = 21000;
+    public const int WorldHeight = 1800;
     public const float DefeatThresholdMargin = PlayerHeight * 2;
     public const float DefeatThresholdY = WorldHeight + DefeatThresholdMargin;
     // Historical fixture coordinate retained; crossing it no longer respawns the player.
@@ -66,10 +66,10 @@ public static class Tuning
     public const int UiMediumScale = 3;
     public const int UiLargeScale = 4;
     public const int UiTimeScale = 5;
-    public static readonly Rectangle ObjectivePanel = new(HudMargin, HudMargin, 480, 104);
+    public static readonly Rectangle ObjectivePanel = new(HudMargin, HudMargin, 480, 132);
     public static readonly Rectangle TimerPanel = new(WindowWidth - HudMargin - 220, HudMargin, 220, 104);
     public static readonly Rectangle ControlsPanel = new(HudMargin, WindowHeight - HudMargin - 36, WindowWidth - HudMargin * 2, 36);
-    public static readonly Rectangle HintPanel = new(360, 144, 560, 72);
+    public static readonly Rectangle HintPanel = new(360, 176, 560, 72);
     public static readonly Rectangle ResultPanel = new(260, 160, 760, 400);
     public const float CollisionContactTolerance = 0.001f;
     public const int SurfaceAccentHeight = 2;
@@ -113,50 +113,4 @@ public static class Tuning
     public static readonly Color DroneDebugBoundsColor = Color.Red;
     public static readonly Rectangle DroneContactIndicator = new(WindowWidth - 116, 16, 100, 8);
 
-    // Positions/ranges are level data. Every tuple produces an independent drone instance.
-    public static IReadOnlyList<(Vector2 Position, int Direction, float MinX, float MaxX)> DroneSpawns { get; }
-        = Array.AsReadOnly(new[]
-        {
-            (new Vector2(2050, GroundTop - DroneHeight), 1, 1980f, 2240f),
-            (new Vector2(3760, GroundTop - DroneHeight), -1, 3600f, 4000f),
-            (new Vector2(5900, 872 - DroneHeight), 1, 5840f, 5972f)
-        });
-
-    // Explicit, hand-authored development layout. Camera movement never changes this data.
-    public static IReadOnlyList<Rectangle> LevelGeometry { get; } = Array.AsReadOnly(new[]
-    {
-        // A: acceleration corridor and optional steps.
-        new Rectangle(0, GroundTop, 1200, GroundHeight),
-        new Rectangle(600, 1032, 180, 24),
-        new Rectangle(840, 952, 180, 24),
-        // B: precision platforms and a moderate ground gap.
-        new Rectangle(1200, GroundTop, 460, GroundHeight),
-        new Rectangle(1760, GroundTop, 840, GroundHeight),
-        new Rectangle(1260, 1032, 180, 24),
-        new Rectangle(1480, 952, 180, 24),
-        new Rectangle(1700, 872, 180, 24),
-        new Rectangle(1920, 872, 180, 24),
-        new Rectangle(2300, 1032, 180, 24),
-        // C: long approaches around a 240px gap.
-        new Rectangle(2600, GroundTop, 600, GroundHeight),
-        new Rectangle(3440, GroundTop, 660, GroundHeight),
-        // D: 360px dash gap and a thin, jumpable solid obstacle.
-        new Rectangle(4100, GroundTop, 520, GroundHeight),
-        new Rectangle(4980, GroundTop, 420, GroundHeight),
-        new Rectangle(5200, 1024, 8, 96),
-        // E: ground fallback plus a reachable ascending route.
-        new Rectangle(5400, GroundTop, 1400, GroundHeight),
-        new Rectangle(5480, 1032, 180, 24),
-        new Rectangle(5660, 952, 180, 24),
-        new Rectangle(5840, 872, 180, 24),
-        new Rectangle(6020, 792, 180, 24),
-        new Rectangle(6200, 712, 180, 24),
-        new Rectangle(6380, 632, 180, 24),
-        new Rectangle(6560, 552, 180, 24),
-        // F: safe descending steps and boundary stopping area.
-        new Rectangle(6800, GroundTop, 880, GroundHeight),
-        new Rectangle(6800, 712, 180, 24),
-        new Rectangle(7020, 872, 180, 24),
-        new Rectangle(7240, 1032, 180, 24)
-    });
 }

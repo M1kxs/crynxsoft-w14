@@ -1,0 +1,27 @@
+Phase08 measurements: unmodified production Player from Phase07 build; no replacement physics.
+30Hz standing-idle: distance=0.000px, rise=106.667px, landing=True, time=0.7000s, dash starts=0
+30Hz standing-air-input: distance=310.667px, rise=106.667px, landing=True, time=0.7000s, dash starts=0
+30Hz running-held: distance=504.000px, rise=106.667px, landing=True, time=0.7000s, dash starts=0
+30Hz running-released: distance=357.889px, rise=106.667px, landing=True, time=0.7000s, dash starts=0
+30Hz running-dash-near-apex: distance=724.800px, rise=106.667px, landing=True, time=0.8333s, dash starts=1
+60Hz standing-idle: distance=0.000px, rise=112.000px, landing=True, time=0.7167s, dash starts=0
+60Hz standing-air-input: distance=311.667px, rise=112.000px, landing=True, time=0.7167s, dash starts=0
+60Hz running-held: distance=516.000px, rise=112.000px, landing=True, time=0.7167s, dash starts=0
+60Hz running-released: distance=394.833px, rise=112.000px, landing=True, time=0.7167s, dash starts=0
+60Hz running-dash-near-apex: distance=736.800px, rise=111.667px, landing=True, time=0.8500s, dash starts=1
+120Hz standing-idle: distance=0.000px, rise=114.667px, landing=True, time=0.7167s, dash starts=0
+120Hz standing-air-input: distance=305.917px, rise=114.667px, landing=True, time=0.7167s, dash starts=0
+120Hz running-held: distance=516.000px, rise=114.667px, landing=True, time=0.7167s, dash starts=0
+120Hz running-released: distance=410.384px, rise=114.667px, landing=True, time=0.7167s, dash starts=0
+120Hz running-dash-near-apex: distance=736.800px, rise=114.167px, landing=True, time=0.8500s, dash starts=1
+Acceleration: 108.000px in 0.3000s; velocity=720.000
+Release stop: 86.400px in 0.2500s.
+Fixture gap=140px rise=0px dash=False: landed=True, position={X:1456 Y:236}, updates=43; takeoff leftX940, platform ends1000, receiver width700.
+Fixture gap=240px rise=0px dash=False: landed=True, position={X:1456 Y:236}, updates=43; takeoff leftX940, platform ends1000, receiver width700.
+Fixture gap=340px rise=0px dash=False: landed=True, position={X:1456 Y:236}, updates=43; takeoff leftX940, platform ends1000, receiver width700.
+Fixture gap=380px rise=0px dash=False: landed=True, position={X:1456 Y:236}, updates=43; takeoff leftX940, platform ends1000, receiver width700.
+Fixture gap=500px rise=0px dash=True: landed=True, position={X:1676.8 Y:236}, updates=51; takeoff leftX940, platform ends1000, receiver width700.
+Fixture gap=560px rise=0px dash=True: landed=True, position={X:1676.8 Y:236}, updates=51; takeoff leftX940, platform ends1000, receiver width700.
+Fixture gap=200px rise=64px dash=False: landed=True, position={X:1372 Y:172}, updates=36; takeoff leftX940, platform ends1000, receiver width700.
+Fixture gap=200px rise=80px dash=False: landed=True, position={X:1336 Y:156}, updates=33; takeoff leftX940, platform ends1000, receiver width700.
+Fixture gap=200px rise=88px dash=False: landed=True, position={X:1312 Y:148}, updates=31; takeoff leftX940, platform ends1000, receiver width700.

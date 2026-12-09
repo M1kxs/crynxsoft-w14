@@ -1,5 +1,6 @@
 using Crynxsoft.Core;
 using Crynxsoft.Entities;
+using Crynxsoft.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -7,61 +8,63 @@ namespace Crynxsoft.World;
 
 public sealed class Level
 {
+    private readonly (LevelSection Section, int Y)[] _sectionSigns;
+    private readonly Rectangle[] _dashTakeoffs;
+    public LevelDefinition Definition { get; }
     public IReadOnlyList<Platform> Platforms { get; }
     public IReadOnlyList<PatrolDrone> Drones { get; }
     public GoalRelay Relay { get; }
-    public Vector2 SpawnPosition { get; } = new(Tuning.PlayerSpawnX, Tuning.PlayerSpawnY);
-    public int Width => Tuning.WorldWidth;
-    public int Height => Tuning.WorldHeight;
+    public Vector2 SpawnPosition => Definition.Spawn;
+    public int Width => Definition.Width;
+    public int Height => Definition.Height;
+    public float DefeatThresholdY => Definition.DefeatThresholdY;
     public Rectangle Bounds => new(0, 0, Width, Height);
-
-    public Level()
+    public Level(LevelDefinition? definition = null)
     {
-        var platforms = new Platform[Tuning.LevelGeometry.Count];
-        for (int i = 0; i < platforms.Length; i++)
-        {
-            Rectangle bounds = Tuning.LevelGeometry[i];
-            Color color = bounds.Y == Tuning.GroundTop ? Color.DarkSlateGray
-                : bounds.Height == Tuning.ElevatedPlatformHeight ? Color.SlateGray : Color.SteelBlue;
-            platforms[i] = new Platform(bounds, color);
-        }
-        Platforms = Array.AsReadOnly(platforms);
-        var drones = new PatrolDrone[Tuning.DroneSpawns.Count];
-        for (int i = 0; i < drones.Length; i++)
-        {
-            var spawn = Tuning.DroneSpawns[i];
-            drones[i] = new PatrolDrone(spawn.Position, spawn.Direction, spawn.MinX, spawn.MaxX, Platforms, Width);
-        }
-        Drones = Array.AsReadOnly(drones);
-        Relay = new GoalRelay(new Vector2(Width - Tuning.GoalRelayWorldEdgeMargin - Tuning.GoalRelayWidth,
-            Tuning.GroundTop - Tuning.GoalRelayHeight));
-        if (!Bounds.Contains(Relay.Bounds)
-            || Physics.CollisionSystem.OverlapsSolid(new Vector2(Relay.Bounds.X, Relay.Bounds.Y),
-                Relay.Bounds.Width, Relay.Bounds.Height, Platforms)
-            || !Physics.CollisionSystem.TryGetSupportSpan(new Vector2(Relay.Bounds.X, Relay.Bounds.Y),
-                Relay.Bounds.Width, Relay.Bounds.Height, Tuning.DroneSupportProbeDepth,
-                Tuning.DroneBoundaryTolerance, Platforms, out _, out _, out _))
-            throw new InvalidOperationException("Relay needs valid world bounds and complete solid support.");
+        Definition = definition ?? BlackoutDistrict.Definition;
+        LevelValidator.ValidateOrThrow(Definition);
+        _sectionSigns = Definition.Sections.Select(section => (section,
+            Definition.Platforms.First(p => p.Bounds.X >= section.MinX && p.Bounds.X < section.MaxX).Bounds.Top - 200)).ToArray();
+        _dashTakeoffs = Definition.Route.Where(link => link.Dash).Select(link => Definition.Platform(link.FromId)).ToArray();
+        Platforms = Array.AsReadOnly(Definition.Platforms.Select(p => new Platform(p.Bounds,
+            p.Bounds.Y == Tuning.GroundTop ? Color.DarkSlateGray : p.Bounds.Height <= 40 ? Color.SlateGray : Color.SteelBlue)).ToArray());
+        Drones = Array.AsReadOnly(Definition.Drones.Select(d =>
+            new PatrolDrone(d.Position, d.Direction, d.MinX, d.MaxX, Platforms, Width)).ToArray());
+        Relay = new GoalRelay(Definition.RelayPosition);
     }
-
     public void UpdateDrones(float deltaSeconds)
     {
         for (int i = 0; i < Drones.Count; i++) Drones[i].Update(deltaSeconds, Platforms);
     }
-
     public void ResetDrones()
     {
         for (int i = 0; i < Drones.Count; i++) Drones[i].Reset();
     }
-
-    public void DrawDrones(SpriteBatch spriteBatch, Texture2D pixel)
+    public void DrawDrones(SpriteBatch batch, Texture2D pixel)
     {
-        for (int i = 0; i < Drones.Count; i++) Drones[i].Draw(spriteBatch, pixel);
+        for (int i = 0; i < Drones.Count; i++) Drones[i].Draw(batch, pixel);
     }
-
-    public void Draw(SpriteBatch spriteBatch, Texture2D pixel)
+    public void Draw(SpriteBatch batch, Texture2D pixel)
     {
-        for (int i = 0; i < Platforms.Count; i++)
-            Platforms[i].Draw(spriteBatch, pixel);
+        // Eighteen dim non-solid silhouettes; visual composition only.
+        foreach (var (section, _) in _sectionSigns)
+            for (int i = 0; i < 3; i++)
+            {
+                int x = section.MinX + 240 + i * (section.MaxX - section.MinX) / 3;
+                int height = 240 + i * 64;
+                batch.Draw(pixel, new Rectangle(x, Tuning.GroundTop - height, 180, height), new Color(13, 25, 42));
+                batch.Draw(pixel, new Rectangle(x + 16, Tuning.GroundTop - height + 24, 6, 40), new Color(19, 46, 61));
+            }
+        for (int i = 0; i < Platforms.Count; i++) Platforms[i].Draw(batch, pixel);
+        foreach (var (section, y) in _sectionSigns)
+        {
+            BitmapFont.Draw(batch, pixel, section.Name, section.MinX + 48, y, Tuning.UiMutedColor, 2);
+            BitmapFont.Draw(batch, pixel, section.Guidance, section.MinX + 48, y + 28, Color.Cyan, 2);
+            batch.Draw(pixel, new Rectangle(section.MinX + 48, y + 54, 72, 2), Color.Cyan);
+        }
+        foreach (Rectangle takeoff in _dashTakeoffs)
+        {
+            BitmapFont.Draw(batch, pixel, "RUN - JUMP - THEN SHIFT", takeoff.Right - 420, takeoff.Top - 112, Color.Cyan, 2);
+        }
     }
 }
