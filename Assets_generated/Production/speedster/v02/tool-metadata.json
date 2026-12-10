@@ -1,0 +1,15 @@
+{
+  "asset": "speedster",
+  "version": "v02",
+  "date": "2026-12-09",
+  "tool": "image_gen.imagegen",
+  "model": "Not disclosed",
+  "seed": "Not disclosed",
+  "quality": "Not disclosed",
+  "transparent_background": true,
+  "sourceFile": "C:\\Users\\migue\\.codex\\generated_images\\01a23ce1-add4-7a61-b3d9-f496ad688579\\exec-c68cd5c5-e515-4a10-9346-ad170423c526.png",
+  "references": [
+    "../v01/original.png"
+  ],
+  "mode": "refinement"
+}

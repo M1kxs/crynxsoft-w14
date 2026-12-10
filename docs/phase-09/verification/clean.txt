@@ -1,0 +1,66 @@
+Build started 09/12/2026 17:24:57.
+     1>Project "C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft_Solution.slnx" on node 1 (Clean target(s)).
+     1>ValidateSolutionConfiguration:
+         Building solution configuration "Debug|Any CPU".
+     1>Project "C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft_Solution.slnx" (1) is building "C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft.csproj" (2) on node 1 (Clean target(s)).
+     2>_RestoreMGCBTool:
+       Skipping target "_RestoreMGCBTool" because all output files are up-to-date with respect to the input files.
+       CoreClean:
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.exe".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.deps.json".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.runtimeconfig.json".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.runtimeconfig.dev.json".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Crynxsoft.pdb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\MonoGame.Framework.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\NVorbis.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\android-arm\native\libopenal.so".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\android-arm64\native\libopenal.so".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\android-x64\native\libopenal.so".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\android-x86\native\libopenal.so".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\ios-arm64\native\libopenal.a".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\iossimulator-arm64\native\libopenal.a".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\iossimulator-x64\native\libopenal.a".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\linux-arm64\native\libopenal.so".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\linux-x64\native\libopenal.so".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\osx\native\libopenal.dylib".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\win-arm64\native\openal.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\win-x64\native\openal.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\linux-arm64\native\libSDL2-2.0.so.0".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\linux-x64\native\libSDL2-2.0.so.0".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\osx\native\libSDL2-2.0.0.dylib".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\win-arm64\native\SDL2.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\runtimes\win-x64\native\SDL2.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Fonts\Interface.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\drone.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\platforms.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\player.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\relay.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\section1.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\section2.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\section3.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\section4.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\section5.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\effects.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\layers.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\bin\Debug\net11.0\Content\Textures\section6.xnb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\Crynxsoft.csproj.AssemblyReference.cache".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\Crynxsoft.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\Crynxsoft.AssemblyInfoInputs.cache".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\Crynxsoft.AssemblyInfo.cs".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\Crynxsoft.csproj.CoreCompileInputs.cache".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\Crynxsoft.csproj.Up2Date".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\Crynxsoft.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\refint\Crynxsoft.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\Crynxsoft.pdb".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\Crynxsoft.genruntimeconfig.cache".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\ref\Crynxsoft.dll".
+         Deleting file "C:\Users\migue\RiderProjects\Crynxsoft_Solution\obj\Debug\net11.0\mgcb.tool.restore".
+     2>Done Building Project "C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft.csproj" (Clean target(s)).
+     1>Done Building Project "C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft_Solution.slnx" (Clean target(s)).
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.09

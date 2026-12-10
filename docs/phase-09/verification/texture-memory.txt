@@ -1,0 +1,1 @@
+Prepared base RGBA estimate 49.949MiB for12 textures, excluding font atlas and driver overhead.

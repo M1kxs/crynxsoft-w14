@@ -1,0 +1,5 @@
+Actual Game1 rendering at1280x720. 300 recorded-input updates, 8 captures.
+CPU render submission p50=0.091ms, p95=1.073ms, excluding capture readback.
+Replay uses fixed1/60 simulation input steps with uncapped presentation. These timings do not measure normal vsync FPS or GPU completion.
+Final state Playing, reason None, attempt 1.
+Screenshots are actual native rendering of deterministic production input replay. No player teleport is used.

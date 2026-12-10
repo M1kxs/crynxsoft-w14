@@ -114,3 +114,18 @@ Phase 01 establishes the window, controls, gravity, placeholders, and basic grou
 - Keep chronological original prompts, approvals, reports and existing mutation evidence. Preserve artwork/coding prompt traceability.
 - Do not mark unexecuted manual checks passed; review remaining gameplay acceptance before committing.
 - Preserve collision and activation bounds when later artwork replaces procedural placeholders.
+
+## Cinematic painterly presentation rules
+
+- Phase09 establishes original high-resolution cinematic painterly science fiction, with white/silver/cyan character art and distinct industrial section compositions.
+- Preserve readable silhouettes, physical top surfaces, enemy contrast and the established logical field of view.
+- Visual state observes gameplay. Artwork, animation, lighting, particles and parallax must never drive physics or collision bounds.
+- Use shared ContentManager ownership, project-relative paths and the pinned content build. Bundle font licences.
+- Prepare consistent transparent frame cells with a support-aligned bottom-centre anchor. Verify flipping and sampled poses at gameplay scale.
+- Preserve bounded effects, deterministic visual reset and terminal freezing. Keep visual random state separate from gameplay.
+- Apply the camera exactly once for each rendering plane. Keep HUD/results screen-space and cull drawing independently of simulation.
+- Preserve every original generated output and complete submitted prompt, including earlier unused/refined versions. Keep production derivatives separately traceable.
+- Count independent integrated source images conservatively. Crops, atlas cells and repeated instances do not add independent generation counts.
+- Record actual tools/models where disclosed, genuine artistic evaluations, real corrections and native screenshots. Distinguish concept art from actual rendering.
+- Preserve original gameplay regressions and mutation evidence. Test focused presentation calculations and inspect actual rendered results.
+- Treat frame-count and layered-depth limitations honestly. No artistic/FPS acceptance claim follows solely from a texture load or test count.

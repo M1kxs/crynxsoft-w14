@@ -18,6 +18,12 @@ public sealed class SpeedTrail
     private float _spawnElapsed;
     public int Count { get; private set; }
 
+    public Vector2 GetPosition(int index)
+    {
+        if ((uint)index >= (uint)Count) throw new ArgumentOutOfRangeException(nameof(index));
+        return _images[index].Position;
+    }
+
     public float GetOpacity(int index)
     {
         if ((uint)index >= (uint)Count) throw new ArgumentOutOfRangeException(nameof(index));

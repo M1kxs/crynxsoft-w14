@@ -5,6 +5,7 @@ using Crynxsoft.Effects;
 using Crynxsoft.World;
 using Crynxsoft.Physics;
 using Crynxsoft.UI;
+using Crynxsoft.Rendering;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -19,8 +20,9 @@ public sealed class Game1 : Game
     private GameSession _session = null!;
     private Player _player => _session.Player;
     private Level _level => _session.Level;
-    private readonly GameplayHud _hud = new();
-    private readonly ResultScreen _results = new();
+    private IllustratedHud _hud = null!;
+    private SceneRenderer _scene = null!;
+    private readonly VisualReview? _review;
     private KeyboardState _previousKeyboard;
     private bool _showCollisionBounds;
     private SpeedTrail _speedTrail => _session.Trails;
@@ -29,19 +31,21 @@ public sealed class Game1 : Game
     private bool _showDroneDebug;
     private DroneContactSystem _droneContacts => _session.Contacts;
 
-    public Game1()
+    public Game1(VisualReview? review = null)
     {
+        _review = review;
         _graphics = new GraphicsDeviceManager(this)
         {
             PreferredBackBufferWidth = Tuning.WindowWidth,
             PreferredBackBufferHeight = Tuning.WindowHeight,
             IsFullScreen = false,
-            SynchronizeWithVerticalRetrace = true
+            SynchronizeWithVerticalRetrace = review is null
         };
         Window.Title = "Crynxsoft";
+        Content.RootDirectory = "Content";
         Window.AllowUserResizing = false;
         IsMouseVisible = true;
-        IsFixedTimeStep = true;
+        IsFixedTimeStep = review is null;
         TargetElapsedTime = TimeSpan.FromSeconds(1d / Tuning.UpdatesPerSecond);
     }
 
@@ -58,12 +62,16 @@ public sealed class Game1 : Game
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _pixel = new Texture2D(GraphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
+        var assets = new GameAssets(Content);
+        _scene = new SceneRenderer(assets, _level);
+        _hud = new IllustratedHud(assets.Font);
     }
 
     protected override void Update(GameTime gameTime)
     {
-        KeyboardState keyboard = Keyboard.GetState();
-        if (keyboard.IsKeyDown(Keys.Escape))
+        KeyboardState liveKeyboard = Keyboard.GetState();
+        KeyboardState keyboard = _review?.NextKeyboard() ?? liveKeyboard;
+        if (keyboard.IsKeyDown(Keys.Escape) || liveKeyboard.IsKeyDown(Keys.Escape))
         {
             Exit();
             return;
@@ -75,21 +83,23 @@ public sealed class Game1 : Game
             _showCameraDebug = !_showCameraDebug;
         if (keyboard.IsKeyDown(Keys.F5) && _previousKeyboard.IsKeyUp(Keys.F5))
             _showDroneDebug = !_showDroneDebug;
+        if (keyboard.IsKeyDown(Keys.F2) && _previousKeyboard.IsKeyUp(Keys.F2))
+            _scene.ReducedEffects = !_scene.ReducedEffects;
 
-        _session.Update((float)gameTime.ElapsedGameTime.TotalSeconds, keyboard);
+        float seconds = _review is null ? (float)gameTime.ElapsedGameTime.TotalSeconds : 1f / 60;
+        _session.Update(seconds, keyboard);
+        _scene.Update(seconds, _session);
         _previousKeyboard = keyboard;
         base.Update(gameTime);
     }
 
     protected override void Draw(GameTime gameTime)
     {
+        _review?.BeginRender();
         GraphicsDevice.Clear(new Color(8, 15, 32));
+        _scene.DrawBackground(_spriteBatch, _session);
+        _scene.DrawWorld(_spriteBatch, _session);
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _camera.TransformMatrix);
-        _level.Draw(_spriteBatch, _pixel);
-        _session.Relay.Draw(_spriteBatch, _pixel);
-        _level.DrawDrones(_spriteBatch, _pixel);
-        _speedTrail.Draw(_spriteBatch, _pixel);
-        _player.Draw(_spriteBatch, _pixel);
         if (_showCollisionBounds)
         {
             for (int i = 0; i < _level.Platforms.Count; i++)
@@ -103,7 +113,6 @@ public sealed class Game1 : Game
         // HUD/debug bars stay fixed in screen space, independent of world scrolling.
         {
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-            _hud.Draw(_spriteBatch, _pixel, _session);
             if (_showCollisionBounds)
             {
                 DrawDebugBar(0, MathF.Abs(_player.Velocity.X) / Tuning.MaxRunSpeed,
@@ -113,12 +122,13 @@ public sealed class Game1 : Game
                     _player.AirDashesRemaining > 0 ? Color.Lime : Color.Orange);
             }
             if (_showCameraDebug) DrawCameraDebug();
-            if (_droneContacts.IndicatorRemainingSeconds > 0f)
+            if (_showDroneDebug && _droneContacts.IndicatorRemainingSeconds > 0f)
                 _spriteBatch.Draw(_pixel, Tuning.DroneContactIndicator, Tuning.DroneSensorColor);
-            _results.Draw(_spriteBatch, _pixel, _session);
             _spriteBatch.End();
         }
+        _hud.Draw(_spriteBatch, _pixel, _session, _scene.ReducedEffects);
         base.Draw(gameTime);
+        if (_review?.AfterDraw(GraphicsDevice, _session, _scene.Animation.Pose) == true) Exit();
     }
 
     private void DrawCameraDebug()

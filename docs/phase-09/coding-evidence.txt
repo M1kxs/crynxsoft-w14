@@ -1,0 +1,8 @@
+Planning milestone9 December2026. Original Phase09 request preserved byte-for-byte in original-prompt.txt.
+Session initial audit model disclosure GPT-6.2-astra. Continuation and concept planning model disclosure GPT-6.1-sol. Exact UI mode not exposed. A written proposed plan is provided.
+Image model not disclosed by the built-in tool. Complete actual submitted prompts and all3 original outputs preserved.
+User instruction Continue your work authorizes continuation of audit and required visual development. Artistic-direction approval under sections10/68 is still pending.
+Baseline HEAD0b65743 Phase08. Build0 warnings/errors. Existing170 checks pass.
+Planning source files have not been edited. This milestone adds concept and evidence files only. Final integration tests, performance measurements and native Phase09 screenshots await implementation.
+Original before evidence is the existing docs/phase-08/verification/startup.png.
+The first baseline attempt used an unavailable carried-over working-directory binding and executed in the default chat directory. Explicit repository selection resolved it. A clean git-status command emits no lines, so its status file is created explicitly as empty.

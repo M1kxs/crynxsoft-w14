@@ -1,0 +1,21 @@
+ M AGENTS.md
+ M Crynxsoft.csproj
+ M Effects/SpeedTrail.cs
+ M Game1.cs
+ M README.md
+ M checks/BlackoutRouteChecks.cs
+ M checks/PlayerPhysicsChecks.cs
+?? Animation/
+?? Assets_generated/
+?? Content/
+?? Documentation/Phase09_Art_Direction.md
+?? Documentation/Phase09_Visual_Integration.md
+?? Effects/Atmosphere.cs
+?? Rendering/
+?? Tools/
+?? UI/IllustratedHud.cs
+?? checks/NativeReviewRunner.cs
+?? checks/PresentationChecks.cs
+?? docs/phase-09/
+?? docs/prompts/009-phase-09.md
+?? dotnet-tools.json

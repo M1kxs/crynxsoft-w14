@@ -4,6 +4,9 @@ using Crynxsoft.World;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
+if (args.Length == 2 && args[0] == "--capture-native") { NativeReviewRunner.Run(args[1]); return; }
+if (args.Length == 2 && args[0] == "--capture-alignment") { NativeReviewRunner.Run(args[1], true); return; }
+if (args.Contains("--presentation-only")) { Environment.ExitCode = PresentationChecks.Run(); return; }
 if (args.Contains("--blackout-only")) { Environment.ExitCode = BlackoutChecks.Run(args); return; }
 if (args.Contains("--session-only")) { Environment.ExitCode = SessionChecks.Run(args); return; }
 if (args.Contains("--drone-only")) { Environment.ExitCode = PatrolDroneChecks.Run(args); return; }
@@ -90,5 +93,6 @@ int droneResult = PatrolDroneChecks.Run(args);
 int contactResult = DroneContactChecks.Run(args);
 int sessionResult = SessionChecks.Run(args);
 int blackoutResult = BlackoutChecks.Run(args);
+int presentationResult = PresentationChecks.Run();
 Environment.ExitCode = collisionResult == 0 && movementResult == 0 && cameraResult == 0 && worldResult == 0
-    && droneResult == 0 && contactResult == 0 && sessionResult == 0 && blackoutResult == 0 ? 0 : 1;
+    && droneResult == 0 && contactResult == 0 && sessionResult == 0 && blackoutResult == 0 && presentationResult == 0 ? 0 : 1;

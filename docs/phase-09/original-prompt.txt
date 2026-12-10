@@ -1,0 +1,2797 @@
+# CRYNXSOFT — Phase 09: Professional Visual Overhaul, Cinematic Art Direction and Advanced 2D Presentation
+
+## 1. Goal
+
+Transform Crynxsoft from a functional gameplay prototype into a visually compelling, atmospheric and professionally presented independent 2D platformer.
+
+Completely reconsider the existing artistic presentation.
+
+Replace simplistic procedural graphics, repetitive rectangular textures, static backgrounds and basic character representations with a coherent high-resolution illustrated visual experience.
+
+Establish an original cinematic science-fiction aesthetic that emphasizes:
+
+- Highly detailed environmental artwork.
+- Painterly digital illustration.
+- Monumental futuristic architecture.
+- Atmospheric lighting.
+- Multilayered parallax scenery.
+- Detailed character artwork.
+- Expressive character animation.
+- Detailed mechanical enemy artwork.
+- Organic environmental composition.
+- Fluid speedster visual effects.
+- Environmental storytelling.
+- Professional interface design.
+- Strong visual cohesion.
+
+Take inspiration from the artistic principles demonstrated by Ori and the Will of the Wisps, Rayman Legends and Hollow Knight.
+
+Do not directly copy their characters, environments, artwork, proprietary assets or distinctive fictional worlds.
+
+Crynxsoft must establish its own original artistic identity.
+
+Preserve all working gameplay functionality from Phases 01–08.
+
+This phase must represent a substantial visual transformation rather than merely replacing coloured rectangles with basic textures.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing local Git repository
+- Development stage: Phases 01–08 completed.
+
+The existing project should already contain:
+
+- Functioning MonoGame application.
+- Player controller.
+- Progressive acceleration.
+- Momentum-based movement.
+- Directional braking.
+- Precision jumping.
+- Horizontal dash abilities.
+- Dash cooldown.
+- Airborne dash restrictions.
+- Platform collision physics.
+- High-speed collision handling.
+- Side-scrolling camera.
+- Camera dead zones.
+- Velocity-based lookahead.
+- Sentinel-01 reflex-based patrol drones.
+- Player-drone contact detection.
+- Playing, Victory and Defeat states.
+- Emergency energy relay objective.
+- Restart functionality.
+- Gameplay timer.
+- Attempt counter.
+- Gameplay HUD.
+- Result screens.
+- Blackout District final level.
+- Automated gameplay tests.
+- README.md.
+- AGENTS.md.
+- Existing development documentation.
+
+Inspect the actual implementation before making changes.
+
+Do not assume that previous prompts were implemented exactly as written.
+
+The new Phase 09 artistic specifications supersede the earlier pixel-art direction.
+
+Update outdated artistic instructions in AGENTS.md after approval while preserving existing gameplay, testing and development requirements.
+
+Do not recreate the project, migrate to another game engine or replace the solution.
+
+## 3. Artistic problem statement
+
+The original development environment was intentionally designed as a functional prototype.
+
+However, a presentation consisting primarily of simple rectangular platforms, repetitive textures, small static sprites and basic city silhouettes is insufficient for the intended final visual quality.
+
+The previous pixel-art direction is no longer the target.
+
+The player should feel as though they are exploring an enormous illustrated futuristic world rather than navigating a collection of technical test objects.
+
+The final presentation must establish:
+
+- A meaningful sense of place.
+- Architectural scale.
+- Environmental depth.
+- Atmospheric lighting.
+- Artistic detail.
+- Visual storytelling.
+- Character personality.
+- Fluid motion.
+- Deliberate composition.
+
+Do not interpret high visual quality as simply increasing texture resolution.
+
+A large texture applied to a rectangular platform does not automatically produce a professionally composed environment.
+
+Visual quality must come from the interaction of artwork, composition, lighting, animation, depth and gameplay readability.
+
+## 4. Artistic inspirations
+
+Study the following artistic principles.
+
+### Ori and the Will of the Wisps
+
+Take inspiration from:
+
+- Multilayered environmental depth.
+- Painterly scenery.
+- Atmospheric lighting.
+- Luminous characters.
+- Rich environmental colour.
+- Ambient environmental animation.
+- Detailed visual effects.
+- Carefully composed gameplay scenes.
+
+### Rayman Legends
+
+Take inspiration from:
+
+- Detailed illustrated environments.
+- Expressive character movement.
+- Irregular environmental silhouettes.
+- Seamless visual composition.
+- Distinct environmental identities.
+- Richly decorated playable spaces.
+
+### Hollow Knight
+
+Take inspiration from:
+
+- Strong silhouettes.
+- Atmospheric environments.
+- Monumental architecture.
+- Environmental storytelling.
+- Layered scenery.
+- Restrained interface design.
+- Strong artistic consistency.
+
+Do not recreate screenshots or recognizable locations from these games.
+
+Translate these general artistic principles into an original futuristic science-fiction setting.
+
+## 5. Final Crynxsoft artistic identity
+
+Artistic style name:
+
+Cinematic Painterly Science Fiction.
+
+The visual identity should combine:
+
+- Highly detailed hand-painted-style digital illustration.
+- Stylized science-fiction architecture.
+- Sophisticated metallic materials.
+- Atmospheric industrial environments.
+- Cinematic environmental lighting.
+- Dramatic scale.
+- Selective luminous cyan technology.
+- Controlled red security lighting.
+- Deep environmental shadows.
+- A bright white speedster protagonist.
+
+Avoid:
+
+- Simplistic pixel art.
+- Flat vector illustration.
+- Generic low-detail game sprites.
+- Repetitive rectangular environments.
+- Excessively uniform metallic surfaces.
+- Uncontrolled neon colours.
+- Photorealistic imagery that conflicts with stylized characters.
+- Excessive visual clutter.
+- Generic futuristic backgrounds without environmental identity.
+
+The final world should resemble an illustrated science-fiction environment designed specifically for a side-scrolling game.
+
+## 6. Narrative and environmental context
+
+Crynxsoft takes place inside an enormous technologically advanced metropolis experiencing a catastrophic energy-grid failure.
+
+The protagonist is an original human speedster wearing a predominantly white futuristic suit with silver armour and luminous cyan energy channels.
+
+Following a malfunction within the central energy network:
+
+- Industrial systems have stopped operating.
+- Entire districts have lost power.
+- Transportation infrastructure has collapsed.
+- Automated security systems remain active.
+- Emergency energy-distribution systems are struggling to function.
+
+The protagonist must cross Blackout District and activate the emergency energy relay.
+
+Communicate this narrative primarily through environmental artwork.
+
+The player should see:
+
+- Abandoned infrastructure.
+- Interrupted energy systems.
+- Inactive industrial machinery.
+- Damaged transportation structures.
+- Suspended cables.
+- Emergency lighting.
+- Monumental power-distribution architecture.
+- Partially operational technological facilities.
+
+Do not rely exclusively on written exposition.
+
+## 7. Master colour palette
+
+Use the following colour families as the foundation of the visual identity.
+
+| Colour role | Proposed value |
+|---|---|
+| Deep atmospheric navy | #080F21 |
+| Industrial blue shadow | #142238 |
+| Dark steel | #35465B |
+| Secondary steel | #52667C |
+| Cool metallic silver | #A8B9CC |
+| Protagonist white | #F3F7FF |
+| Energy cyan | #43D2E8 |
+| Luminous energy highlight | #A5F7FF |
+| Security crimson | #FF536D |
+| Emergency amber | #E8B75A |
+
+The palette is not a restriction to ten flat colours.
+
+Use sophisticated intermediate tones, gradients, reflected light, material variation and atmospheric colour shifts.
+
+White and cyan should remain associated with the protagonist and functional energy systems.
+
+Red should primarily communicate Sentinel security units and emergency conditions.
+
+Avoid making every environmental surface equally illuminated.
+
+Use localised contrast to guide the player's attention.
+
+Each level section may introduce a distinctive secondary colour treatment while preserving the shared world identity.
+
+## 8. Visual development before production
+
+Do not begin by generating unrelated individual assets.
+
+First establish the overall gameplay composition.
+
+Generate original visual-development concepts showing representative Crynxsoft gameplay scenes.
+
+These concepts should explore:
+
+- Character scale.
+- Camera framing.
+- Platform silhouettes.
+- Environmental detail.
+- Lighting.
+- Foreground composition.
+- Background depth.
+- Enemy visibility.
+- Objective visibility.
+- Interface placement.
+
+Create at least three representative visual-development concepts:
+
+1. Industrial Rooftops.
+2. Restricted Security Sector.
+3. Emergency Relay Station.
+
+These are artistic reference images, not directly playable level textures.
+
+Review the concepts and establish one consistent artistic direction before generating production-ready assets.
+
+Do not integrate a complete concept illustration as a gameplay screenshot with baked-in characters, platforms or enemies.
+
+Separate production artwork into appropriate rendering layers.
+
+Preserve all concept generations in Assets_generated.
+
+## 9. Master concept-generation prompt
+
+Use the following as a starting point for the initial visual-development stage.
+
+"Create an exceptionally detailed original gameplay art-direction concept for CRYNXSOFT, a cinematic high-resolution illustrated 2D side-scrolling science-fiction platformer. The setting is an enormous futuristic industrial metropolis experiencing a catastrophic energy-grid blackout. Depict monumental industrial architecture, richly illustrated mechanical structures, deep layered environments, damaged transportation infrastructure, suspended technological conduits, atmospheric fog, sophisticated material shading, localized cyan illumination and distant emergency lighting. A small original human speedster wearing elegant white and silver futuristic armour with luminous cyan energy channels traverses the environment. The composition must resemble a beautifully art-directed playable side-scrolling game scene, with clear foreground traversal surfaces, multiple background depth layers, believable architectural scale and a highly readable gameplay silhouette. Painterly digital illustration, detailed hand-painted-style textures, atmospheric perspective, cinematic lighting, refined environmental composition, rich visual storytelling, controlled colour contrast, original artistic identity. Wide 16:9 composition. No pixel art, no simplistic rectangles, no flat vector graphics, no copied franchise characters, no recognizable copyrighted environments, no watermark, no embedded interface text."
+
+Adapt the prompt to each of the selected level sections.
+
+Preserve every actual prompt and output.
+
+Do not claim these concepts are integrated gameplay assets unless they are subsequently prepared and actually displayed in the game.
+
+## 10. Art approval milestone
+
+Before proceeding with the full visual overhaul, present:
+
+- Generated visual-development concepts.
+- Proposed final artistic identity.
+- Proposed character scale.
+- Proposed environmental density.
+- Proposed lighting treatment.
+- Proposed colour relationships.
+- Proposed rendering architecture.
+- Identified technical limitations.
+- Proposed production asset inventory.
+
+Wait for the user's approval of the artistic direction.
+
+Do not spend substantial production effort generating dozens of final assets before establishing a coherent approved style.
+
+If image-generation tools are unavailable within the coding agent, provide the exact generation prompts and required asset specifications.
+
+Do not fabricate generated images.
+
+The user may generate the artwork through a separate AI image-generation tool and supply the approved files.
+
+## 11. Production scope
+
+The complete artistic overhaul may require a substantial number of production asset pieces.
+
+Initial proposed inventory:
+
+| Asset category | Proposed pieces |
+|---|---:|
+| Character artwork and pose sheets | 4 |
+| Sentinel-01 artwork and pose sheets | 2 |
+| Unique section backgrounds | 6 |
+| Midground architectural layers | 6 |
+| Detailed platform modules | 8 |
+| Industrial decorations | 6 |
+| Energy relay artwork | 2 |
+| Foreground silhouettes | 4 |
+| Visual-effect textures | 4 |
+| Total proposed pieces | 42 |
+
+These are proposed production pieces, not necessarily 42 independent image-generation requests.
+
+Multiple prepared pieces may originate from an approved asset sheet.
+
+Do not count multiple crops from a single generated image as independent image-generation outputs for conservative assessment accounting.
+
+Prioritize quality and consistency over total asset count.
+
+### Essential production milestone
+
+Complete:
+
+- Detailed protagonist artwork.
+- Detailed Sentinel-01 artwork.
+- Detailed environmental background artwork.
+- Detailed structural platform artwork.
+- Detailed emergency relay artwork.
+- At least one additional environmental image.
+
+Integrate at least five distinct AI-generated images into the playable game.
+
+### Target production milestone
+
+Expand to:
+
+- Unique backgrounds for all six sections.
+- Additional foreground and midground artwork.
+- Character animation.
+- Improved environmental composition.
+- Atmospheric effects.
+- Professional interface styling.
+
+### Optional extended milestone
+
+Add:
+
+- Additional animation frames.
+- Additional environmental modules.
+- Localized advanced lighting effects.
+- Additional visual variety.
+- Refined transition scenery.
+
+Do not sacrifice a complete playable submission in pursuit of unlimited artistic scope.
+
+## 12. High-resolution rendering strategy
+
+Use 1920 × 1080 as the proposed visual reference resolution.
+
+Do not automatically change the logical gameplay viewport.
+
+Inspect the current viewport, camera system and world-coordinate conventions.
+
+Preserve the established gameplay field of view.
+
+If the current logical viewport is 1280 × 720, a higher-resolution render target or presentation surface may improve artwork presentation without exposing additional gameplay space.
+
+Requirements:
+
+- Preserve existing world coordinates.
+- Preserve gameplay scale.
+- Preserve collision dimensions.
+- Preserve camera framing.
+- Preserve HUD readability.
+- Maintain appropriate aspect ratio.
+- Support consistent scaling.
+
+Where necessary, use a render target and presentation scaling.
+
+Avoid stretching the entire game into an incompatible aspect ratio.
+
+Do not change the player's apparent speed by unintentionally changing the relationship between world units and screen pixels.
+
+Use high-resolution source textures where appropriate.
+
+Select final prepared resolutions according to actual displayed size, texture memory requirements and image quality.
+
+Do not load unnecessary oversized textures.
+
+## 13. Project architecture
+
+Extend the existing architecture toward the following structure where appropriate:
+
+    Crynxsoft/
+        Game1.cs
+        Core/
+            Tuning.cs
+            GameState.cs
+            GameSession.cs
+        Camera/
+            Camera2D.cs
+        Entities/
+            Player.cs
+            PatrolDrone.cs
+            GoalRelay.cs
+        World/
+            Level.cs
+            BlackoutDistrict.cs
+            Platform.cs
+            VisualSection.cs
+        Rendering/
+            GameAssets.cs
+            SceneRenderer.cs
+            BackgroundRenderer.cs
+            ParallaxLayer.cs
+            EnvironmentRenderer.cs
+            PlatformRenderer.cs
+            LightingRenderer.cs
+            VisualSettings.cs
+        Animation/
+            SpriteAnimation.cs
+            AnimationClip.cs
+            PlayerAnimationController.cs
+        Effects/
+            SpeedTrail.cs
+            ParticleSystem.cs
+            EnergyTrail.cs
+            AmbientEffects.cs
+        UI/
+            GameplayHud.cs
+            ResultScreen.cs
+        Content/
+            Content.mgcb
+            Textures/
+                Characters/
+                Enemies/
+                Environments/
+                Platforms/
+                Decorations/
+                Objectives/
+                Effects/
+            Effects/
+            Fonts/
+    Crynxsoft.Tests/
+    Assets_generated/
+    Documentation/
+        Phase09_Art_Direction.md
+        Phase09_Visual_Integration.md
+    README.md
+    AGENTS.md
+
+The proposed structure is a guideline.
+
+Do not introduce unnecessary classes merely to match the proposed file names.
+
+Use the smallest understandable architecture capable of supporting the intended visual quality.
+
+## 14. Separate gameplay and artwork
+
+The existing collision system must remain authoritative.
+
+Visual artwork must not determine:
+
+- Player collision dimensions.
+- Drone collision dimensions.
+- Solid platform coordinates.
+- Solid platform dimensions.
+- Relay activation bounds.
+- Movement physics.
+- Enemy-contact defeat.
+- Falling defeat.
+- Victory conditions.
+
+Detailed irregular artwork may extend below or around the collision rectangles.
+
+However, the top traversable surface must remain visually aligned with actual solid geometry.
+
+Use invisible rectangular collision geometry with sophisticated illustrated environmental surfaces.
+
+The player should see detailed bridges, machinery, industrial rooftops and structural platforms rather than exposed collision rectangles.
+
+Preserve development-only collision visualization for alignment verification.
+
+Do not rebuild the physics system merely to accommodate irregular artwork.
+
+## 15. Multilayered environment composition
+
+Implement a layered visual architecture.
+
+Recommended composition:
+
+### Layer 01 — Atmospheric sky
+
+Contains:
+
+- Distant sky.
+- Atmospheric colour gradients.
+- Distant clouds or haze.
+- Broad environmental lighting.
+
+Suggested camera-relative movement: 0–5%.
+
+### Layer 02 — Distant metropolis
+
+Contains:
+
+- Distant futuristic skyline.
+- Monumental towers.
+- Faraway technological structures.
+- Sparse environmental lights.
+
+Suggested camera-relative movement: 8–15%.
+
+### Layer 03 — Background architecture
+
+Contains:
+
+- Large industrial buildings.
+- Mechanical frameworks.
+- Suspended infrastructure.
+- Distant industrial facilities.
+
+Suggested camera-relative movement: 20–30%.
+
+### Layer 04 — Midground scenery
+
+Contains:
+
+- Closer energy conduits.
+- Structural machinery.
+- Industrial pipes.
+- Mechanical installations.
+- Detailed architectural surfaces.
+
+Suggested camera-relative movement: 40–65%.
+
+### Layer 05 — Gameplay environment
+
+Contains:
+
+- Solid structural artwork.
+- Player.
+- Sentinel-01 drones.
+- Emergency energy relay.
+- Gameplay-relevant visual effects.
+
+Camera-relative movement: 100%.
+
+### Layer 06 — Foreground scenery
+
+Contains:
+
+- Dark structural silhouettes.
+- Nearby pipes.
+- Architectural framing.
+- Suspended foreground details.
+
+Suggested camera-relative movement: 110–125%.
+
+### Layer 07 — Atmospheric effects
+
+Contains:
+
+- Rain.
+- Fog.
+- Dust.
+- Light shafts.
+- Luminous particles.
+- Localized illumination.
+
+Movement depends on the individual effect.
+
+### Layer 08 — Interface
+
+Contains:
+
+- Gameplay HUD.
+- Objective guidance.
+- Timer.
+- Result screens.
+
+Camera-relative movement: 0%.
+
+These factors are initial artistic guidelines.
+
+Verify the actual visual results.
+
+Avoid disorienting movement.
+
+Foreground scenery must not obscure the player, enemies or essential traversal surfaces.
+
+## 16. Parallax rendering implementation
+
+Implement a reusable lightweight parallax layer representation.
+
+Possible properties:
+
+- Texture.
+- World or section anchor.
+- Horizontal movement factor.
+- Vertical movement factor.
+- Texture scale.
+- Tint.
+- Opacity.
+- Repetition behaviour.
+- Render order.
+- Associated level section.
+
+Calculate visual positions from the actual camera position.
+
+Avoid applying the camera transformation twice.
+
+Ensure that:
+
+- Distant layers move more slowly than gameplay objects.
+- Midground layers contribute meaningful depth.
+- Foreground layers communicate proximity.
+- Vertical camera movement remains visually coherent.
+- Restart restores consistent composition.
+- Terminal states preserve a stable presentation.
+
+Handle textures according to their actual composition.
+
+Some textures may support horizontal repetition.
+
+Others may require unique placement or carefully overlapping section artwork.
+
+Do not stretch a single detailed city image across the entire world.
+
+Avoid visible texture seams and abrupt environmental transitions.
+
+## 17. Redesign of Blackout District
+
+Preserve the six existing gameplay sections.
+
+Give every section a distinctive artistic identity.
+
+The level should feel like a continuous journey through interconnected locations within one enormous industrial district.
+
+Do not make every section use the same background, colours and architectural silhouettes.
+
+Use deliberate visual transitions between environments.
+
+The artwork should communicate the progression toward the emergency relay.
+
+## 18. Section 01 — Emergency Departure
+
+Artistic theme:
+
+Abandoned metropolitan industrial access complex.
+
+Visual identity:
+
+- Monumental mechanical entrance structures.
+- Massive industrial doors.
+- Abandoned machinery.
+- Layered service corridors.
+- Suspended electrical conduits.
+- Inactive industrial lighting.
+- Sparse operational cyan emergency lights.
+- Atmospheric steam.
+- Detailed structural surfaces.
+
+Lighting:
+
+- Deep navy shadows.
+- Cool reflected industrial illumination.
+- Controlled amber emergency accents.
+- Localized cyan lighting near operational systems.
+
+Composition:
+
+- Establish architectural scale.
+- Make the small white protagonist immediately recognizable.
+- Keep the introductory traversal route exceptionally readable.
+- Avoid excessive foreground obstruction.
+
+### Generation prompt
+
+"Create a highly detailed original panoramic environment artwork for the Emergency Departure area of CRYNXSOFT, a cinematic illustrated 2D science-fiction platformer. Depict an enormous abandoned futuristic industrial access complex during a metropolitan blackout, with monumental mechanical gates, layered industrial architecture, abandoned machinery, suspended energy conduits, intricate structural details, inactive technological systems, sparse cyan emergency lighting and atmospheric steam. Sophisticated painterly digital illustration, rich hand-painted-style environmental detail, cinematic composition, deep atmospheric perspective, dramatic architectural scale, cool navy and metallic steel palette, subtle amber emergency accents. Designed as a side-scrolling game environment layer, clear horizontal composition, no characters, no enemies, no baked gameplay objects, no interface text, no watermark, no pixel art, no simplistic rectangular illustration."
+
+## 19. Section 02 — Industrial Rooftops
+
+Artistic theme:
+
+High-altitude industrial metropolis.
+
+Visual identity:
+
+- Vast futuristic skyscrapers.
+- Detailed rooftop installations.
+- Industrial ventilation structures.
+- Suspended maintenance walkways.
+- Distant illuminated windows.
+- Deep urban chasms.
+- Mechanical support frameworks.
+- Atmospheric rain.
+
+Lighting:
+
+- Cool atmospheric blue.
+- Reflected cyan illumination.
+- Dark metallic architecture.
+- Sparse distant illuminated windows.
+
+Composition:
+
+- Communicate altitude and environmental depth.
+- Create a dramatic sense of scale.
+- Clearly separate distant buildings from playable surfaces.
+- Preserve readability during elevated traversal.
+
+### Generation prompt
+
+"Create an exceptionally detailed original panoramic environment artwork for the Industrial Rooftops area of CRYNXSOFT, an illustrated cinematic 2D side-scrolling science-fiction platformer. Depict an enormous futuristic metropolis viewed from high industrial rooftops during a citywide blackout, towering skyscrapers, suspended maintenance infrastructure, detailed ventilation systems, mechanical rooftop structures, distant illuminated windows, immense urban chasms and atmospheric rain. Painterly digital illustration, intricate hand-painted-style architectural details, sophisticated metallic materials, layered atmospheric perspective, cinematic cool-blue lighting, controlled cyan accents, dramatic architectural scale. Wide horizontal game environment composition, strong depth separation, no characters, no enemies, no embedded interface, no watermark, no pixel art, no simplistic flat vector graphics."
+
+## 20. Section 03 — Collapsed Infrastructure
+
+Artistic theme:
+
+Damaged industrial transportation network.
+
+Visual identity:
+
+- Fractured transportation structures.
+- Broken mechanical bridges.
+- Suspended structural components.
+- Abandoned transportation machinery.
+- Interrupted power conduits.
+- Monumental support structures.
+- Vast industrial gaps.
+- Atmospheric dust.
+
+Lighting:
+
+- Dark industrial blue.
+- Metallic reflected light.
+- Restrained emergency amber.
+- Localized damaged cyan energy systems.
+
+Composition:
+
+- Emphasize the scale of damaged infrastructure.
+- Clearly communicate traversable surfaces and gaps.
+- Use detailed irregular silhouettes around the existing collision rectangles.
+- Avoid placing decorative bridge artwork across actual non-traversable gaps.
+
+### Generation prompt
+
+"Create a highly detailed original environmental artwork for the Collapsed Infrastructure area of CRYNXSOFT, a cinematic high-resolution illustrated 2D science-fiction platformer. Depict the remains of a monumental futuristic industrial transportation network after a catastrophic energy-grid failure, fractured mechanical bridges, immense support structures, damaged suspended infrastructure, abandoned transport machinery, interrupted energy conduits, deep industrial chasms and atmospheric dust. Rich painterly digital illustration, sophisticated hand-painted-style metallic textures, cinematic architectural composition, dramatic scale, deep navy shadows, restrained cyan and emergency amber lighting, layered environmental depth. Wide horizontal side-scrolling game environment composition. No characters, no enemies, no interface text, no watermark, no pixel art, no simplistic geometric prototype graphics."
+
+## 21. Section 04 — Restricted Security Sector
+
+Artistic theme:
+
+Abandoned automated security facility.
+
+Visual identity:
+
+- Monumental industrial security architecture.
+- Heavy mechanical access doors.
+- Automated surveillance infrastructure.
+- Recessed mechanical installations.
+- Red emergency lighting.
+- Security monitoring structures.
+- Detailed metallic frameworks.
+- Dark technological corridors.
+
+Lighting:
+
+- Deep industrial navy.
+- Restrained crimson emergency illumination.
+- White and silver metallic highlights.
+- Limited cyan operational systems.
+
+Composition:
+
+- Communicate a more threatening atmosphere through colour and architecture.
+- Preserve the distinctive red optical sensors of Sentinel-01.
+- Do not allow environmental red lighting to make drones difficult to identify.
+- Keep patrol platforms visually readable.
+
+### Generation prompt
+
+"Create an extraordinarily detailed original environmental artwork for the Restricted Security Sector of CRYNXSOFT, an illustrated cinematic 2D side-scrolling science-fiction platformer. Depict a monumental abandoned futuristic automated security facility during a metropolitan blackout, heavy mechanical architecture, massive access gates, intricate industrial support frameworks, surveillance infrastructure, recessed technological machinery and restrained crimson emergency lighting. High-resolution painterly digital illustration, sophisticated metallic material shading, dramatic environmental scale, atmospheric perspective, deep midnight-navy shadows, controlled red and subtle cyan illumination, rich hand-painted-style architectural detail. Wide side-scrolling game environment composition with clearly separated depth layers. No characters, no enemy sprites, no weapons, no interface text, no watermark, no pixel art, no simplistic flat geometric environment."
+
+## 22. Section 05 — Energy Relay Approach
+
+Artistic theme:
+
+Monumental metropolitan energy-distribution infrastructure.
+
+Visual identity:
+
+- Enormous power conduits.
+- Massive mechanical structures.
+- Large industrial energy installations.
+- Layered technological frameworks.
+- Increasing cyan illumination.
+- Suspended energy-distribution systems.
+- Dramatic architectural depth.
+
+Lighting:
+
+- Rich cyan energy illumination.
+- Deep navy atmospheric shadows.
+- Silver reflective surfaces.
+- Controlled contrast around significant machinery.
+
+Composition:
+
+- Establish increasing visual importance.
+- Create a sense of approaching the final objective.
+- Make the architecture feel larger and more elaborate.
+- Preserve the visibility of the final major traversal challenges.
+
+### Generation prompt
+
+"Create a spectacular highly detailed original environmental artwork for the Energy Relay Approach of CRYNXSOFT, a cinematic illustrated 2D science-fiction platformer. Depict monumental futuristic metropolitan energy-distribution infrastructure, enormous technological conduits, massive industrial power installations, elaborate mechanical support structures, suspended energy systems and increasing luminous cyan illumination. Rich high-resolution painterly digital illustration, sophisticated hand-painted-style industrial textures, cinematic atmospheric lighting, dramatic architectural scale, multiple layers of environmental depth, deep navy shadows and cool silver metallic highlights. The environment should communicate that the player is approaching an enormously important technological facility. Wide horizontal side-scrolling game composition. No characters, no enemies, no interface text, no watermark, no pixel art, no simplistic vector graphics."
+
+## 23. Section 06 — Emergency Relay Station
+
+Artistic theme:
+
+Monumental emergency energy chamber.
+
+Visual identity:
+
+- Vast futuristic technological chamber.
+- Enormous architectural support structures.
+- Elaborately illustrated mechanical installations.
+- Powerful localized cyan lighting.
+- Deep architectural shadows.
+- Dramatic energy infrastructure.
+- A clear sense of arrival.
+
+Lighting:
+
+- Strong cyan focal illumination.
+- Controlled white highlights.
+- Deep blue shadows.
+- Subtle atmospheric light shafts.
+
+Composition:
+
+- Establish the final objective as the visual centrepiece.
+- Create a memorable final environment.
+- Make the final approach calm and visually rewarding.
+- Preserve the player's silhouette.
+- Support the existing victory transition.
+
+### Generation prompt
+
+"Create a breathtaking original cinematic environmental artwork for the Emergency Relay Station of CRYNXSOFT, a high-resolution illustrated 2D science-fiction platformer. Depict a monumental futuristic emergency power chamber, vast industrial architectural supports, intricately illustrated technological machinery, enormous energy-distribution infrastructure, dramatic cyan atmospheric illumination, deep metallic-blue shadows and sophisticated mechanical details. The composition should communicate wonder, architectural scale and a satisfying sense of arrival at the end of a journey. Painterly digital illustration, refined hand-painted-style textures, cinematic lighting, rich atmospheric depth, elegant environmental composition, localized luminous energy accents. Wide horizontal side-scrolling game environment artwork. Leave a clearly composed focal area for a separately rendered emergency energy relay objective. No characters, no enemies, no embedded objective sprite, no interface text, no watermark, no pixel art."
+
+## 24. Environmental asset separation
+
+For each approved environment concept, prepare independent production assets where necessary.
+
+Possible components:
+
+- Distant skyline.
+- Background architecture.
+- Midground structures.
+- Foreground silhouettes.
+- Traversable structural artwork.
+- Decorative machinery.
+- Atmospheric overlays.
+- Localized light textures.
+
+Do not flatten all visual elements into one background image when depth separation is necessary.
+
+Where an image is generated specifically for an independent layer, preserve that layer's intended transparency.
+
+Where assets are manually separated or cropped from generated images, document the preparation process.
+
+Keep source artwork and prepared production derivatives separate.
+
+## 25. Structural platform redesign
+
+Replace repetitive rectangular platform rendering with detailed illustrated industrial structural modules.
+
+Possible structural categories:
+
+1. Industrial access flooring.
+2. Rooftop structural platforms.
+3. Suspended maintenance walkways.
+4. Reinforced industrial bridges.
+5. Damaged transportation platforms.
+6. Mechanical support structures.
+7. Energy-distribution platforms.
+8. Emergency relay flooring.
+
+Each platform type should possess:
+
+- Distinctive material detailing.
+- Sophisticated metallic shading.
+- Structural depth.
+- Irregular decorative silhouettes.
+- Clearly recognizable upper traversal surfaces.
+- Consistent side-view perspective.
+
+Do not require every individual production platform to have entirely unique artwork.
+
+Use modular variation and decorative overlays to reduce repetition.
+
+### Rendering requirements
+
+The traversable upper boundary must align with the existing collision rectangle.
+
+Decorative structures may extend below the collision surface.
+
+Irregular artwork must not imply that empty space is solid.
+
+Damaged edges must not create misleading visual gaps inside solid collision geometry.
+
+Where a generated module does not align with gameplay geometry, prepare appropriate visual regions instead of modifying physics.
+
+### Generation prompt
+
+"Create an original high-resolution illustrated modular industrial platform asset set for CRYNXSOFT, a cinematic painterly 2D science-fiction platformer. Include richly detailed futuristic metal walkways, reinforced structural flooring, elaborate mechanical support frameworks, industrial panel surfaces, suspended infrastructure, intricate bolts and material details, subtle wear, localized cyan technological illumination and deep metallic-blue shadows. Strict orthographic side-view game presentation. The top traversable surfaces must remain clearly readable and horizontally aligned, while the underside and decorative edges contain sophisticated irregular industrial silhouettes. Refined hand-painted-style digital illustration, cinematic material shading, consistent environmental design, no pixel art, no simplistic rectangular tiles, no isometric perspective, no characters, no text, no watermark. Isolated modular structural assets suitable for separate preparation and integration into a side-scrolling game."
+
+## 26. Protagonist redesign
+
+Completely replace the previous simplistic character-art direction.
+
+The protagonist must become a distinctive original speedster.
+
+Visual identity:
+
+- Human character.
+- Elegant predominantly white futuristic suit.
+- Silver armour components.
+- Dark technological undersuit.
+- Luminous cyan energy channels.
+- Streamlined technological helmet.
+- Distinctive cyan visor.
+- Refined futuristic gloves.
+- Aerodynamic boots.
+- Sophisticated material shading.
+- Strong readable silhouette.
+
+The design should communicate speed through visual form and movement rather than exaggerated armour size.
+
+Avoid:
+
+- Existing superhero designs.
+- Recognizable franchise elements.
+- Excessive armour complexity.
+- Large capes.
+- Weapons.
+- Overly bulky mechanical structures.
+- Decorative elements that make gameplay collisions misleading.
+
+The character should remain clearly recognizable when viewed at actual gameplay size.
+
+### Character design generation prompt
+
+"Create an exceptionally detailed original human speedster character design for CRYNXSOFT, a cinematic high-resolution illustrated 2D science-fiction platformer. The character wears an elegant predominantly white futuristic technological suit, refined silver armour components, dark navy undersuit materials, sophisticated luminous cyan energy channels, a streamlined technological helmet with a distinctive cyan visor, aerodynamic gloves and futuristic boots. The design should communicate extraordinary speed, agility and technological sophistication. Highly detailed painterly digital illustration, refined hand-painted-style material rendering, elegant aerodynamic visual language, controlled cinematic highlights, strong readable silhouette, sophisticated white and silver materials. Full-body orthographic side-view character facing right, neutral gameplay-ready stance, complete character visible, isolated transparent background where supported. Original character design, no existing superheroes, no copied franchise elements, no weapons, no scenery, no text, no watermark, no pixel art, no simplistic vector illustration."
+
+## 27. Character production sheet
+
+After approving the protagonist's identity, create a consistent production character sheet.
+
+Required views and poses:
+
+- Neutral standing pose.
+- Running pose reference.
+- Rising jump pose.
+- Falling pose.
+- Dash pose.
+- Landing pose.
+
+Use the approved character artwork as a reference where supported.
+
+Maintain:
+
+- Identical armour design.
+- Consistent helmet shape.
+- Consistent visor design.
+- Consistent colour placement.
+- Consistent body proportions.
+- Consistent visual scale.
+- Consistent side-view orientation.
+- Consistent lighting direction.
+
+Do not redesign the character independently for every pose.
+
+Do not accept an animation sheet whose frames visibly change character identity.
+
+AI-generated sprite sheets may require manual preparation and alignment.
+
+Inspect individual frames.
+
+Correct inconsistent cropping and transparent padding.
+
+Do not assume generated sheets contain perfectly equal frame cells.
+
+## 28. Character animation architecture
+
+Implement lightweight sprite animation using the existing gameplay state as the authoritative source.
+
+Suggested visual states:
+
+- Idle.
+- Running.
+- Rising.
+- Falling.
+- Dashing.
+- Landing.
+
+Do not introduce a separate gameplay movement system.
+
+Recommended target animation scope:
+
+| State | Suggested frames |
+|---|---:|
+| Idle | 4–6 |
+| Running | 8–12 |
+| Rising | 2–3 |
+| Falling | 2–3 |
+| Dash | 3–5 |
+| Landing | 2–3 |
+
+These are production targets, not mandatory fixed frame counts.
+
+Use fewer frames if the available approved artwork remains more consistent and visually polished.
+
+Prioritize:
+
+1. A convincing running animation.
+2. A distinctive dash pose.
+3. Readable airborne poses.
+4. A subtle idle animation.
+5. Landing feedback.
+
+### Animation requirements
+
+- Use delta-time-based animation.
+- Maintain stable sprite anchors.
+- Maintain consistent frame dimensions after preparation.
+- Preserve facing direction.
+- Prevent animation frames from changing collision bounds.
+- Avoid frame-dependent physics.
+- Avoid excessive visual stretching.
+- Avoid animation-state conflicts.
+
+Animation speed may respond to the player's actual running speed within a controlled range.
+
+Do not allow the animation controller to modify the player's production velocity.
+
+## 29. Character sprite alignment
+
+Use a documented visual anchor convention.
+
+Recommended convention:
+
+Bottom-centre sprite anchor aligned with the bottom-centre of the player's gameplay collision bounds.
+
+Requirements:
+
+- Feet align with the actual traversable surface.
+- The player does not appear to float.
+- The player does not appear substantially embedded in geometry.
+- Animation frames do not visibly jump around due to inconsistent transparent margins.
+- Horizontal flipping preserves alignment.
+- The character remains readable during rapid movement.
+
+Use render-only offsets where necessary.
+
+Preserve floating-point gameplay positions.
+
+Do not derive player collision dimensions from texture dimensions.
+
+## 30. Sentinel-01 redesign
+
+Transform the basic drone into an intricately designed original industrial security unit.
+
+Visual identity:
+
+- Detailed metallic mechanical housing.
+- Refined dark steel materials.
+- Silver structural components.
+- Distinctive red optical sensor.
+- Sophisticated mechanical joints.
+- Controlled cyan technological details.
+- Compact readable silhouette.
+- Appropriate platform-supported locomotion.
+
+The drone must remain clearly distinct from the white protagonist.
+
+The visual design must not imply unimplemented abilities.
+
+### Generation prompt
+
+"Create an exceptionally detailed original autonomous industrial security drone named SENTINEL-01 for CRYNXSOFT, a cinematic high-resolution illustrated 2D science-fiction platformer. Design a compact advanced mechanical patrol unit with intricately illustrated dark metallic steel housing, reinforced silver armour components, sophisticated mechanical joints, a distinctive luminous red optical sensor, restrained cyan technological details and compact platform-supported locomotion components. The drone belongs to an enormous abandoned futuristic industrial metropolis experiencing a blackout. Refined painterly digital illustration, highly detailed hand-painted-style metallic textures, cinematic material shading, deep navy shadows, controlled localized illumination and a strong readable mechanical silhouette. Strict orthographic side view facing right, complete isolated subject, transparent background where supported. No weapons, no projectiles, no existing franchise designs, no text, no watermark, no scenery, no pixel art, no simplistic vector graphics."
+
+## 31. Sentinel-01 animation
+
+Introduce lightweight visual movement where approved artwork permits.
+
+Possible animation:
+
+- Mechanical locomotion.
+- Subtle body movement.
+- Controlled sensor illumination.
+- Small mechanical component movement.
+- Directional orientation changes.
+
+Suggested target:
+
+Four to eight consistent locomotion frames.
+
+Do not introduce new AI states.
+
+Do not modify:
+
+- Patrol speed.
+- Patrol boundaries.
+- Obstacle detection.
+- Platform-edge detection.
+- Contact detection.
+- Reset behaviour.
+- Simple reflex-agent classification.
+
+All drone animation remains a presentation of existing gameplay behaviour.
+
+## 32. Emergency Energy Relay redesign
+
+The relay must become a visually memorable final objective.
+
+The current small procedural station should be replaced with a richly illustrated technological centrepiece.
+
+Visual identity:
+
+- Monumental technological construction.
+- Elaborate industrial housing.
+- Sophisticated silver and steel structures.
+- Powerful central cyan energy core.
+- Detailed mechanical components.
+- Localized reflected illumination.
+- Distinctive technological silhouette.
+
+The relay may visually extend beyond its existing activation bounds.
+
+Ensure that the player can understand where to approach.
+
+Do not modify automatic activation or victory conditions.
+
+### Generation prompt
+
+"Create a spectacular original emergency energy relay station for CRYNXSOFT, a cinematic high-resolution illustrated 2D science-fiction platformer. Design a monumental futuristic backup power device with intricately illustrated dark metallic housing, elaborate silver structural frameworks, sophisticated technological conduits, layered mechanical components and a powerful luminous cyan central energy core. The relay should appear essential to restoring energy to an enormous metropolitan district. Refined painterly digital illustration, rich hand-painted-style material rendering, dramatic architectural scale, controlled cinematic illumination, deep navy shadows, luminous cyan and white energy highlights, distinctive technological silhouette. Orthographic side-view presentation, complete isolated device, transparent background where supported, suitable for integration as a final gameplay objective. No characters, no existing franchise references, no text, no watermark, no pixel art."
+
+Create an activated visual state using either a prepared alternate asset or controlled lighting and tint effects.
+
+Preserve the production relay activation geometry.
+
+## 33. Decorative environmental artwork
+
+Generate and prepare a reusable collection of detailed industrial decorations.
+
+Suggested categories:
+
+- Industrial power cabinets.
+- Mechanical ventilation structures.
+- Large energy conduits.
+- Suspended cables.
+- Structural support columns.
+- Abandoned technological machinery.
+- Industrial access doors.
+- Mechanical pipe systems.
+- Damaged architectural components.
+- Emergency lighting fixtures.
+
+Decorative assets should complement each section's identity.
+
+Avoid identical repetitive placement.
+
+Use meaningful variations in:
+
+- Scale.
+- Orientation.
+- Tint.
+- Depth layer.
+- Position.
+- Visibility.
+
+Decorative artwork remains non-collidable unless existing gameplay geometry explicitly defines corresponding collision surfaces.
+
+Do not create decorative objects that misleadingly appear to support the player.
+
+## 34. Foreground composition
+
+Introduce carefully placed foreground artwork.
+
+Possible elements:
+
+- Dark industrial support beams.
+- Nearby mechanical silhouettes.
+- Suspended foreground cables.
+- Architectural framing.
+- Large pipes.
+- Dark structural columns.
+
+Foreground scenery should create a sense of environmental depth and scale.
+
+Requirements:
+
+- Avoid blocking the player.
+- Avoid hiding Sentinel-01.
+- Avoid obscuring platform boundaries.
+- Avoid obscuring mandatory landing surfaces.
+- Avoid covering the final relay.
+- Avoid visually masking important interface elements.
+
+Where a foreground element passes near the player, consider controlled transparency.
+
+Use foreground artwork sparingly.
+
+Do not prioritize environmental complexity over gameplay readability.
+
+## 35. Cinematic lighting architecture
+
+Implement an achievable layered lighting approach within MonoGame.
+
+Begin with lightweight techniques:
+
+- Soft transparent light textures.
+- Localized additive illumination.
+- Environmental light overlays.
+- Controlled ambient tinting.
+- Section-specific colour treatment.
+- Character energy illumination.
+- Relay energy illumination.
+
+Where appropriate, use render targets for compositing.
+
+Use custom shaders only if a simpler implementation cannot achieve the required visual effect.
+
+Do not introduce a complete physically based lighting engine.
+
+The objective is cinematic artistic presentation, not physically accurate light simulation.
+
+### Lighting categories
+
+- Ambient environmental lighting.
+- Localized technological lighting.
+- Security lighting.
+- Player energy lighting.
+- Relay illumination.
+- Atmospheric light shafts.
+- Optional subtle reflected-light effects.
+
+Ensure that important gameplay elements remain visible.
+
+Avoid excessive bloom.
+
+Avoid making the whole screen cyan or red.
+
+Use light to establish visual hierarchy.
+
+## 36. Lighting implementation stages
+
+Implement lighting incrementally.
+
+### Stage A — Artistic baseline
+
+Use the approved artwork's existing painted lighting.
+
+Ensure the textures look coherent before adding real-time effects.
+
+### Stage B — Local illumination
+
+Introduce controlled additive light sprites around:
+
+- Player energy channels.
+- Selected industrial machinery.
+- Sentinel optical sensors.
+- Emergency energy relay.
+
+### Stage C — Atmospheric lighting
+
+Introduce carefully positioned atmospheric overlays and subtle light shafts.
+
+### Stage D — Optional post-processing
+
+If justified, introduce a restrained bloom or colour-grading effect.
+
+Measure its performance and inspect its gameplay readability.
+
+Do not introduce a large post-processing pipeline solely to increase technical complexity.
+
+Use a graceful fallback if advanced effects are unavailable.
+
+## 37. Atmospheric fog
+
+Introduce environmental fog or haze to reinforce depth.
+
+Possible implementation:
+
+- Large translucent fog textures.
+- Slowly moving atmospheric layers.
+- Section-specific fog colour.
+- Controlled opacity.
+- Layer-dependent movement.
+
+Requirements:
+
+- Fog remains visually subordinate to gameplay.
+- Fog does not obscure platform edges.
+- Fog does not obscure enemies.
+- Fog does not obscure the player.
+- Fog does not change collision geometry.
+- Fog movement remains delta-time based.
+
+Use different atmospheric densities for different environmental sections where appropriate.
+
+Avoid covering the entire screen with a uniform opaque layer.
+
+## 38. Rain and environmental particles
+
+Introduce lightweight ambient effects where they support the environment.
+
+Suggested effects:
+
+- Rain in rooftop environments.
+- Drifting dust in collapsed infrastructure.
+- Subtle steam near industrial machinery.
+- Small luminous particles near operational energy systems.
+- Atmospheric particles around the final relay.
+
+Implement a bounded particle system if the existing architecture does not provide one.
+
+Possible particle properties:
+
+- Position.
+- Velocity.
+- Lifetime.
+- Remaining lifetime.
+- Scale.
+- Opacity.
+- Texture.
+- Colour.
+- Associated effect type.
+
+Requirements:
+
+- Use delta time.
+- Bound active particle counts.
+- Reuse shared resources.
+- Avoid unnecessary per-frame allocations.
+- Preserve gameplay readability.
+- Preserve correct restart behaviour.
+- Do not introduce gameplay collisions.
+
+Avoid excessive particle density.
+
+Avoid frequent bright flashes.
+
+Consider a reduced-effects option where appropriate.
+
+## 39. Speedster visual effects
+
+Replace basic rectangular afterimages with visually sophisticated energy feedback.
+
+The player's movement should communicate acceleration, momentum and extraordinary speed.
+
+Suggested effect categories:
+
+### Ordinary movement
+
+- Subtle character-associated cyan illumination.
+- Controlled movement particles.
+- Small surface-contact effects.
+
+### High-speed running
+
+- Luminous directional energy trails.
+- Translucent character afterimages.
+- Subtle motion streaks.
+- Controlled energy particles.
+
+### Dash
+
+- Distinctive energetic dash pose.
+- Short luminous cyan and white trail.
+- Brief directional energy streaks.
+- Controlled expanding energy accents.
+- Strong but readable acceleration feedback.
+
+### Jumping
+
+- Small surface-departure particles.
+- Appropriate airborne character pose.
+
+### Landing
+
+- Subtle localized surface-contact effect.
+- Short landing animation.
+
+Do not use exaggerated full-screen effects that obscure traversal.
+
+Do not add gameplay abilities.
+
+Visual effects must communicate actual existing gameplay states.
+
+## 40. Energy-trail rendering
+
+Develop a lightweight energy-trail renderer.
+
+Possible approaches:
+
+- Tinted character afterimages.
+- Textured trail segments.
+- A bounded strip of world-space trail points.
+- Fading directional energy sprites.
+- Carefully composed additive energy textures.
+
+Select the simplest approach capable of achieving a fluid and polished appearance.
+
+Requirements:
+
+- Trail positions remain in world space.
+- Trails respond correctly to player speed.
+- Trails respond correctly to dash direction.
+- Trails fade naturally.
+- Trail collections remain bounded.
+- Trails do not become collision objects.
+- Restart clears all temporary trail state.
+- Camera movement does not misalign trails.
+
+Do not introduce a complex particle simulation if a smaller controlled implementation produces a better result.
+
+## 41. Subtle camera presentation effects
+
+Preserve the existing camera tracking system.
+
+Optional render-only presentation effects may include:
+
+- Very subtle dash-related camera displacement.
+- Controlled visual emphasis during relay activation.
+- Minor localized landing feedback.
+
+These effects must not alter:
+
+- Gameplay camera bounds.
+- Player movement.
+- Collision geometry.
+- Enemy behaviour.
+- Objective activation.
+- Gameplay field of view.
+
+Avoid aggressive camera shaking.
+
+Avoid disorienting zoom changes.
+
+Provide a way to disable significant motion effects if introduced.
+
+The camera must remain predictable during precision platforming.
+
+## 42. Environmental animation
+
+Make the world feel active without introducing additional gameplay systems.
+
+Possible visual-only animations:
+
+- Slowly moving distant machinery.
+- Subtle light intensity changes.
+- Drifting steam.
+- Moving atmospheric particles.
+- Animated energy conduits.
+- Controlled mechanical decoration movement.
+- Localized relay energy motion.
+
+Do not introduce moving collision platforms.
+
+Do not allow environmental animation to alter the existing level geometry.
+
+Prefer a small number of visually meaningful animations over widespread repetitive movement.
+
+## 43. Environmental transitions
+
+The six Blackout District sections must connect visually.
+
+Avoid abrupt changes where one background suddenly disappears and another appears.
+
+Possible approaches:
+
+- Overlapping environmental artwork.
+- Section-specific blend zones.
+- Gradual background crossfades.
+- Architectural transition structures.
+- Slowly changing atmospheric tint.
+- Shared decorative elements.
+
+Keep transition behaviour simple.
+
+Transitions are presentation-only.
+
+Do not introduce loading screens or separate gameplay scenes.
+
+Do not modify the underlying continuous world.
+
+Verify transitions while moving both left and right.
+
+Restart must restore the correct initial visual composition.
+
+## 44. Professional interface redesign
+
+Refine the existing HUD and result screens.
+
+The interface should resemble a carefully designed game interface rather than a development overlay.
+
+Use:
+
+- Elegant typography.
+- Consistent spacing.
+- Minimal visual clutter.
+- Restrained cyan accents.
+- Controlled translucent backgrounds.
+- Clear information hierarchy.
+- Consistent graphic language.
+
+Preserve:
+
+- Current objective.
+- Gameplay timer.
+- Attempt counter.
+- Dash availability.
+- Essential controls.
+- Victory information.
+- Defeat reason.
+- Restart instructions.
+
+Do not obscure the environmental artwork with oversized persistent panels.
+
+Prefer a restrained top-corner layout.
+
+Essential instructions must remain readable.
+
+Use real rendered text for important information rather than embedding text into generated images.
+
+Preserve existing font licensing and content-pipeline requirements.
+
+## 45. Victory presentation
+
+Preserve the existing Victory state.
+
+Improve the presentation with:
+
+- Activated relay illumination.
+- A visually satisfying energy-state change.
+- Controlled localized lighting.
+- Refined result-screen typography.
+- A restrained success interface.
+
+Suggested presentation:
+
+    CRYNXSOFT
+
+    MISSION COMPLETE
+
+    Emergency relay activated.
+
+    Completion Time
+    Attempt Number
+
+    R — Restart
+    ESC — Exit
+
+Do not introduce a lengthy mandatory cinematic.
+
+Preserve immediate restart availability.
+
+If a short visual-only activation animation is introduced, keep it independent from gameplay simulation and ensure the result interface remains responsive.
+
+## 46. Defeat presentation
+
+Preserve the existing Defeat state.
+
+Use:
+
+- Restrained red interface accents.
+- Refined typography.
+- A subtle darkened world presentation.
+- Clear failure reason.
+- Readable retry instructions.
+
+Avoid graphic depictions or disturbing effects.
+
+Avoid rapid flashing.
+
+Do not introduce additional failure delays.
+
+The player must remain able to restart immediately.
+
+## 47. Rendering order
+
+Implement a predictable rendering order.
+
+Recommended sequence:
+
+1. Clear the graphics device.
+2. Render atmospheric sky.
+3. Render distant skyline.
+4. Render background architecture.
+5. Render midground scenery.
+6. Render decorative world-space objects behind gameplay.
+7. Render detailed solid structural artwork.
+8. Render the emergency energy relay.
+9. Render Sentinel-01 sprites.
+10. Render player afterimages and energy trails.
+11. Render the animated player.
+12. Render gameplay-related particles.
+13. Render foreground scenery.
+14. Composite localized lighting where appropriate.
+15. Render atmospheric overlays.
+16. Render optional final presentation effects.
+17. Render development-only debug geometry where enabled.
+18. Render the screen-space HUD.
+19. Render victory or defeat interfaces.
+
+Adapt the sequence to the actual MonoGame architecture.
+
+Avoid unnecessary SpriteBatch.Begin and End calls.
+
+Use appropriate blending modes.
+
+Do not apply the camera transformation to screen-space interface elements.
+
+Restore required render states between passes.
+
+## 48. Texture sampling and image quality
+
+The new art direction is high-resolution painterly illustration, not pixel art.
+
+Do not automatically retain PointClamp as the universal texture-sampling mode.
+
+Evaluate appropriate MonoGame sampling modes according to actual texture characteristics.
+
+Use suitable linear filtering for smoothly rendered high-resolution illustrated assets where appropriate.
+
+Requirements:
+
+- Avoid unwanted jagged edges.
+- Avoid unnecessary blurring.
+- Preserve texture detail.
+- Preserve alpha transparency.
+- Avoid visible colour fringes.
+- Avoid incorrect transparent-edge interpolation.
+- Preserve stable visual quality during camera movement.
+
+Use correct premultiplied-alpha handling.
+
+Verify actual content-pipeline processing behaviour.
+
+Do not apply arbitrary image downscaling that destroys the intended detail.
+
+## 49. MonoGame content pipeline
+
+Preserve the existing content pipeline.
+
+Organize production assets into clear categories.
+
+Suggested structure:
+
+    Content/
+        Textures/
+            Characters/
+                Speedster/
+            Enemies/
+                Sentinel01/
+            Environments/
+                EmergencyDeparture/
+                IndustrialRooftops/
+                CollapsedInfrastructure/
+                RestrictedSecuritySector/
+                EnergyRelayApproach/
+                EmergencyRelayStation/
+            Platforms/
+            Decorations/
+            Objectives/
+            Foregrounds/
+            Effects/
+        Effects/
+        Fonts/
+        Content.mgcb
+
+Use project-relative paths.
+
+Register actual production assets.
+
+Verify:
+
+- Texture processing.
+- Sprite-sheet loading.
+- Font availability.
+- Effect compilation where applicable.
+- Correct asset names.
+- Correct file paths.
+- Startup loading.
+- Clean-build reproducibility.
+
+Do not create references to missing generated images.
+
+Do not fabricate asset files.
+
+If an approved image is unavailable, preserve its temporary placeholder and report the missing production dependency.
+
+## 50. Asset loading and memory management
+
+Use shared texture resources.
+
+Do not load textures repeatedly during ordinary updates.
+
+Do not create independent texture copies for every platform or enemy.
+
+Estimate production asset memory requirements.
+
+A large uncompressed RGBA texture can consume substantial GPU memory.
+
+For example, an uncompressed 4096 × 4096 texture at four bytes per pixel requires approximately 64 MiB before additional overhead or mipmaps.
+
+Avoid loading unnecessarily large textures.
+
+Where appropriate:
+
+- Prepare textures at suitable resolutions.
+- Reuse modular assets.
+- Limit redundant variants.
+- Use supported content compression where justified.
+- Cull off-screen rendering.
+- Preserve correct resource disposal.
+
+Do not stop off-screen gameplay simulation to reduce visual rendering costs.
+
+Do not recreate the complete asset library on restart.
+
+## 51. Performance requirements
+
+The final visual overhaul must preserve a responsive gameplay experience.
+
+Target smooth operation at the existing intended game update rate.
+
+Measure actual performance on the development machine where possible.
+
+Record:
+
+- Render resolution.
+- Observed frame rate.
+- Frame-time behaviour where available.
+- Active particle counts.
+- Significant texture-memory considerations.
+- Expensive rendering passes.
+- Identified performance limitations.
+
+Do not claim a stable 60 FPS unless it has actually been measured.
+
+Possible optimizations:
+
+- Rendering-only visibility culling.
+- Bounded particles.
+- Shared textures.
+- Reduced unnecessary draw calls.
+- Controlled render-target resolution.
+- Fewer full-screen compositing passes.
+- Reduced background texture duplication.
+
+Do not introduce a complex optimization architecture without a demonstrated need.
+
+Visual detail should remain meaningful rather than computationally wasteful.
+
+## 52. Assignment image-generation requirements
+
+Preserve the established assessment requirements.
+
+The project must ultimately include:
+
+- At least five distinct AI-generated images actually used in the playable game.
+- Consistent artistic style.
+- Genuine refinement of at least three separate assets.
+- Preservation of all generated outputs.
+- Preservation of rejected and unused images.
+- Complete actual image prompts.
+- Actual AI tool information.
+- Actual model information where available.
+- Acceptance and rejection reasoning.
+- Documentation of final game usage.
+
+Use the following conservative iteration target:
+
+For at least three selected assets:
+
+- Version 01: Initial generation.
+- Version 02: First genuine refinement.
+- Version 03: Second genuine refinement.
+
+Recommended iteration subjects:
+
+1. Speedster protagonist.
+2. Industrial Rooftops environment.
+3. Detailed structural platform artwork.
+
+These subjects provide meaningful opportunities to evaluate character consistency, environmental composition and gameplay readability.
+
+Additional iterations may be performed where useful.
+
+Do not manufacture faults or fake rejected outputs.
+
+## 53. Original generated asset preservation
+
+Preserve every actual generated output inside:
+
+    Assets_generated/
+
+Suggested structure:
+
+    Assets_generated/
+        00_Visual_Development/
+        01_Speedster/
+        02_Sentinel01/
+        03_EmergencyDeparture/
+        04_IndustrialRooftops/
+        05_CollapsedInfrastructure/
+        06_RestrictedSecuritySector/
+        07_EnergyRelayApproach/
+        08_EmergencyRelayStation/
+        09_Platform_Modules/
+        10_Industrial_Decorations/
+        11_EnergyRelay/
+        12_Foreground_Artwork/
+        13_Visual_Effects/
+        Image_Generation_Log.md
+        Asset_Manifest.csv
+
+Within each asset directory, preserve actual versions separately.
+
+For example:
+
+    v01/
+        original.png
+        prompt.txt
+    v02/
+        original.png
+        prompt.txt
+    v03/
+        original.png
+        prompt.txt
+
+Adapt the structure to the actual outputs.
+
+Preserve the original generated files unchanged.
+
+Store edited or prepared production derivatives separately.
+
+Do not overwrite earlier versions.
+
+Do not delete rejected images.
+
+## 54. Image-generation evaluation
+
+Evaluate every actual generated image.
+
+Use the following criteria:
+
+- Artistic quality.
+- Artistic consistency.
+- Environmental detail.
+- Composition.
+- Perspective.
+- Colour relationships.
+- Silhouette readability.
+- Gameplay suitability.
+- Technical usability.
+- Transparency.
+- Animation consistency where relevant.
+- Modular compatibility where relevant.
+
+Do not accept an image simply because it looks impressive at full resolution.
+
+Evaluate it in the intended gameplay context.
+
+For example:
+
+- Can the character remain recognizable when small?
+- Can the player identify the actual top of a platform?
+- Does the background compete with the protagonist?
+- Does the artwork communicate environmental depth?
+- Can generated animation frames be aligned consistently?
+- Does foreground artwork obscure essential movement?
+
+Record genuine strengths and weaknesses.
+
+## 55. Refinement prompt workflow
+
+For each selected iteration subject:
+
+1. Preserve the previous output.
+2. Inspect the actual image.
+3. Identify genuine improvement opportunities.
+4. Preserve successful design characteristics.
+5. Write a complete refinement prompt.
+6. Generate a new version.
+7. Compare actual versions.
+8. Record the decision.
+9. Preserve every generated result.
+
+A refinement prompt must specify:
+
+- Previous version.
+- Existing strengths.
+- Observed limitations.
+- Required corrections.
+- Features that must remain unchanged.
+- Intended gameplay use.
+
+Do not automatically select the newest version.
+
+Select the version that best satisfies the intended artistic and gameplay requirements.
+
+## 56. Image-generation log
+
+Maintain:
+
+    Assets_generated/Image_Generation_Log.md
+
+For each generation, record:
+
+- Generation ID.
+- Asset name.
+- Version.
+- Date.
+- Actual AI tool.
+- Actual model if disclosed.
+- Complete actual prompt.
+- Reference images.
+- Generation settings if disclosed.
+- Original output file.
+- Intended use.
+- Observed strengths.
+- Observed weaknesses.
+- Acceptance or rejection decision.
+- Refinement reasoning.
+- Selected production derivative.
+- Actual final game usage.
+
+The final assessment document will be:
+
+    Image_log.pdf
+
+Do not shorten complete submitted prompts.
+
+Do not invent missing metadata.
+
+Use Not disclosed or Not recorded where appropriate.
+
+## 57. Asset manifest
+
+Maintain a lightweight asset manifest.
+
+Suggested columns:
+
+- AssetId.
+- AssetName.
+- AssetCategory.
+- Version.
+- OriginalFile.
+- PreparedFile.
+- Tool.
+- Model.
+- Decision.
+- IterationNumber.
+- ProductionContentPath.
+- InGameUsage.
+- PreparationNotes.
+- LicenseOrUsageNotes.
+
+Every approved production texture should be traceable to its actual source image.
+
+Clearly distinguish:
+
+- Original generated images.
+- Manually edited derivatives.
+- Cropped texture regions.
+- Procedural effects.
+- Reused texture instances.
+
+Do not present all these categories as independently generated images.
+
+## 58. Production artwork preparation
+
+Prepare approved assets for actual MonoGame use.
+
+Possible preparation steps:
+
+- Remove unwanted backgrounds.
+- Verify alpha transparency.
+- Crop excessive margins.
+- Align sprite frames.
+- Correct inconsistent frame dimensions.
+- Prepare animation sheets.
+- Separate environmental layers.
+- Prepare modular platform regions.
+- Resize appropriately.
+- Correct unwanted colour fringing.
+- Prepare transparent lighting textures.
+- Optimize oversized textures.
+
+Preserve the original generated file.
+
+Document significant manual changes.
+
+If a generated asset requires substantial correction to become usable, record that limitation as genuine critical-evaluation evidence.
+
+Do not claim that the image generator directly produced a perfectly game-ready asset if substantial preparation was necessary.
+
+## 59. Gameplay invariance
+
+This is a visual overhaul.
+
+Preserve:
+
+- Player acceleration.
+- Maximum running speed.
+- Ground deceleration.
+- Air control.
+- Jump velocity.
+- Gravity.
+- Falling speed.
+- Dash speed.
+- Dash duration.
+- Dash cooldown.
+- Airborne dash restrictions.
+- Existing platform collision physics.
+- Existing level geometry.
+- Sentinel-01 reflex behaviour.
+- Player-drone contact.
+- Falling defeat.
+- Relay activation.
+- Victory.
+- Defeat.
+- Restart.
+- Gameplay timer.
+- Attempt counter.
+
+Do not make artistic improvements dependent on unnecessary gameplay changes.
+
+If a genuine issue requires a gameplay modification, identify it separately and obtain approval before expanding the scope.
+
+## 60. Automated testing
+
+Reuse the existing automated test infrastructure.
+
+Where appropriate, implement focused tests for new presentation-related calculations.
+
+Suggested tests:
+
+1. Sprite selection does not change player collision bounds.
+2. Animation frames preserve stable visual-anchor conventions.
+3. Facing changes do not modify gameplay position.
+4. Drone artwork does not alter contact bounds.
+5. Platform rendering does not modify collision geometry.
+6. Decorative assets do not enter solid collision collections.
+7. Relay artwork does not alter activation bounds.
+8. Parallax positions respond correctly to camera movement.
+9. Visual section selection remains deterministic.
+10. Particle collections remain bounded.
+11. Restart clears transient visual effects.
+12. Animation state resets correctly.
+13. Existing production gameplay regression tests remain functional.
+
+Do not introduce meaningless tests solely to increase test count.
+
+Do not claim that automated calculation tests prove visual artistic quality.
+
+Graphical presentation requires actual visual inspection.
+
+## 61. Manual visual verification
+
+Run the actual MonoGame application where possible.
+
+Inspect representative scenes in all six Blackout District sections.
+
+### Environment composition
+
+Verify:
+
+- Environmental detail.
+- Architectural depth.
+- Artistic consistency.
+- Distinct section identities.
+- Appropriate colour relationships.
+- Clear traversal surfaces.
+- Readable gameplay silhouettes.
+- Effective foreground composition.
+
+### Character presentation
+
+Verify:
+
+- Character design consistency.
+- Animation quality.
+- Stable visual anchors.
+- Appropriate facing changes.
+- Running readability.
+- Dash readability.
+- Jumping and falling poses.
+- Appropriate scale.
+
+### Enemy presentation
+
+Verify:
+
+- Recognizable Sentinel-01 identity.
+- Visible optical sensor.
+- Appropriate animation.
+- Accurate collision alignment.
+- Distinct separation from background scenery.
+
+### Atmospheric presentation
+
+Verify:
+
+- Fog quality.
+- Rain quality.
+- Particle density.
+- Lighting quality.
+- Environmental animation.
+- Parallax movement.
+- Section transitions.
+
+### Gameplay readability
+
+Verify:
+
+- Platforms remain understandable.
+- Gaps remain clearly visible.
+- Mandatory landing surfaces remain readable.
+- Enemies remain visible.
+- Foreground scenery does not hide essential objects.
+- Effects do not obstruct movement.
+- HUD remains readable.
+
+Mark unavailable checks as Not executed.
+
+## 62. Artistic quality milestone
+
+Before declaring the visual overhaul complete, capture representative screenshots from the actual game.
+
+Compare them against the approved visual-development concepts.
+
+Evaluate whether the final game:
+
+- Feels like an illustrated futuristic world.
+- Demonstrates convincing environmental depth.
+- Contains sufficiently detailed architecture.
+- Possesses a recognizable character identity.
+- Contains distinct section compositions.
+- Avoids an obvious procedural-rectangle appearance.
+- Maintains coherent lighting.
+- Maintains readable gameplay.
+- Demonstrates meaningful improvement over the original prototype.
+
+If the actual result still resembles a basic prototype with a background image, identify the missing visual components.
+
+Do not declare success solely because production textures load.
+
+The artistic objective must be evaluated through actual gameplay presentation.
+
+## 63. Before-and-after evidence
+
+Preserve screenshots from the previous presentation where available.
+
+Capture actual screenshots after integration.
+
+Recommended evidence:
+
+- Previous player presentation.
+- Redesigned animated protagonist.
+- Redesigned Sentinel-01.
+- Emergency Departure.
+- Industrial Rooftops.
+- Collapsed Infrastructure.
+- Restricted Security Sector.
+- Energy Relay Approach.
+- Emergency Relay Station.
+- High-speed running.
+- Dash visual effects.
+- Victory screen.
+- Defeat screen.
+
+Do not substitute generated concept art for actual gameplay screenshots.
+
+Clearly label concept artwork and implementation evidence.
+
+## 64. Critical evaluation and genuine corrections
+
+Document real artistic and technical issues.
+
+Possible findings may include:
+
+- Inconsistent character animation frames.
+- Incorrect sprite transparency.
+- Poor character visibility against detailed scenery.
+- Misleading platform silhouettes.
+- Excessive environmental contrast.
+- Distracting parallax motion.
+- Incorrect sprite alignment.
+- Visible background seams.
+- Excessive particle density.
+- Unacceptable texture-memory usage.
+- Advanced lighting effects causing performance problems.
+- Foreground elements obstructing gameplay.
+
+These are examples, not claims about the existing implementation.
+
+For each confirmed issue:
+
+1. Record the actual problem.
+2. Explain why it matters.
+3. Propose a specific correction.
+4. Apply the approved correction.
+5. Verify the actual result.
+6. Preserve the relevant development evidence.
+
+Do not fabricate defects or successful corrections.
+
+## 65. Documentation
+
+### README.md
+
+Update the README to include:
+
+- Game title.
+- Original game concept.
+- Revised cinematic painterly artistic direction.
+- Blackout District.
+- Detailed character presentation.
+- Sentinel-01 visual identity.
+- Environmental composition.
+- Integrated AI-generated artwork.
+- Animation and visual-effect systems.
+- Rendering requirements.
+- Build instructions.
+- Run instructions.
+- Player controls.
+- Automated test instructions.
+- Original-game starting point.
+- Existing simple reflex-agent classification.
+- Existing mandatory agent mutation-test evidence.
+- Remaining placeholders.
+- Known visual and technical limitations.
+
+### AGENTS.md
+
+Update outdated artistic instructions.
+
+The previous pixel-art restriction must no longer govern production artwork.
+
+Preserve existing technical and gameplay requirements.
+
+Add rules covering:
+
+- High-resolution painterly science-fiction presentation.
+- Original visual identity.
+- Gameplay readability.
+- Separation of artwork and collision geometry.
+- Layered environment rendering.
+- Stable animation anchors.
+- Shared texture ownership.
+- Bounded visual effects.
+- Preservation of original generated images.
+- Genuine image iteration.
+- Actual image-generation documentation.
+- Accurate graphical verification.
+- Regression testing.
+
+### Art-direction documentation
+
+Create or update:
+
+    Documentation/Phase09_Art_Direction.md
+
+Include:
+
+- Approved visual identity.
+- Artistic inspirations.
+- Colour palette.
+- Character identity.
+- Environmental section identities.
+- Approved visual-development concepts.
+- Asset specifications.
+- Visual hierarchy.
+- Actual artistic decisions.
+
+### Visual integration documentation
+
+Create or update:
+
+    Documentation/Phase09_Visual_Integration.md
+
+Include:
+
+- Rendering architecture.
+- Asset preparation.
+- Character animation.
+- Environmental composition.
+- Parallax implementation.
+- Lighting implementation.
+- Atmospheric effects.
+- Integrated asset inventory.
+- Actual image iteration counts.
+- Actual gameplay screenshots.
+- Build and test results.
+- Genuine corrections.
+- Remaining limitations.
+
+## 66. Coding prompt traceability
+
+Preserve the complete revised Phase 09 prompt.
+
+Record:
+
+- Actual coding-agent model.
+- Actual mode.
+- Approved implementation plan.
+- Actual production changes.
+- Files created.
+- Files modified.
+- Actual build results.
+- Actual automated test results.
+- Actual visual verification.
+- Genuine corrections.
+- Corresponding Git commits.
+
+Preserve the relationship between each distinct coding prompt and its corresponding commit.
+
+The coding evidence belongs in:
+
+    Vibe_coding_log.pdf
+
+The image-generation evidence belongs in:
+
+    Image_log.pdf
+
+Relevant conversation history belongs in:
+
+    AI_chat_log.pdf
+
+Do not fabricate historical commits or development evidence.
+
+## 67. Constraints
+
+- Use the existing Crynxsoft solution.
+- Preserve MonoGame DesktopGL.
+- Preserve C#.
+- Preserve the existing .NET target framework.
+- Preserve working functionality from Phases 01–08.
+- Replace the previous pixel-art artistic direction.
+- Establish an original cinematic painterly science-fiction aesthetic.
+- Maintain gameplay readability.
+- Preserve the final Blackout District level.
+- Preserve existing gameplay collision geometry.
+- Preserve existing movement mechanics.
+- Preserve Sentinel-01 simple reflex behaviour.
+- Preserve victory, defeat and restart.
+- Use layered environmental composition.
+- Use detailed illustrated artwork.
+- Introduce achievable character animation.
+- Introduce controlled atmospheric effects.
+- Use sophisticated but bounded visual effects.
+- Preserve original generated artwork.
+- Integrate at least five distinct AI-generated images.
+- Preserve genuine refinements for at least three assets.
+- Preserve all actual image prompts.
+- Maintain chronological coding evidence.
+- Avoid unnecessary dependencies.
+- Avoid unnecessary architectural rewrites.
+- Avoid uncontrolled visual scope expansion.
+- Do not fabricate artwork.
+- Do not fabricate image-generation metadata.
+- Do not fabricate gameplay screenshots.
+- Do not fabricate build results.
+- Do not fabricate automated test results.
+- Do not fabricate performance measurements.
+- Do not create another Git repository.
+- Do not create a remote repository.
+- Do not push files anywhere.
+- Do not delete previous commits.
+- Do not rewrite Git history.
+
+## 68. Development workflow
+
+Begin in Plan mode or provide a proposed implementation plan if the coding agent does not support a dedicated Plan mode.
+
+### Phase 09.01 — Existing implementation audit
+
+Inspect:
+
+- AGENTS.md.
+- Game1.cs.
+- Existing rendering architecture.
+- Player rendering.
+- Sentinel-01 rendering.
+- Platform rendering.
+- Background rendering.
+- Camera2D.cs.
+- Level configuration.
+- Gameplay HUD.
+- Result interfaces.
+- Existing visual effects.
+- Content.mgcb.
+- Available artwork.
+- Existing automated tests.
+- README.md.
+- Git status.
+- Recent Git history.
+
+Establish actual baseline build and test results.
+
+Identify which current visual systems should be retained, replaced or extended.
+
+### Phase 09.02 — Visual development
+
+Produce or specify the required visual-development concepts.
+
+Establish:
+
+- Approved artistic identity.
+- Colour palette.
+- Character identity.
+- Environmental style.
+- Lighting treatment.
+- Gameplay visual hierarchy.
+- Reference resolution.
+- Asset-production scope.
+
+Present the proposed visual direction.
+
+Wait for approval before extensive production work.
+
+### Phase 09.03 — Rendering architecture
+
+Implement the smallest justified architecture supporting:
+
+- Multiple background layers.
+- Parallax.
+- Section-specific environments.
+- Detailed platform rendering.
+- Foreground scenery.
+- Shared asset loading.
+- Character animation.
+- Localized lighting.
+- Bounded atmospheric effects.
+
+Verify that the architecture preserves gameplay behaviour.
+
+### Phase 09.04 — Character and enemy production
+
+Generate or obtain approved:
+
+- Protagonist artwork.
+- Protagonist pose references.
+- Required animation frames.
+- Sentinel-01 artwork.
+- Optional drone animation frames.
+
+Preserve actual generation evidence.
+
+Prepare production textures.
+
+### Phase 09.05 — Environmental production
+
+Generate or obtain approved:
+
+- Six section environments.
+- Detailed structural modules.
+- Midground artwork.
+- Industrial decorations.
+- Foreground silhouettes.
+- Emergency energy relay artwork.
+
+Prioritize environmental consistency.
+
+Preserve actual generation evidence.
+
+### Phase 09.06 — Visual integration
+
+Integrate approved artwork.
+
+Implement:
+
+- Section-specific background composition.
+- Parallax layers.
+- Detailed platform structures.
+- Character artwork.
+- Character animation.
+- Enemy artwork.
+- Relay artwork.
+- Decorative scenery.
+
+Verify visual alignment.
+
+### Phase 09.07 — Atmosphere and presentation
+
+Implement approved:
+
+- Localized lighting.
+- Fog.
+- Rain.
+- Ambient particles.
+- Energy trails.
+- Dash presentation.
+- Landing effects.
+- Environmental animation.
+- Interface refinement.
+
+Evaluate readability and performance.
+
+### Phase 09.08 — Artistic polish and verification
+
+Perform available manual gameplay checks.
+
+Capture actual gameplay screenshots.
+
+Compare the implementation with approved art-direction concepts.
+
+Correct genuine visual problems.
+
+Run the complete regression test suite.
+
+Update documentation.
+
+Preserve assessment evidence.
+
+Present the final implementation report.
+
+## 69. Done — Acceptance criteria
+
+Phase 09 is complete only when the following conditions have been checked.
+
+### Artistic identity
+
+- The previous simplistic pixel-art direction has been replaced.
+- Crynxsoft has an original coherent cinematic science-fiction identity.
+- The protagonist has a recognizable detailed design.
+- Sentinel-01 has a detailed distinct visual design.
+- The environmental presentation demonstrates meaningful artistic depth.
+- The game no longer relies primarily on exposed procedural rectangles.
+
+### Environmental presentation
+
+- Blackout District contains coherent illustrated environments.
+- The six sections have distinct visual identities at the target production milestone.
+- Background layers create convincing depth.
+- Traversable structures use detailed artwork.
+- Foreground scenery is appropriately controlled.
+- Environmental decorations support world identity.
+- The emergency relay is a distinctive visual centrepiece.
+
+### Character presentation
+
+- Approved protagonist artwork is integrated.
+- Running animation is implemented at the target production milestone.
+- Dash presentation is visually distinctive.
+- Airborne states are visually understandable.
+- Facing changes remain correct.
+- Visual anchors remain stable.
+- Collision geometry remains unchanged.
+
+### Atmosphere
+
+- Environmental lighting supports the intended artistic direction.
+- Atmospheric effects improve depth.
+- Visual effects remain readable.
+- Particle collections remain bounded.
+- Environmental presentation feels coherent rather than randomly decorated.
+
+### Gameplay preservation
+
+- Player movement remains functional.
+- Jumping remains functional.
+- Dash mechanics remain functional.
+- Platform collision remains functional.
+- Sentinel-01 reflex behaviour remains functional.
+- Enemy-contact defeat remains functional.
+- Falling defeat remains functional.
+- Relay activation remains functional.
+- Victory remains functional.
+- Restart remains functional.
+- Camera behaviour remains functional.
+
+### Assessment requirements
+
+- At least five distinct AI-generated images appear in the playable game.
+- At least three distinct assets have genuine documented refinement iterations.
+- All actual generated outputs are preserved.
+- Rejected outputs are preserved.
+- Complete actual image prompts are preserved.
+- Tool and model information is recorded where available.
+- Selection decisions are documented.
+- Actual game usage is documented.
+- Existing mandatory agent mutation-test evidence is preserved.
+
+### Verification
+
+- Content pipeline builds successfully.
+- Project builds successfully.
+- Existing automated tests are rerun.
+- Actual graphical verification is performed where available.
+- Actual performance observations are recorded where measured.
+- Actual gameplay screenshots are preserved.
+- Known limitations are documented.
+- README.md is updated.
+- AGENTS.md is updated.
+- Image-generation log is updated.
+- Asset manifest is updated.
+- Visual integration documentation is completed.
+
+Do not mark unexecuted checks as passed.
+
+Do not claim that the project reaches the full production quality of the reference commercial games without supporting evidence.
+
+## 70. Final implementation report
+
+Provide a structured report containing:
+
+### Baseline
+
+- Previous visual presentation.
+- Initial build result.
+- Initial test result.
+- Initial repository status.
+
+### Artistic overhaul
+
+- Approved visual identity.
+- Major artistic improvements.
+- Final colour treatment.
+- Character redesign.
+- Sentinel-01 redesign.
+- Environmental section identities.
+- Actual gameplay screenshots.
+
+### Rendering architecture
+
+- Implemented rendering layers.
+- Parallax behaviour.
+- Background strategy.
+- Foreground strategy.
+- Platform rendering strategy.
+- Lighting strategy.
+- Visual-effect strategy.
+
+### Animation
+
+- Implemented player animation states.
+- Actual frame counts.
+- Drone animation where implemented.
+- Sprite alignment convention.
+- Remaining animation limitations.
+
+### Asset production
+
+- Actual generated image count.
+- Actual integrated image count.
+- Asset inventory.
+- Selected versions.
+- Genuine rejected versions.
+- Actual refinement iterations.
+- Original image locations.
+- Production asset locations.
+
+### Gameplay compatibility
+
+- Movement preservation.
+- Collision preservation.
+- Camera compatibility.
+- Agent compatibility.
+- Objective compatibility.
+- Victory, defeat and restart compatibility.
+
+### Technical verification
+
+- Content build results.
+- Final application build results.
+- Automated test results.
+- Actual manual verification.
+- Actual performance observations.
+- Genuine corrections.
+- Remaining technical limitations.
+
+### Documentation
+
+- README.md status.
+- AGENTS.md status.
+- Image-generation log status.
+- Asset manifest status.
+- Art-direction documentation status.
+- Visual integration documentation status.
+- Coding prompt evidence.
+- Actual gameplay screenshot inventory.
+
+### Final status
+
+- Files created.
+- Files modified.
+- Dependencies added.
+- Remaining placeholders.
+- Unverified behaviours.
+- Deviations from the approved plan.
+- Recommended Phase 10 priorities.
+
+Suggested overall commit message:
+
+    feat: overhaul Crynxsoft with cinematic illustrated environments and advanced 2D presentation
+
+For distinct approved implementation subphases, use separate descriptive commits when appropriate.
+
+Preserve the relationship between actual coding prompts and actual commits.
+
+Do not create commits containing unreviewed changes or deliberate production defects.
+
+## 71. Not now — Explicitly excluded features
+
+Do not implement:
+
+- A new game engine.
+- A complete project rewrite.
+- New player movement abilities.
+- New combat mechanics.
+- Weapons.
+- Health systems.
+- Enemy destruction.
+- Enemy chasing.
+- Additional enemy types.
+- Boss encounters.
+- Advanced enemy intelligence.
+- New gameplay collision shapes solely for decorative artwork.
+- Multiple levels.
+- Procedural level generation.
+- Open-world systems.
+- Save systems.
+- Online leaderboards.
+- Multiplayer.
+- Complex inventory systems.
+- Unnecessary cinematic sequences.
+- A physically based lighting engine.
+- A general-purpose animation editor.
+- A complete custom rendering engine.
+- Unbounded particle simulation.
+- Unnecessary external runtime dependencies.
+- Large unrelated gameplay expansions.
+
+The objective is to achieve a substantial visual transformation using the existing Crynxsoft gameplay foundation.
+
+Begin with a read-only audit of the actual implementation, establish the baseline build and test results, and present a prioritized professional visual-overhaul plan.
+
+Do not begin extensive production changes before the user approves the artistic direction and implementation scope.

@@ -1,0 +1,8 @@
+ AGENTS.md                     | 15 +++++++++++++++
+ Crynxsoft.csproj              |  3 +++
+ Effects/SpeedTrail.cs         |  6 ++++++
+ Game1.cs                      | 42 ++++++++++++++++++++++++++----------------
+ README.md                     | 31 +++++++++++++++++++++++++++----
+ checks/BlackoutRouteChecks.cs |  3 ++-
+ checks/PlayerPhysicsChecks.cs |  6 +++++-
+ 7 files changed, 84 insertions(+), 22 deletions(-)

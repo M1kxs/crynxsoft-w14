@@ -1,0 +1,15 @@
+{
+  "asset": "platforms",
+  "version": "v02",
+  "date": "2026-12-09",
+  "tool": "image_gen.imagegen",
+  "model": "Not disclosed",
+  "seed": "Not disclosed",
+  "quality": "Not disclosed",
+  "transparent_background": true,
+  "sourceFile": "C:\\Users\\migue\\.codex\\generated_images\\01a23ce1-add4-7a61-b3d9-f496ad688579\\exec-e7e8c126-3f50-4a5e-85df-f1062a69c1c1.png",
+  "references": [
+    "../v01/original.png"
+  ],
+  "mode": "refinement"
+}

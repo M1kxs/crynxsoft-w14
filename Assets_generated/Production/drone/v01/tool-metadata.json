@@ -1,0 +1,13 @@
+{
+  "asset": "drone",
+  "version": "v01",
+  "date": "2026-12-09",
+  "tool": "image_gen.imagegen",
+  "model": "Not disclosed",
+  "seed": "Not disclosed",
+  "quality": "Not disclosed",
+  "transparent_background": true,
+  "sourceFile": "C:\\Users\\migue\\.codex\\generated_images\\01a23ce1-add4-7a61-b3d9-f496ad688579\\exec-b999f024-13f8-4737-9e1c-27a2fabc3ffe.png",
+  "references": [],
+  "mode": "generation"
+}

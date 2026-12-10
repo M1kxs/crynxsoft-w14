@@ -2,11 +2,11 @@
 
 An original 2D speedster action platformer built with C# and MonoGame DesktopGL. Starting point: **Original game**.
 
-An energy-grid failure threatens a futuristic metropolis. Cross the damaged industrial district, avoid Sentinel-01 patrols, and reach the emergency energy relay to stabilize the city's power network. The eventual suit is white with silver details and cyan accents. Current graphics and text are procedural placeholders.
+An energy-grid failure threatens a futuristic metropolis. Cross the damaged industrial district, avoid Sentinel-01 patrols, and reach the emergency energy relay to stabilize the city's power network. The eventual suit is white with silver details and cyan accents. Current presentation uses cinematic painterly artwork, animated character poses, layered industrial scenery and a bundled interface font.
 
 ## Development environment and commands
 
-Existing flat solution: `Crynxsoft_Solution.slnx`; game: `Crynxsoft.csproj`; target `net11.0`; existing package `MonoGame.Framework.DesktopGL 3.8.6.1`. Validation uses SDK **11.0.100** on Windows. No Phase 08 package, external font, content builder or asset dependency was added.
+Existing flat solution: `Crynxsoft_Solution.slnx`; game: `Crynxsoft.csproj`; target `net11.0`; existing package `MonoGame.Framework.DesktopGL 3.8.6.1`. Validation uses SDK **11.0.100** on Windows. Phase09 adds matching pinned MonoGame.Content.Builder.Task and project-local dotnet-mgcb3.8.6.1. Barlow is bundled with its SIL Open Font License. Content.mgcb compiles project-relative textures and font assets.
 
 ```powershell
 $crynxsoftDotnet = 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe'
@@ -121,15 +121,15 @@ Phase06's fixed16-point `MotionPath` records dash/braking portions, resolved cli
 
 **Remaining limit:** interpolation within accelerating portions and clipped arrival timing is approximate; vertical motion is overlaid on those times. This does not guarantee exact accelerated impact times, all corner/occlusion cases, arbitrary deltas or future speeds. Phase07 inherits that explicit contract for both relay and enemy contact.
 
-## Temporary interface and text
+## Interface and legacy component text
 
 HUD: persistent objective, MM:SS time, attempt number, basic controls and dash status. Existing F3 diagnostic bars remain available below the HUD. A five-second non-blocking introduction explains the mission and failure.
 
 Results: final world view under a dark0.78 overlay, cyan Victory or red Defeat, reason, MM:SS.mmm final time, attempt and R/Escape instructions. The result remains stable until restart. Dash status reads existing player state; no extra scoring system.
 
-`UI/BitmapFont` is an original5×7 uppercase alphabet/numerals/punctuation drawn with the shared white pixel. No SpriteFont asset, machine-specific font path, download, font licence dependency or content-builder package is required. UI strings and pixel glyph data ship as source and build with the game. It is intentionally a small placeholder alphabet.
+`UI/BitmapFont` retains the original5×7 component alphabet for legacy drawing callers. The current Game1 interface uses the bundled Barlow SpriteFont, compiled through Content.mgcb with its project-relative source font and SIL Open Font License.
 
-Relay, text, HUD and results remain procedural placeholders and do not count toward the five required AI-generated images. No final art, animation or audio is included.
+The current player, drone, relay, environments and structures use generated artwork. HUD/results use rendered font text and restrained procedural panels. Twelve independently generated production source images are integrated. Audio is outside Phase09 scope.
 
 ## Structure and verification
 
@@ -147,8 +147,31 @@ All original Phase05/06 agent speed-mutation evidence and Phase07 restart-mutati
 
 Phase08 native startup was observed with readable level line, objective, advancing timer, attempt01, controls, DASH READY and introductory hurdle/gap. Screenshot: [actual startup](docs/phase-08/verification/startup.png). The game closed with exit0 through the normal close control. Brief automated Space/R/Escape presses were inconclusive; they are not native input passes or confirmed application defects. Production input/outcome/reset checks pass independently.
 
-Human complete routes, first-time feedback/duration, all-section sign/HUD readability, introduction, native result screens, R from all states, held keys, F3/F4/F5 and Escape in all states remain to be verified. See the status table and procedure in [the Phase08 report](docs/phase-08/implementation-report.md). The implementation is ready for review; the phase is not yet fully human accepted. No human feedback or completion time is fabricated.
+Human complete routes, first-time feedback/duration, all-section sign/HUD readability, introduction, native result screens, R from all states, held keys, F3/F4/F5 and Escape in all states remain to be verified. See the status table and procedure in [the Phase08 report](docs/phase-08/implementation-report.md). The user confirmed Phase08 complete before Phase09 began. These preceding observations record the historical Phase08 verification scope. No human feedback or completion time is fabricated.
 
-Existing axis-separated collision and approximate bounded16-point contact interpolation limits remain. Final art, animation and audio are excluded. Planned Phase09 assets: transparent original white/silver/cyan speedster (~48×80 artwork,32×64 hitbox); transparent Sentinel (~64×56 artwork,48×40 body); repeatable2048×1024 blackout city backdrop;64×64 industrial tile; transparent96×160 relay with80×120 activation. None was generated in Phase08. All current graphics/font/UI are explicit procedural placeholders. Integrate artwork after gameplay review while preserving collision/activation bounds.
+Existing axis-separated collision and approximate bounded16-point contact interpolation limits remain. Phase08 used procedural graphics and recorded a future artwork inventory. The approved Phase09 overhaul now supplies the generated art, animation and interface described below, with the established collision and activation bounds.
 
-Records: Phase01 fb7ce5f; Phase02 9a4c606; Phase03 f68116c; Phase04 abacf55; Phase05 48171e6; Phase06 b421b8c; Phase07 **8699ae6**. Phase08 remains uncommitted for review. Original prompt, approved geometry, implementation report and genuine logs are in `docs/phase-08/`; chronological record: `docs/prompts/008-phase-08.md`; level-design copy: `Documentation/Phase08_Level_Design.md`. Prior records and commits are preserved. No staging, remote or push was performed.
+Records: Phase01 fb7ce5f; Phase02 9a4c606; Phase03 f68116c; Phase04 abacf55; Phase05 48171e6; Phase06 b421b8c; Phase07 **8699ae6**. Phase08 was committed as0b65743. Phase09 implementation is awaiting user review. Original prompt, approved geometry, implementation report and genuine logs are in `docs/phase-08/`; chronological record: `docs/prompts/008-phase-08.md`; level-design copy: `Documentation/Phase08_Level_Design.md`. Prior records and commits are preserved. No staging, remote or push was performed.
+
+## Phase09 cinematic illustrated presentation
+
+The approved visual overhaul now runs through the normal Game1 entry point. Six original backgrounds establish the district's industrial identities, separate architectural groups provide parallax, four detailed structural types follow actual solid tops, and the white/silver speedster uses14 distinct poses. Sentinel and relay artwork, textured afterimages, bounded rain/motes, restrained fog/light and Barlow interface text replace the main prototype graphics. F2 toggles reduced effects. F3/F4/F5 retain development overlays.
+
+There are21 actual generated outputs including3 concepts and6 refinement calls. Twelve selected production source images appear in the game. Three assets have preservedv01/v02/v03 histories. Complete prompts, evaluations, hashes and usage are in Assets_generated/Image_Generation_Log.md and Asset_Manifest.csv. Originals and prepared content are stored separately. Tools/PrepareTextures.ps1 records reproducible cropping/alignment on the current Windows authoring environment.
+
+Logical presentation remains1280x720. Art uses linear sampling and the MonoGame content build. Four moving planes combine distant painted scenery, independent midground, world gameplay and sparse foreground. Character cells share a bottom-centre anchor and use resolved gameplay state. Animation and atmosphere reset with attempts and freeze at terminal states. No gameplay tuning or final-world geometry changed.
+
+Final clean build has0 warnings/errors and176 checks pass. Native Game1 input replay reaches Victory, both defeat conditions and two restarts, with actual screenshots from all six sections. The captured presentation includes the corrected platform module alignment. Actual CPU submission timings and texture-memory estimates are recorded with their measurement limits. Human artistic acceptance and normal vsync/GPU benchmarking remain pending.
+
+Animation uses14 distinct poses compared with the proposed21-frame target. Several running phases are similar. The drone has static body artwork with local sensor illumination. Some structural types repeat and sky/city details share painted plates. These are documented polish limits. Full report and captures are in docs/phase-09 and Documentation/Phase09_Visual_Integration.md. Phase09 is uncommitted for review.
+
+```powershell
+& $crynxsoftDotnet tool restore
+& $crynxsoftDotnet build .\Crynxsoft_Solution.slnx
+& $crynxsoftDotnet run --project .\Crynxsoft.csproj --no-build
+& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj
+& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --presentation-only
+& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --capture-native 'C:\Users\migue\Documents\Codex\Crynxsoft-visual-review'
+```
+
+Native review is an opt-in development replay through the actual Game1 update/draw paths with verified fixed simulation inputs. It captures genuine rendering and exits after the sequence. Its uncapped presentation timing is distinct from normal vsync operation. Relevant sources are the [pinned content package](https://www.nuget.org/packages/MonoGame.Content.Builder.Task/3.8.6.1) and the [bundled font source](https://github.com/google/fonts/tree/main/ofl/barlow).

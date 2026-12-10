@@ -1,0 +1,15 @@
+{
+  "asset": "rooftops",
+  "version": "v03",
+  "date": "2026-12-09",
+  "tool": "image_gen.imagegen",
+  "model": "Not disclosed",
+  "seed": "Not disclosed",
+  "quality": "Not disclosed",
+  "transparent_background": false,
+  "sourceFile": "C:\\Users\\migue\\.codex\\generated_images\\01a23ce1-add4-7a61-b3d9-f496ad688579\\exec-0a5ac9ca-4c08-4adb-b6fd-0dbfd808fd41.png",
+  "references": [
+    "../v02/original.png"
+  ],
+  "mode": "refinement"
+}

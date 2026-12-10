@@ -19,13 +19,14 @@ internal static class BlackoutRouteChecks
         if (dash) keys.Add(Keys.LeftShift);
         return new KeyboardState(keys.ToArray());
     }
-    public static void Run(bool cautious)
+    public static void Run(bool cautious, Action<KeyboardState, GameSession>? onInput = null)
     {
         var s = new GameSession(); var level = s.Level; var p = s.Player;
         int frames = 0, waitFrames = 0, jumps = 0, dashes = 0, section = -1;
         void Tick(KeyboardState keys)
         {
             s.Update(Step, keys); frames++;
+            onInput?.Invoke(keys, s);
             Require(s.State != GameState.Defeat, $"route {(cautious ? "cautious" : "momentum")} defeated {s.DefeatReason}, frame {frames}, player {p.Position}");
             Require(!CollisionSystem.OverlapsSolid(p.Position, p.Width, p.Height, level.Platforms), $"solid penetration {p.Position}");
             Vector2 screen = s.Camera.WorldToScreen(p.Center);

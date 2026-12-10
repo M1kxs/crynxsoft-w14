@@ -1,0 +1,5 @@
+Actual Game1 rendering at1280x720. 6028 recorded-input updates, 19 captures.
+CPU render submission p50=0.044ms, p95=0.185ms, excluding capture readback.
+Replay uses fixed1/60 simulation input steps with uncapped presentation. These timings do not measure normal vsync FPS or GPU completion.
+Final state Defeat, reason FallenOutOfWorld, attempt 3.
+Screenshots are actual native rendering of deterministic production input replay. No player teleport is used.
