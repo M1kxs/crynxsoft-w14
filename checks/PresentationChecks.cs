@@ -2,6 +2,7 @@ using Crynxsoft.Animation;
 using Crynxsoft.Core;
 using Crynxsoft.Effects;
 using Crynxsoft.Rendering;
+using Crynxsoft.World;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
@@ -17,6 +18,8 @@ internal static class PresentationChecks
         var cases = new (string Name, Action Run)[]
         {
             ("Parallax uses independent camera displacement", Parallax),
+            ("Running phase advances monotonically during braking", RunningPhaseWhileBraking),
+            ("Midground remains visible across the complete world", MidgroundCoverage),
             ("Visual section blending is continuous and deterministic", Sections),
             ("Sprite frames share support anchors and contained source regions", Anchors),
             ("Animation observes actual movement without changing simulation", Animation),
@@ -41,6 +44,67 @@ internal static class PresentationChecks
         Require(VisualComposition.LayerPosition(anchor, camera, Vector2.One) == anchor - camera,
             "Gameplay factor matches one world transform");
         Require(VisualComposition.LayerPosition(anchor, Vector2.Zero, Vector2.One) == anchor, "Reset origin");
+    }
+
+    private static void RunningPhaseWhileBraking()
+    {
+        foreach (int rate in new[] { 30, 60, 120 })
+        foreach (int direction in new[] { -1, 1 })
+        foreach (bool reverseInput in new[] { false, true })
+        {
+            var definition = new LevelDefinition("ANIMATION CHECK", 7680, 1440,
+                new Vector2(3000, 1056), new Vector2(7424, 960),
+                new[] { new PlatformDefinition("FLOOR", new Rectangle(0, 1120, 7680, 80)) },
+                Array.Empty<DroneDefinition>());
+            var session = new GameSession(new Level(definition));
+            var animation = new PlayerAnimationController();
+            animation.Update(0, session);
+            var moving = new KeyboardState(direction > 0 ? Keys.D : Keys.A);
+            for (int i = 0; i < rate * 0.6f; i++)
+            {
+                session.Update(1f / rate, moving);
+                animation.Update(1f / rate, session);
+            }
+            int samples = 0;
+            var braking = reverseInput ? new KeyboardState(direction > 0 ? Keys.A : Keys.D) : new KeyboardState();
+            for (int i = 0; i < rate * 0.3f; i++)
+            {
+                int previous = animation.Frame;
+                PlayerPose previousPose = animation.Pose;
+                session.Update(1f / rate, braking);
+                animation.Update(1f / rate, session);
+                if (previousPose != PlayerPose.Running || animation.Pose != PlayerPose.Running) continue;
+                int advance = (animation.Frame - previous + 8) % 8;
+                Require(advance <= 1,
+                    $"Run phase jumped backward or skipped: {previous}->{animation.Frame}, {rate}Hz, direction{direction}, opposite{reverseInput}");
+                samples++;
+            }
+            Require(samples >= 3, "Fixture must observe multiple running updates while speed changes");
+        }
+    }
+
+    private static void MidgroundCoverage()
+    {
+        const int viewWidth = 1280;
+        int maximumCamera = BlackoutDistrict.Definition.Width - viewWidth;
+        for (int cameraX = 0; cameraX <= maximumCamera; cameraX += 5)
+        {
+            var range = VisualComposition.MidgroundIndices(cameraX, viewWidth);
+            int visible = 0;
+            for (int index = 0; index < 40; index++)
+            {
+                float x = index * 620 - cameraX * 0.5f;
+                bool intersects = x < viewWidth && x + 440 > 0;
+                if (!intersects) continue;
+                Require(index >= range.Start && index < range.End,
+                    $"Missing visible midground index{index} at cameraX{cameraX}");
+                visible++;
+            }
+            Require(visible >= 2, "Fixture must include multiple visible architecture groups");
+        }
+        var final = VisualComposition.MidgroundIndices(maximumCamera, viewWidth);
+        Require(final.Start <= 16 && final.End > 17, "Relay end requires authored groups16 and17");
+        Require(final.End - final.Start <= 4, "Only a bounded visible range is submitted");
     }
 
     private static void Sections()

@@ -53,13 +53,13 @@ public sealed class SceneRenderer
         // Isolated architectural groups move independently of the distant painted plates.
         int groupWidth = _assets.Layers.Width / 3;
         int groupHeight = _assets.Layers.Height / 2;
-        for (int i = 0; i < 12; i++)
+        var midground = VisualComposition.MidgroundIndices(session.Camera.Position.X, session.Camera.ViewportWidth);
+        for (int i = midground.Start; i < midground.End; i++)
         {
-            Vector2 point = VisualComposition.LayerPosition(new Vector2(i * 620, 160), session.Camera.Position,
-                new Vector2(0.5f, 0.15f));
-            if (point.X < -500 || point.X > 1400) continue;
+            Vector2 point = VisualComposition.LayerPosition(new Vector2(i * VisualComposition.MidgroundSpacing, 160),
+                session.Camera.Position, VisualComposition.MidgroundFactor);
             var source = new Rectangle(i % 3 * groupWidth, i % 2 * groupHeight, groupWidth, groupHeight);
-            batch.Draw(_assets.Layers, new Rectangle((int)point.X, (int)point.Y + 260, 440, 340), source,
+            batch.Draw(_assets.Layers, new Rectangle((int)point.X, (int)point.Y + 260, VisualComposition.MidgroundWidth, 340), source,
                 new Color(90, 114, 139) * 0.45f);
         }
         if (!ReducedEffects)

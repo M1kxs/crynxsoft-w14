@@ -11,6 +11,18 @@ public static class VisualComposition
 
     public static Vector2 LayerPosition(Vector2 anchor, Vector2 camera, Vector2 factor) => anchor - camera * factor;
 
+    public const int MidgroundSpacing = 620;
+    public const int MidgroundWidth = 440;
+    public static readonly Vector2 MidgroundFactor = new(0.5f, 0.15f);
+
+    public static (int Start, int End) MidgroundIndices(float cameraX, int viewportWidth)
+    {
+        float offset = cameraX * MidgroundFactor.X;
+        int start = Math.Max(0, (int)MathF.Floor((offset - MidgroundWidth) / MidgroundSpacing) + 1);
+        int end = (int)MathF.Ceiling((offset + viewportWidth) / MidgroundSpacing);
+        return (start, end);
+    }
+
     public static float SectionWeight(float cameraCentreX, int start, int end, int section, int sectionCount)
     {
         const float blend = 256f;

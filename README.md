@@ -175,3 +175,7 @@ Animation uses14 distinct poses compared with the proposed21-frame target. Sever
 ```
 
 Native review is an opt-in development replay through the actual Game1 update/draw paths with verified fixed simulation inputs. It captures genuine rendering and exits after the sequence. Its uncapped presentation timing is distinct from normal vsync operation. Relevant sources are the [pinned content package](https://www.nuget.org/packages/MonoGame.Content.Builder.Task/3.8.6.1) and the [bundled font source](https://github.com/google/fonts/tree/main/ofl/barlow).
+
+## Phase09 presentation review corrections
+
+The follow-up to630939b fixes running-cycle phase reversal while braking and extends independent midground coverage through the final relay viewport. Two regression groups reproduce the original defects and verify the corrections at30/60/120Hz and across the full camera range. The current suite passes178 checks, build has0 warnings/errors, and the fresh native replay completes6028 inputs with19 captures and exit0. Correction records and before/after images are in docs/phase-09-review-fixes/. The original Phase09 records above describe the committed176-case milestone. This follow-up is uncommitted for review.

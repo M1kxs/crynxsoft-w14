@@ -9,7 +9,7 @@ public sealed class PlayerAnimationController
 {
     private int _attempt;
     private bool _wasGrounded = true;
-    private float _clipTime;
+    private float _frameProgress;
     private float _landingRemaining;
     public PlayerPose Pose { get; private set; }
     public int Frame { get; private set; } = 8;
@@ -19,7 +19,7 @@ public sealed class PlayerAnimationController
         if (_attempt != session.AttemptNumber)
         {
             _attempt = session.AttemptNumber;
-            _clipTime = _landingRemaining = 0;
+            _frameProgress = _landingRemaining = 0;
             _wasGrounded = session.Player.IsGrounded;
             Pose = PlayerPose.Idle;
             Frame = 8;
@@ -37,17 +37,20 @@ public sealed class PlayerAnimationController
         else if (_landingRemaining > 0) next = PlayerPose.Landing;
         else next = MathF.Abs(player.Velocity.X) > 35 ? PlayerPose.Running : PlayerPose.Idle;
 
-        if (next != Pose) _clipTime = 0;
+        if (next != Pose) _frameProgress = 0;
         Pose = next;
-        _clipTime += seconds;
+        float frameRate = Pose == PlayerPose.Running
+            ? Math.Clamp(MathF.Abs(player.Velocity.X) / 55f, 4f, 14f) : 2f;
+        int frameCount = Pose == PlayerPose.Running ? 8 : 2;
+        _frameProgress = (_frameProgress + seconds * frameRate) % frameCount;
         Frame = Pose switch
         {
-            PlayerPose.Running => (int)(_clipTime * Math.Clamp(MathF.Abs(player.Velocity.X) / 55f, 4f, 14f)) % 8,
+            PlayerPose.Running => (int)_frameProgress,
             PlayerPose.Rising => 10,
             PlayerPose.Falling => 11,
             PlayerPose.Dashing => 12,
             PlayerPose.Landing => 13,
-            _ => 8 + (int)(_clipTime * 2f) % 2
+            _ => 8 + (int)_frameProgress
         };
     }
 }
