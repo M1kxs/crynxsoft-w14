@@ -1,0 +1,10 @@
+10 December 2026, Europe/Lisbon. Visible user messages, transcribed from this chat.
+Plan approval: I approve.
+Academic identification: Miguel Vicente
+Recording request: Please record it yourself
+Original assignment brief supplied: C:/Users/migue/Downloads/Assignment_final_project-1.pdf
+Continuation after stopping computer control: Finish them.
+Further continuation: continue your work.
+User reflection: AI helped me the most on the core features of the game. It made some interpretation mistakes. And it was quite limited on the asset generation. I decided to rebuild the visual aspect of the game from scratch.
+Existing repository/shared-folder reply: I dont think so
+No repository-publication, push, access-grant or phase-commit approval is inferred.

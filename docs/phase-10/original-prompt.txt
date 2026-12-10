@@ -1,0 +1,3170 @@
+# CRYNXSOFT — Phase 10: Final Polish, Audio Design, Quality Assurance, Production Packaging and Assessment Submission
+
+## 1. Goal
+
+Complete the development of Crynxsoft and prepare the final playable vertical slice for academic assessment.
+
+Transform the existing implementation into a polished, stable, visually coherent and independently executable game.
+
+Preserve the professional cinematic painterly science-fiction presentation established during Phase 09.
+
+Perform a comprehensive final technical, gameplay, artistic and documentary audit.
+
+Identify and correct genuine remaining issues.
+
+Introduce carefully controlled audiovisual improvements where feasible.
+
+Prepare a reproducible Windows production build.
+
+Verify that the game runs outside the development environment.
+
+Organize all genuine image-generation and coding-agent evidence.
+
+Prepare the final submission directory, gameplay recording plan and five-minute presentation.
+
+Ensure that every mandatory assessment requirement is addressed.
+
+Do not introduce unnecessary gameplay systems or expand the project beyond the established vertical slice.
+
+Prioritize reliability, artistic cohesion, gameplay quality, honest documentation and the user's ability to explain the completed implementation.
+
+## 2. Existing development environment
+
+- Game title: Crynxsoft
+- Level name: Blackout District
+- Solution name: Crynxsoft_Solution
+- Project name: Crynxsoft
+- Programming language: C#
+- Target framework: .NET 11
+- Game framework: MonoGame DesktopGL
+- IDE: JetBrains Rider
+- Operating system: Windows
+- Version control: Existing Git repository
+- Development stage: Phases 01–09 completed.
+- Current phase: Final development and assessment preparation.
+
+The existing project should contain:
+
+- Functioning MonoGame application.
+- Player movement and jumping.
+- Progressive acceleration.
+- Momentum-based movement.
+- Directional braking.
+- Airborne movement.
+- Horizontal dash abilities.
+- Dash cooldown.
+- Airborne dash restrictions.
+- Platform collision physics.
+- High-speed collision handling.
+- Side-scrolling camera.
+- Camera dead zones.
+- Velocity-based camera lookahead.
+- Sentinel-01 simple reflex-agent behaviour.
+- Player-drone contact detection.
+- Playing, Victory and Defeat states.
+- Emergency energy relay objective.
+- Falling defeat.
+- Enemy-contact defeat.
+- Comprehensive restart functionality.
+- Gameplay timer.
+- Attempt counter.
+- Blackout District final level.
+- Six intended environmental sections.
+- Cinematic painterly visual presentation.
+- AI-generated production artwork.
+- Layered environment rendering.
+- Character presentation and animation where implemented.
+- Atmospheric lighting and visual effects where implemented.
+- Gameplay HUD.
+- Victory and defeat interfaces.
+- Automated gameplay tests.
+- README.md.
+- AGENTS.md.
+- Assets_generated directory.
+- Existing development documentation.
+- Existing image-generation evidence.
+- Existing coding-agent verification evidence.
+
+Inspect the actual implementation before making changes.
+
+Do not assume that previous development prompts were implemented exactly as written.
+
+The user's confirmation that a development phase is complete does not replace technical verification.
+
+Read AGENTS.md and follow its instructions.
+
+Read the original assignment brief where available.
+
+Do not recreate the project, migrate to another engine or rewrite functioning systems.
+
+## 3. Final project identity
+
+Crynxsoft is an original atmospheric 2D science-fiction action platformer set in an enormous futuristic metropolis experiencing a catastrophic energy-grid failure.
+
+The protagonist is a human speedster wearing predominantly white futuristic armour with silver components and luminous cyan energy accents.
+
+The player's mission is to traverse Blackout District, navigate damaged industrial infrastructure, avoid Sentinel-01 patrol drones and activate the emergency energy relay.
+
+The final experience should communicate:
+
+- Extraordinary speed.
+- Momentum and agility.
+- Environmental scale.
+- Industrial deterioration.
+- Technological sophistication.
+- Atmospheric isolation.
+- Clear gameplay progression.
+- A satisfying sense of completion.
+
+Preserve the established original artistic identity.
+
+Do not return to simplistic pixel-art presentation or exposed procedural rectangles as the default artistic direction.
+
+## 4. Assignment requirements
+
+Treat the original W14 individual assignment brief as the authoritative assessment source.
+
+The established assessment components are:
+
+| Criterion | Weight |
+|---|---:|
+| Playable vertical slice | 35% |
+| Image prompt log | 20% |
+| Vibe coding prompt log | 25% |
+| Final presentation | 20% |
+
+The final project must demonstrate:
+
+- A functioning playable vertical slice.
+- A level that can be played from start to finish.
+- Understandable player controls.
+- A clear objective.
+- Victory and defeat conditions.
+- Restart functionality.
+- Approximately 2–3 minutes of successful traversal for a new player.
+- At least five different AI-generated images actually used in the game.
+- Consistent artistic style.
+- At least three assets with two or more documented iterations each.
+- At least one system developed using a coding agent.
+- Identification and justification of its agent type.
+- At least one automated test that fails when a production number is deliberately changed.
+- At least five coding prompts with corresponding Git commits.
+- At least one genuine correction or rejection of AI-generated coding output.
+- Complete chronological image and coding prompt logs.
+- README.md.
+- AGENTS.md in the repository root.
+- A packaged build or exact reproducible run instructions.
+- At least two minutes of continuous gameplay recording, including a defeat and retry.
+- Repository access for the lecturer.
+- A five-minute final presentation.
+- Honest critical reflection on the AI-assisted development process.
+
+Sound is optional and not assessed.
+
+If sound is added, document its creation and provenance in the same manner as image assets.
+
+Menus, additional animations and other production features may remain incomplete if they are unnecessary for the vertical slice and are honestly documented.
+
+Do not create fabricated evidence to satisfy missing requirements.
+
+## 5. Final scope freeze
+
+The core gameplay architecture is considered established.
+
+Do not introduce:
+
+- New movement abilities.
+- New enemy types.
+- New combat systems.
+- New levels.
+- New progression systems.
+- New narrative systems.
+- Major architectural rewrites.
+
+The final phase exists to complete, verify and present the existing game.
+
+Any proposed addition must provide a clear benefit to:
+
+- Gameplay readability.
+- Application stability.
+- Artistic quality.
+- Accessibility.
+- Assessment completeness.
+- Reproducibility.
+- User experience.
+
+Prioritize required submission work before optional improvements.
+
+## 6. Initial read-only technical audit
+
+Before modifying files, inspect:
+
+- Solution and project files.
+- Target framework.
+- NuGet dependencies.
+- MonoGame configuration.
+- Program.cs.
+- Game1.cs.
+- Tuning.cs.
+- Player implementation.
+- Collision architecture.
+- Dash implementation.
+- Camera implementation.
+- Sentinel-01 implementation.
+- Player-drone contact detection.
+- Level configuration.
+- Emergency relay implementation.
+- Gameplay-state architecture.
+- Restart architecture.
+- Rendering architecture.
+- Character animation.
+- Atmospheric effects.
+- Lighting implementation.
+- Content.mgcb.
+- Gameplay HUD.
+- Result screens.
+- Existing audio infrastructure, if any.
+- Automated test projects.
+- Existing test files.
+- Assets_generated directory.
+- Image-generation logs.
+- Asset manifests.
+- Technical documentation.
+- README.md.
+- AGENTS.md.
+- .gitignore.
+- Git status.
+- Git history.
+- Existing repository remote configuration.
+
+Record what is actually implemented.
+
+Identify:
+
+- Confirmed technical defects.
+- Confirmed visual defects.
+- Missing required features.
+- Missing assessment evidence.
+- Remaining placeholders.
+- Potential but unverified problems.
+- Uncommitted user changes.
+- Missing production dependencies.
+- Packaging risks.
+
+Preserve existing user changes.
+
+Do not overwrite unrelated work.
+
+## 7. Baseline verification
+
+Establish the current technical baseline.
+
+Suggested commands:
+
+    dotnet --info
+    dotnet restore
+    dotnet build
+    dotnet test
+    git status --short
+    git log --oneline -20
+    git remote -v
+
+Adapt these commands to the actual solution structure.
+
+Record:
+
+- Installed .NET SDK.
+- Target framework.
+- MonoGame version.
+- Build result.
+- Compilation errors.
+- Compilation warnings.
+- Test projects discovered.
+- Total tests executed.
+- Tests passed.
+- Tests failed.
+- Tests skipped.
+- Current commit hash.
+- Current repository status.
+- Existing remote configuration.
+
+Do not assume a repository remote exists.
+
+Do not create or publish a repository during the initial audit.
+
+Do not suppress legitimate failing tests or warnings.
+
+A successful compilation does not prove complete gameplay or visual correctness.
+
+## 8. Issue classification
+
+Classify genuine findings according to severity.
+
+### Release blocker
+
+Examples:
+
+- Game cannot build.
+- Application cannot launch.
+- Mandatory content is missing.
+- Level cannot be completed.
+- Victory or defeat is broken.
+- Restart is broken.
+- Production build cannot execute.
+- Required assessment evidence is missing.
+
+### High priority
+
+Examples:
+
+- Unfair mandatory traversal.
+- Incorrect collision behaviour.
+- Unreliable objective activation.
+- Significant performance degradation.
+- Character visibility problems.
+- Broken enemy patrol behaviour.
+- Missing mandatory automated test evidence.
+
+### Medium priority
+
+Examples:
+
+- Visual inconsistency.
+- Distracting animation.
+- Minor camera problems.
+- Inconsistent interface spacing.
+- Background seams.
+- Excessive effects.
+- Incomplete documentation.
+
+### Low priority
+
+Examples:
+
+- Minor decorative improvements.
+- Additional optional effects.
+- Additional artwork variation.
+- Small naming improvements.
+
+Resolve release blockers before optional polish.
+
+Do not spend substantial time on minor improvements while mandatory submission requirements remain incomplete.
+
+## 9. Final player-controller verification
+
+Verify the production player controller.
+
+Inspect:
+
+- Horizontal movement.
+- Progressive acceleration.
+- Maximum running speed.
+- Ground deceleration.
+- Airborne movement.
+- Directional braking.
+- Facing direction.
+- Jump activation.
+- Grounded-state detection.
+- Gravity.
+- Falling-speed limits.
+- World boundaries.
+
+Verify that:
+
+- Movement feels responsive.
+- Acceleration communicates the speedster identity.
+- Braking remains predictable.
+- Direction changes remain controllable.
+- Jumping remains consistent.
+- Mandatory traversal remains achievable.
+- Input does not become stuck after restarting.
+
+Do not make arbitrary tuning changes.
+
+If a gameplay adjustment is necessary, record:
+
+- Original value.
+- Confirmed problem.
+- Proposed value.
+- Reason for adjustment.
+- Relevant verification result.
+
+Prefer minor targeted corrections over rewriting the player controller.
+
+## 10. Final dash verification
+
+Verify:
+
+- Dash input.
+- Dash activation.
+- Dash direction.
+- Dash speed.
+- Dash duration.
+- Dash cooldown.
+- Airborne dash restrictions.
+- Collision interruption.
+- Dash completion.
+- Recovery after restart.
+- Existing visual dash feedback.
+
+Ensure that dash presentation communicates actual gameplay behaviour.
+
+Do not introduce visual effects that make the player appear to move differently from the production movement system.
+
+Dash must not become an unintended source of enemy-contact immunity.
+
+Verify that every mandatory dash-oriented level challenge remains achievable.
+
+## 11. Final collision verification
+
+Inspect representative collision scenarios throughout Blackout District.
+
+Verify:
+
+- Landing.
+- Wall contact.
+- Ceiling contact.
+- Platform edges.
+- High-speed movement.
+- Dash interruption.
+- Narrow platform traversal.
+- Elevated platform traversal.
+- Falling defeat.
+- Player-drone contact.
+- Relay activation.
+
+Ensure visual artwork aligns with actual gameplay geometry.
+
+Correct misleading visual surfaces through rendering adjustments where possible.
+
+Do not change established collision dimensions solely to accommodate decorative artwork.
+
+Preserve meaningful automated collision coverage.
+
+## 12. Final camera verification
+
+Verify:
+
+- Horizontal tracking.
+- Vertical tracking.
+- Dead zones.
+- Velocity-based lookahead.
+- Camera smoothing.
+- World bounds.
+- High-speed player visibility.
+- Elevated platform visibility.
+- Upcoming hazard visibility.
+- Restart snapping.
+- Terminal-state stability.
+
+Inspect how the cinematic parallax environment interacts with the camera.
+
+Ensure:
+
+- Background movement remains coherent.
+- Foreground elements do not obscure important gameplay.
+- Visual-only camera effects do not change simulation.
+- Mandatory landing areas remain visible.
+- Player movement does not create distracting visual jitter.
+
+If significant camera motion effects exist, provide a simple reduced-motion option where practical.
+
+Do not rewrite the camera architecture unnecessarily.
+
+## 13. Final Sentinel-01 verification
+
+Preserve Sentinel-01 as a simple reflex agent.
+
+Verify:
+
+- Autonomous movement.
+- Patrol speed.
+- Patrol boundaries.
+- Leftward movement.
+- Rightward movement.
+- Direction reversal.
+- Obstacle detection.
+- Platform support detection.
+- Independent drone instances.
+- Player-contact detection.
+- Reset functionality.
+
+Verify that the detailed visual presentation does not alter enemy behaviour.
+
+Ensure that drone artwork and animation remain understandable at normal gameplay size.
+
+The README must identify the agent type and explain why it is a simple reflex agent.
+
+Suggested explanation, subject to the actual implementation:
+
+"Sentinel-01 is a simple reflex agent because it selects actions using predefined condition-action rules based on its current percepts, including patrol boundaries, obstacles and platform support."
+
+Adapt this explanation to actual production code.
+
+Do not claim that the system performs learning, planning or advanced decision-making if it does not.
+
+## 14. Mandatory agent-system test verification
+
+Preserve and inspect the existing Sentinel-01 automated test and deliberate-failure evidence.
+
+Identify:
+
+- Actual production class.
+- Actual production patrol-speed value.
+- Actual automated test name.
+- Original successful test result.
+- Deliberately changed number.
+- Actual failing assertion.
+- Restored successful test result.
+- Relevant coding prompt.
+- Corresponding Git commit.
+
+The test must exercise actual production agent behaviour.
+
+Verify that the selected patrol test meaningfully checks movement and direction reversal.
+
+A stationary drone remaining within its patrol range must not satisfy the intended patrol-cycle test.
+
+If existing evidence is complete, preserve it.
+
+If evidence is incomplete or cannot be reproduced, perform a controlled verification.
+
+### Green stage
+
+Run the selected test using the correct production value.
+
+Record the actual successful result.
+
+### Red stage
+
+Temporarily change one actual production number.
+
+Recommended example:
+
+    DronePatrolSpeed = 0
+
+Use the real production configuration rather than assuming a particular original value.
+
+Rebuild and run the selected automated test.
+
+Record the actual behavioural failure.
+
+A compilation error or unrelated exception does not satisfy the intended demonstration.
+
+### Restored green stage
+
+Restore the exact original production value.
+
+Rerun the selected automated test.
+
+Run the complete regression suite.
+
+Verify that no deliberate mutation remains.
+
+If the test unexpectedly passes with broken production behaviour, record that genuine weakness.
+
+Propose a meaningful correction and preserve the correction prompt and corresponding commit.
+
+Do not fabricate a previous AI mistake.
+
+Do not commit the intentionally broken production configuration.
+
+## 15. Final Blackout District verification
+
+Verify the complete level.
+
+Inspect all six intended sections:
+
+1. Emergency Departure.
+2. Industrial Rooftops.
+3. Collapsed Infrastructure.
+4. Restricted Security Sector.
+5. Energy Relay Approach.
+6. Emergency Relay Station.
+
+For every section, evaluate:
+
+- Intended gameplay purpose.
+- Route clarity.
+- Environmental identity.
+- Mandatory obstacle feasibility.
+- Landing-space adequacy.
+- Enemy readability.
+- Camera visibility.
+- Lighting quality.
+- Visual composition.
+- Difficulty progression.
+
+Ensure that:
+
+- The introductory area remains forgiving.
+- Gameplay becomes progressively more challenging.
+- Mandatory obstacles remain achievable.
+- Enemy encounters remain avoidable.
+- The final relay remains reachable.
+- There are no known unavoidable defeats.
+- Restarting returns the player to the intended starting position.
+
+Do not redesign the entire level.
+
+Correct only demonstrated issues.
+
+## 16. Final playtime verification
+
+The intended successful-run duration for a new player is approximately 120–180 seconds.
+
+Measure actual completion times where possible.
+
+Distinguish between:
+
+- Developer completion time.
+- Experienced-player completion time.
+- New-player completion time.
+- Total time across multiple failed attempts.
+- Successful uninterrupted attempt time.
+
+Do not present developer completion times as new-player measurements.
+
+Record actual playtest observations.
+
+If the game is substantially shorter or longer than intended, identify the cause.
+
+Prefer small adjustments to:
+
+- Route readability.
+- Difficulty.
+- Obstacle arrangement.
+- Enemy placement.
+
+Do not artificially increase duration through repetitive corridors, forced waiting or unnecessary backtracking.
+
+Do not redesign established movement mechanics merely to reach an arbitrary completion time.
+
+If new-player testing is unavailable, state that the new-player duration remains unverified.
+
+## 17. Final artistic audit
+
+Preserve the cinematic painterly science-fiction identity established during Phase 09.
+
+Evaluate actual gameplay scenes rather than only inspecting individual textures.
+
+Assess:
+
+- Environmental detail.
+- Architectural scale.
+- Background depth.
+- Midground composition.
+- Foreground composition.
+- Character artwork.
+- Enemy artwork.
+- Platform artwork.
+- Objective artwork.
+- Material consistency.
+- Lighting.
+- Atmosphere.
+- Visual hierarchy.
+- Environmental storytelling.
+
+Identify scenes that still resemble basic development environments.
+
+Correct meaningful artistic inconsistencies.
+
+Do not replace approved artwork unnecessarily.
+
+Do not generate dozens of additional images without a demonstrated need.
+
+Any new generated artwork must be preserved and documented in the image-generation log.
+
+## 18. Character animation polish
+
+Inspect implemented character animation.
+
+Verify available states:
+
+- Idle.
+- Running.
+- Rising.
+- Falling.
+- Dashing.
+- Landing.
+
+Do not assume that all proposed states were implemented.
+
+Evaluate:
+
+- Animation timing.
+- Character consistency.
+- Stable visual anchors.
+- Facing direction.
+- Sprite transparency.
+- Transitions.
+- Gameplay readability.
+
+Correct confirmed animation problems such as:
+
+- Visible frame displacement.
+- Inconsistent cropping.
+- Abrupt pose transitions.
+- Incorrect facing.
+- Feet appearing detached from platforms.
+- Animation continuing incorrectly during terminal states.
+
+Do not expand the animation system unnecessarily.
+
+Prefer a small number of polished animations over numerous inconsistent frames.
+
+## 19. Environmental visual polish
+
+Inspect all implemented environmental layers.
+
+Verify:
+
+- Background continuity.
+- Parallax movement.
+- Section transitions.
+- Structural artwork alignment.
+- Foreground visibility.
+- Decorative placement.
+- Lighting consistency.
+- Texture transparency.
+- Texture filtering.
+
+Correct:
+
+- Visible texture seams.
+- Abrupt background changes.
+- Misleading decorative platforms.
+- Excessively repetitive foreground structures.
+- Artwork that hides essential gameplay.
+- Inconsistent visual scale.
+
+Preserve the existing Blackout District geometry.
+
+Do not allow environmental decoration to affect gameplay simulation.
+
+## 20. Atmospheric effects polish
+
+Inspect implemented:
+
+- Fog.
+- Rain.
+- Steam.
+- Dust.
+- Ambient particles.
+- Energy illumination.
+- Localized light sprites.
+- Additive effects.
+- Environmental animation.
+
+Verify:
+
+- Particle counts remain bounded.
+- Effects remain visually subordinate to gameplay.
+- Effects behave consistently during camera movement.
+- Restart clears or restores transient effects correctly.
+- Terminal states remain stable.
+- Lighting does not excessively obscure the character.
+
+Avoid rapid flashing and excessive screen-wide brightness changes.
+
+Provide a reduced-effects option where practical if substantial atmospheric motion exists.
+
+Do not introduce additional full-screen effects solely to increase visual complexity.
+
+## 21. Speedster visual-effect polish
+
+Verify the implemented speedster effects.
+
+Evaluate:
+
+- Running energy trails.
+- Dash trails.
+- Character afterimages.
+- Movement particles.
+- Jump effects.
+- Landing effects.
+- Localized energy lighting.
+
+The effects should communicate:
+
+- Increasing speed.
+- Direction.
+- Dash activation.
+- Dash completion.
+- Surface contact.
+
+Requirements:
+
+- Preserve world-space alignment.
+- Preserve bounded effect collections.
+- Avoid excessive visual obstruction.
+- Avoid stale effects after restart.
+- Preserve collision independence.
+- Preserve existing gameplay tuning.
+
+Do not make visual trails physically interactive.
+
+## 22. Interface polish
+
+Refine the existing gameplay HUD.
+
+Maintain essential information:
+
+- Game title.
+- Level name.
+- Objective.
+- Elapsed gameplay time.
+- Attempt number.
+- Dash availability.
+- Relevant controls.
+
+Use the established cinematic science-fiction presentation.
+
+Prioritize:
+
+- Consistent typography.
+- Restrained interface accents.
+- Clear information hierarchy.
+- Appropriate margins.
+- Readability.
+- Minimal obstruction of environmental artwork.
+
+Remove unnecessary development-only information from the default production presentation.
+
+Keep debugging controls available where useful for development, but disable debug overlays by default.
+
+Do not introduce an elaborate menu system.
+
+## 23. Startup presentation
+
+An optional lightweight title or startup presentation may be added only if it does not threaten delivery.
+
+Suggested presentation:
+
+    CRYNXSOFT
+
+    BLACKOUT DISTRICT
+
+    Restore the emergency energy relay.
+
+    ENTER — Begin
+    ESC — Exit
+
+If implemented:
+
+- Keep it lightweight.
+- Preserve the existing game state.
+- Start the gameplay timer only when the actual attempt begins.
+- Use approved visual assets.
+- Preserve application responsiveness.
+- Provide clear controls.
+
+A main menu is not an assignment requirement.
+
+If the current immediate gameplay startup is clear and reliable, preserve it.
+
+Do not introduce settings menus, level-selection screens or complex navigation infrastructure.
+
+## 24. Victory-screen polish
+
+Preserve the existing Victory state.
+
+Verify:
+
+- Relay activation is reliable.
+- Gameplay simulation stops.
+- Completion time remains stable.
+- Attempt number remains correct.
+- Victory information is readable.
+- Restart remains immediately available.
+
+Suggested presentation:
+
+    CRYNXSOFT
+
+    MISSION COMPLETE
+
+    Emergency relay activated.
+    Power distribution restored.
+
+    COMPLETION TIME
+    [Actual completion time]
+
+    ATTEMPT
+    [Actual attempt number]
+
+    R — Restart
+    ESC — Exit
+
+Use restrained cyan illumination and existing approved artistic elements.
+
+Do not introduce mandatory victory cutscenes.
+
+## 25. Defeat-screen polish
+
+Preserve the existing Defeat state.
+
+Verify:
+
+- Correct failure reason.
+- Stable terminal state.
+- Frozen gameplay timer.
+- Correct attempt information.
+- Immediate retry availability.
+
+Use clear, non-graphic feedback.
+
+Suggested presentation:
+
+    CRYNXSOFT
+
+    MISSION FAILED
+
+    [Actual failure reason]
+
+    ATTEMPT TIME
+    [Actual elapsed time]
+
+    R — Retry
+    ESC — Exit
+
+Preserve distinct defeat reasons for enemy contact and falling.
+
+Do not introduce unnecessary restart delays.
+
+## 26. Optional audio-design scope
+
+Sound is optional and is not assessed directly.
+
+Only implement audio after confirming that:
+
+- Mandatory gameplay works.
+- Required generated artwork is integrated.
+- Required automated test evidence exists.
+- Submission documentation is substantially complete.
+- Production packaging is feasible.
+
+Do not make game startup depend on unavailable optional audio assets.
+
+If audio is implemented, prioritize a small coherent soundscape rather than an elaborate soundtrack system.
+
+Suggested audio inventory:
+
+| Audio asset | Purpose |
+|---|---|
+| Ambient industrial loop | Environmental atmosphere |
+| Running or footstep sound | Movement feedback |
+| Jump sound | Jump activation |
+| Landing sound | Surface contact |
+| Dash sound | Speedster ability feedback |
+| Sentinel ambience | Mechanical presence |
+| Relay activation sound | Objective completion |
+| Defeat sound | Failure feedback |
+| Victory sound | Mission completion |
+
+Optional background music may be included if appropriate rights and production files are available.
+
+Do not use copyrighted music or commercial game audio without appropriate permission.
+
+Do not imitate or reproduce recognizable soundtracks from the reference games.
+
+## 27. Audio artistic direction
+
+If audio is approved, establish an original cinematic industrial science-fiction soundscape.
+
+Desired characteristics:
+
+- Low atmospheric industrial ambience.
+- Restrained mechanical textures.
+- Subtle electronic energy sounds.
+- Clear movement feedback.
+- Distinctive but controlled dash effects.
+- Localized technological ambience.
+- Satisfying objective activation.
+- Minimal distracting audio clutter.
+
+The audio should complement the painterly visual direction.
+
+Do not make essential gameplay information available only through sound.
+
+The game must remain playable while muted.
+
+## 28. Optional audio-generation specifications
+
+Use original or appropriately licensed audio assets.
+
+Possible generation prompts:
+
+### Industrial ambience
+
+"Create an original seamless atmospheric science-fiction industrial ambience for a 2D platformer set in a futuristic metropolis experiencing an energy-grid blackout. Include distant mechanical ventilation, restrained electrical hum, subtle industrial resonance and a sense of architectural depth. Dark cinematic atmosphere, soft evolving textures, no recognizable melody, no voices, no abrupt transitions, no copyrighted musical references."
+
+### Speedster dash
+
+"Create a short original futuristic energy-dash sound effect for a white-armoured human speedster in a cinematic science-fiction platformer. A clean rapid directional energy surge with restrained electronic acceleration, a crisp activation transient and a smooth fading tail. Distinctive, responsive and readable without excessive volume or harshness."
+
+### Relay activation
+
+"Create an original short cinematic technological activation sound for an emergency energy relay restoring power to a futuristic metropolis. Begin with a subtle mechanical initialization, transition into a luminous electronic energy rise and resolve with a restrained satisfying completion tone. Original sound design, no recognizable melody or franchise references."
+
+These are proposed prompts.
+
+Preserve actual submitted prompts and generated files if used.
+
+Do not claim that audio has been generated unless the actual files exist.
+
+Record tool, model where disclosed, selection decisions, edits and game usage.
+
+## 29. Optional audio implementation
+
+Inspect existing MonoGame audio support.
+
+Reuse appropriate framework audio facilities.
+
+Possible production organization:
+
+    Content/
+        Audio/
+            Ambience/
+            Effects/
+            Music/
+
+Create a lightweight audio coordinator if necessary.
+
+Suggested class:
+
+    Audio/AudioManager.cs
+
+Responsibilities:
+
+- Load approved audio assets.
+- Play appropriate one-shot effects.
+- Manage ambient playback.
+- Manage volume.
+- Provide mute functionality.
+- Prevent unintended duplicate playback.
+- Respond to gameplay-state transitions.
+
+Requirements:
+
+- Load audio resources through the appropriate content lifecycle.
+- Do not load sound files every update.
+- Use event-driven activation for jump, dash and landing sounds.
+- Do not repeatedly play one-shot effects while an input remains held.
+- Preserve audio stability across restart.
+- Prevent duplicated ambient loops.
+- Preserve application stability if optional audio initialization fails.
+- Avoid unnecessary external dependencies.
+
+If no approved audio files exist, skip implementation and declare sound as an omitted optional feature.
+
+## 30. Audio accessibility
+
+If audio is implemented, provide simple volume or mute controls.
+
+Recommended capabilities:
+
+- Master volume.
+- Mute toggle.
+- Optional independent music and effects volume.
+
+Use the smallest practical interface.
+
+Avoid unexpectedly loud startup audio.
+
+Do not rely on audio for essential warnings.
+
+Preserve readable visual communication of:
+
+- Dash availability.
+- Enemy encounters.
+- Victory.
+- Defeat.
+- Objective activation.
+
+## 31. Resource and performance audit
+
+Inspect the final cinematic rendering implementation.
+
+Check:
+
+- Texture loading.
+- Shared texture ownership.
+- Graphics-resource disposal.
+- Render-target allocation.
+- SpriteBatch usage.
+- Particle collection limits.
+- Animation allocations.
+- Background rendering.
+- Foreground rendering.
+- Lighting passes.
+- Audio-resource management, if implemented.
+- Restart-related allocations.
+
+Identify confirmed resource problems.
+
+Correct:
+
+- Graphics resources created every update.
+- Repeated unnecessary asset loading.
+- Unbounded particle collections.
+- Duplicated entities.
+- Duplicated ambient audio loops.
+- Unnecessary repeated render-target creation.
+- Other verified resource leaks.
+
+Do not introduce complex optimization systems without a demonstrated need.
+
+## 32. Performance verification
+
+Measure actual runtime performance where possible.
+
+Record:
+
+- Development machine configuration, excluding unnecessary personal information.
+- Render resolution.
+- Observed frame rate.
+- Frame-time observations.
+- Representative gameplay section.
+- Active visual effects.
+- Significant texture-memory considerations.
+- Relevant performance problems.
+
+The intended target is smooth responsive gameplay at the existing intended update rate.
+
+Do not claim stable 60 FPS unless measured.
+
+Distinguish simulation update rate from rendered frame rate.
+
+If performance is poor, prioritize:
+
+- Bounded visual effects.
+- Appropriate texture preparation.
+- Rendering-only culling.
+- Reduced redundant draw calls.
+- Controlled full-screen compositing.
+- Appropriate render-target resolution.
+
+Do not remove gameplay-critical simulation to improve rendering performance.
+
+## 33. Final input and accessibility checks
+
+Verify:
+
+- Movement controls remain accurate.
+- Jump input remains accurate.
+- Dash input remains accurate.
+- Restart remains accessible.
+- Escape remains functional.
+- Essential controls are communicated.
+- Text remains readable.
+- Important information is not communicated exclusively through colour.
+- Important information is not communicated exclusively through audio.
+
+Verify that the default presentation avoids unnecessary flashing and disorienting movement.
+
+If practical, expose a lightweight reduced-effects configuration.
+
+Do not introduce a substantial new accessibility framework during final submission preparation.
+
+## 34. Automated regression testing
+
+Run the complete existing automated test suite.
+
+Verify relevant production coverage for:
+
+### Player
+
+- Acceleration.
+- Braking.
+- Running speed.
+- Jumping.
+- Grounded-state detection.
+- Airborne movement.
+
+### Collision
+
+- Landing.
+- Wall collisions.
+- Ceiling collisions.
+- High-speed movement.
+- Platform-edge behaviour.
+
+### Dash
+
+- Activation.
+- Duration.
+- Cooldown.
+- Airborne restrictions.
+- Obstacle interruption.
+- Restart.
+
+### Camera
+
+- Tracking.
+- Lookahead.
+- World bounds.
+- Coordinate calculations.
+- Recovery.
+
+### Sentinel-01
+
+- Autonomous movement.
+- Direction reversal.
+- Patrol boundaries.
+- Obstacle detection.
+- Platform support detection.
+- Independent instances.
+- Player contact.
+
+### Gameplay session
+
+- Initial state.
+- Victory.
+- Defeat.
+- Terminal-state stability.
+- Gameplay timer.
+- Attempt counter.
+- Comprehensive restart.
+
+### Level
+
+- Valid production geometry.
+- Valid player spawn.
+- Valid drone configuration.
+- Valid relay configuration.
+- Representative mandatory traversal.
+
+### Presentation
+
+- Relevant graphics-independent anchor calculations.
+- Collision invariance.
+- Bounded visual effects.
+- Visual state reset.
+
+Add focused tests only for meaningful confirmed gaps.
+
+Do not increase test count artificially.
+
+Do not weaken assertions to obtain passing results.
+
+Do not hide failed or skipped tests.
+
+## 35. Final manual quality-assurance checklist
+
+Perform actual graphical gameplay verification where the environment permits.
+
+If the coding agent cannot run and observe the game, provide the checklist to the user for execution in Rider.
+
+Use the following statuses:
+
+- Passed.
+- Failed.
+- Partial.
+- Not executed.
+
+### Startup
+
+- Application launches.
+- Required content loads.
+- Correct initial presentation appears.
+- Controls are understandable.
+- No immediate crash occurs.
+
+### Movement
+
+- Player moves left and right.
+- Acceleration functions.
+- Braking functions.
+- Jumping functions.
+- Dashing functions.
+- Dash cooldown functions.
+- Airborne restrictions function.
+
+### Complete level
+
+- Emergency Departure is traversable.
+- Industrial Rooftops is traversable.
+- Collapsed Infrastructure is traversable.
+- Restricted Security Sector is traversable.
+- Energy Relay Approach is traversable.
+- Emergency Relay Station is reachable.
+
+### Enemy defeat
+
+- Sentinel-01 patrols.
+- Player contact triggers defeat.
+- Correct failure reason appears.
+- Retry works.
+
+### Falling defeat
+
+- Falling beyond the defeat threshold triggers defeat.
+- Correct failure reason appears.
+- Retry works.
+
+### Victory
+
+- Relay is reachable.
+- Relay activates.
+- Mission Complete appears.
+- Completion time stops.
+- Restart works.
+
+### Visual presentation
+
+- Character is readable.
+- Enemy sprites are readable.
+- Platform boundaries are readable.
+- Environment layers appear correctly.
+- Atmospheric effects remain controlled.
+- HUD remains readable.
+- Result screens remain readable.
+
+### Audio, if implemented
+
+- Ambient playback works.
+- Movement sounds work.
+- Dash sound works.
+- Victory sound works.
+- Defeat sound works.
+- Mute works.
+- Restart does not duplicate playback.
+
+### Application stability
+
+- Repeated restart works.
+- Entity counts do not grow unexpectedly.
+- Visual resources do not accumulate unnecessarily.
+- Escape works in every relevant state.
+
+Record actual observed results.
+
+Never mark unexecuted checks as passed.
+
+## 36. Final complete-playthrough verification
+
+Perform at least one successful uninterrupted run through the final game where possible.
+
+Record:
+
+- Game version or commit hash.
+- Completion time.
+- Attempt number.
+- Sections completed.
+- Observed gameplay issues.
+- Observed visual issues.
+- Observed performance issues.
+
+Where possible, perform additional deliberate defeat-and-retry checks.
+
+Ensure the final production version is the same version used for assessment recording.
+
+Do not record an older more stable version while submitting a different unverified build.
+
+If graphical execution is unavailable, clearly identify the required user-side verification.
+
+## 37. Final content audit
+
+Inspect all production content.
+
+Verify:
+
+- All required texture assets exist.
+- All required font assets exist.
+- All required effect files exist.
+- All required audio assets exist if audio is enabled.
+- All registered Content.mgcb paths are valid.
+- Asset paths are project-relative.
+- Asset names are consistent.
+- Production resources are included in build output.
+- Required resources are included in Git where appropriate.
+
+Identify:
+
+- Missing assets.
+- Unused production resources.
+- Duplicate assets.
+- Excessively large textures.
+- Undocumented placeholders.
+- Unlicensed third-party assets.
+- Machine-specific absolute paths.
+
+Do not delete original generated images merely because they are not used in the final game.
+
+Preserve rejected and superseded outputs in Assets_generated.
+
+## 38. Production packaging strategy
+
+Prepare a reproducible Windows production build.
+
+Inspect the actual project configuration before selecting publish options.
+
+Prefer a self-contained Windows x64 build if supported and practical.
+
+Use the real MonoGame project file.
+
+Illustrative publish command:
+
+    dotnet publish <actual-game-project.csproj> -c Release -r win-x64 --self-contained true -o <release-output-directory>
+
+Replace placeholders with actual verified paths.
+
+Do not execute the command with literal placeholder arguments.
+
+Do not assume that single-file publishing is compatible with every MonoGame content and native-library requirement.
+
+A normal published directory containing the executable and required dependencies is acceptable.
+
+Prefer reliability over minimizing the number of distributed files.
+
+Do not enable trimming, Native AOT or aggressive publishing optimizations unless verified compatible.
+
+## 39. Production build directory
+
+Suggested output organization:
+
+    Release/
+        Crynxsoft_Windows_x64/
+            Crynxsoft.exe
+            Required managed assemblies
+            Required native libraries
+            Content/
+            README.txt
+            THIRD_PARTY_NOTICES.txt
+
+The exact files must reflect actual publishing output.
+
+Do not manually invent expected DLL names.
+
+Preserve all required runtime dependencies.
+
+Include:
+
+- Launch instructions.
+- Supported platform.
+- Controls.
+- Required prerequisites, if any.
+- Known limitations.
+- Relevant asset or library notices.
+
+Use relative paths.
+
+Do not require the lecturer to navigate into an undocumented IDE directory.
+
+## 40. Clean-build verification
+
+Verify that the source project can be built from a clean working environment.
+
+Use a separate temporary checkout, clone or equivalent isolated directory.
+
+Do not destroy the active working directory.
+
+Requirements:
+
+- Existing Git-tracked source is sufficient.
+- Production content is present.
+- Project-relative paths resolve.
+- Dependencies restore successfully.
+- Fonts are available through documented means.
+- Build succeeds.
+- Automated tests execute.
+- Run instructions work.
+
+Suggested commands, adapted to the actual project:
+
+    dotnet restore
+    dotnet build -c Release
+    dotnet test -c Release
+    dotnet run --project <actual-game-project.csproj> -c Release
+
+Record actual outputs.
+
+If the clean-clone check fails, identify and correct the missing requirement.
+
+Do not claim reproducibility merely because the active Rider working directory builds.
+
+## 41. Packaged-build verification
+
+Test the production build outside Rider.
+
+Recommended procedure:
+
+1. Prepare the final publish directory.
+2. Copy or extract it into a separate location.
+3. Launch the actual packaged executable.
+4. Verify startup.
+5. Verify production content loading.
+6. Verify controls.
+7. Verify player movement.
+8. Verify Sentinel-01.
+9. Verify defeat.
+10. Verify restart.
+11. Verify victory where practical.
+12. Verify application exit.
+
+Where possible, test without relying on development-only environment variables or working-directory assumptions.
+
+If another Windows machine is available, additional testing may improve confidence.
+
+Do not claim cross-machine verification unless performed.
+
+A self-contained .NET build may still depend on appropriate operating-system, graphics or native-runtime support.
+
+Document actual prerequisites.
+
+## 42. Release archive
+
+Package the verified production build.
+
+Suggested filename:
+
+    Crynxsoft_Windows_x64.zip
+
+The archive should contain:
+
+- Actual executable.
+- Actual runtime dependencies.
+- Actual processed MonoGame content.
+- Actual required native libraries.
+- Run instructions.
+- Relevant third-party notices.
+
+Verify that:
+
+- The archive extracts successfully.
+- The extracted executable launches.
+- Required content is present.
+- No necessary runtime files are missing.
+
+Exclude unnecessary intermediate build artifacts.
+
+Do not include credentials, authentication tokens, private keys or unrelated personal files.
+
+Do not distribute temporary broken mutation-test builds.
+
+## 43. Final README.md
+
+Update README.md in the repository root.
+
+The README must allow the lecturer to understand and run the game without personal assistance.
+
+Recommended structure:
+
+### Game title
+
+Crynxsoft.
+
+### Overview
+
+An original cinematic 2D science-fiction platformer in which a white-armoured human speedster traverses Blackout District to restore emergency power.
+
+### Starting point
+
+State that Crynxsoft was developed as an original game rather than an adaptation of the class game, if this matches the actual development history.
+
+Include the link to the game briefing if one was used and is available.
+
+Do not invent a briefing link.
+
+### Objective
+
+Reach the emergency energy relay.
+
+### Controls
+
+Document the actual implemented controls.
+
+Expected controls include:
+
+- A / Left Arrow — Move left.
+- D / Right Arrow — Move right.
+- Space — Jump.
+- Shift — Dash.
+- R — Restart.
+- Escape — Exit.
+
+Document additional controls only if implemented.
+
+### Gameplay
+
+Explain:
+
+- Acceleration.
+- Momentum-based traversal.
+- Dash mechanics.
+- Enemy avoidance.
+- Victory.
+- Defeat.
+- Restart.
+
+### Level
+
+Explain Blackout District and its actual sections.
+
+### Build prerequisites
+
+Document:
+
+- Required operating system.
+- Required .NET SDK where applicable.
+- MonoGame dependencies.
+- Required content-processing tools.
+- Other actual prerequisites.
+
+### Build instructions
+
+Provide exact commands verified against the actual repository.
+
+### Run instructions
+
+Provide exact commands and paths.
+
+### Packaged build
+
+Explain how to extract and launch the production archive.
+
+### Agent-based system
+
+Identify Sentinel-01.
+
+Name its simple reflex-agent classification and explain why.
+
+### Automated tests
+
+Provide the actual test commands.
+
+Identify the mandatory production patrol test.
+
+Explain the deliberate mutation experiment and actual observed outcomes.
+
+### Artwork
+
+Explain:
+
+- Cinematic painterly science-fiction presentation.
+- Original generated asset locations.
+- Production texture locations.
+- Image-generation log.
+- Integrated asset inventory.
+
+### Audio
+
+Explain actual audio implementation or declare sound as omitted.
+
+### Placeholders
+
+List every remaining temporary, incomplete or substituted asset or feature.
+
+Do not hide declared limitations.
+
+### Known issues
+
+List actual known issues.
+
+Distinguish confirmed problems from unverified behaviours.
+
+### Performance
+
+Include measured performance observations only.
+
+### Project structure
+
+Explain important directories and systems.
+
+### Assessment documentation
+
+Identify the available evidence and logs.
+
+Do not make unsupported claims about completed functionality.
+
+## 44. Final AGENTS.md
+
+Ensure AGENTS.md exists in the repository root.
+
+Preserve useful project-specific instructions.
+
+Update it to accurately describe the completed game.
+
+Include:
+
+- Game identity.
+- Development environment.
+- Project structure.
+- Important files.
+- Gameplay rules.
+- Collision invariants.
+- Player movement constraints.
+- Sentinel-01 reflex-agent rules.
+- Rendering architecture.
+- Cinematic artistic direction.
+- Asset-management rules.
+- Automated testing requirements.
+- Build commands.
+- Documentation requirements.
+- Git workflow.
+- Assessment-evidence rules.
+
+Ensure outdated pixel-art instructions have been replaced by the approved cinematic artistic direction.
+
+Preserve the requirement to:
+
+- Inspect production code before modifying it.
+- Reproduce defects.
+- Use meaningful production tests.
+- Preserve genuine AI outputs.
+- Restore temporary mutations.
+- Avoid fabricated verification.
+- Maintain chronological coding evidence.
+
+Do not overwrite useful historical instructions unnecessarily.
+
+## 45. Image-generation assessment audit
+
+Inspect the actual generated-image inventory.
+
+Determine:
+
+- Number of original generated images.
+- Number of distinct approved images.
+- Number of distinct images actually used in the game.
+- Number of rejected images.
+- Number of superseded images.
+- Number of assets with documented iterations.
+- Number of refinement rounds per selected asset.
+- Missing prompts.
+- Missing metadata.
+- Missing selection reasoning.
+- Missing production mappings.
+
+Verify the minimum assignment requirements.
+
+At least five distinct AI-generated images must appear in the actual game.
+
+At least three assets must have two or more documented iterations.
+
+The previously recommended conservative production approach was an initial generation followed by two refinements for each of three assets.
+
+Use actual evidence rather than assuming these targets were achieved.
+
+Do not count unused concept artwork as integrated production artwork.
+
+Do not count repeated placements or derivative crops as independent generations.
+
+## 46. Assets_generated directory
+
+Verify that every generated image associated with the game is preserved.
+
+Include:
+
+- Initial concepts.
+- Accepted assets.
+- Rejected assets.
+- Superseded versions.
+- Alternative generated outputs.
+- Original animation sheets.
+- Original environment images.
+- Original structural artwork.
+- Original decorative artwork.
+- Optional generated effect images.
+
+Preserve the actual original files.
+
+Do not delete rejected images.
+
+Do not overwrite original outputs with prepared production versions.
+
+Maintain clear version identifiers.
+
+Suggested organization:
+
+    Assets_generated/
+        00_Visual_Development/
+        01_Speedster/
+        02_Sentinel01/
+        03_EmergencyDeparture/
+        04_IndustrialRooftops/
+        05_CollapsedInfrastructure/
+        06_RestrictedSecuritySector/
+        07_EnergyRelayApproach/
+        08_EmergencyRelayStation/
+        09_Platform_Modules/
+        10_Industrial_Decorations/
+        11_EnergyRelay/
+        12_Foreground_Artwork/
+        13_Visual_Effects/
+        Image_Generation_Log.md
+        Asset_Manifest.csv
+
+Adapt the structure to actual files.
+
+If an original generation is missing, identify the missing evidence and request the actual file from the user.
+
+Do not recreate a supposedly historical original image.
+
+## 47. Image_log.pdf
+
+Prepare the final image prompt log.
+
+Required filename:
+
+    Image_log.pdf
+
+The document must preserve the chronological image-generation process.
+
+Use actual evidence.
+
+Recommended structure:
+
+### Cover
+
+- Crynxsoft.
+- AI Image Generation Log.
+- Student name if supplied.
+- Module information if supplied.
+- Assignment information.
+- Actual submission date if known.
+
+### Project and visual context
+
+Explain:
+
+- Original game concept.
+- Initial artistic direction.
+- The genuine transition away from simplistic pixel art.
+- Revised cinematic painterly direction.
+- Artistic consistency requirements.
+
+### Chronological generation log
+
+Include one entry per actual image prompt.
+
+Required information:
+
+- Generation identifier.
+- Asset.
+- Actual tool.
+- Actual model where disclosed.
+- Complete submitted prompt.
+- Actual output.
+- Decision and reason.
+- Intended and actual game usage.
+
+For refinements, also identify:
+
+- Previous version.
+- Actual observed problem.
+- Requested change.
+- Actual result.
+- Final selection.
+
+Include rejected and superseded outputs.
+
+Do not shorten complete prompts.
+
+Do not reconstruct missing prompts and present them as exact historical records.
+
+If missing information cannot be recovered, label it honestly.
+
+### Integrated artwork inventory
+
+Identify at least five distinct generated production images.
+
+For each:
+
+- Original image.
+- Selected version.
+- Prepared texture.
+- Production content path.
+- Actual gameplay usage.
+- Relevant screenshot where available.
+
+### Artistic development reflection
+
+Discuss genuine observations about:
+
+- Why the original visual direction was reconsidered.
+- Which generated outputs were effective.
+- Which outputs required refinement.
+- What preparation was necessary.
+- How artistic consistency was maintained.
+- How gameplay readability influenced decisions.
+
+The user must review any reflection written in the first person.
+
+Do not invent personal experiences.
+
+## 48. Vibe coding evidence audit
+
+Inspect the actual coding history.
+
+Identify:
+
+- Chronological coding prompts.
+- Actual coding-agent tools.
+- Actual model names.
+- Actual modes.
+- Approved plans.
+- Files changed.
+- Verification commands.
+- Verification results.
+- Genuine corrections.
+- Rejected outputs.
+- Corresponding Git commits.
+
+The assignment requires at least five prompts, each with its own corresponding commit.
+
+Do not assume that ten planned phases automatically prove ten correctly logged prompts.
+
+Verify actual commit correspondence.
+
+Do not manufacture missing historical commits.
+
+Do not change Git timestamps.
+
+Do not rewrite Git history to simulate chronological development.
+
+If an earlier prompt lacks a corresponding commit, record that limitation honestly.
+
+Preserve actual later corrective work as new chronological evidence.
+
+## 49. Vibe_coding_log.pdf
+
+Prepare the final coding-agent prompt log.
+
+Required filename:
+
+    Vibe_coding_log.pdf
+
+Recommended structure:
+
+### Cover
+
+- Crynxsoft.
+- Vibe Coding Prompt Log.
+- Student information if supplied.
+- Module information.
+- Assignment information.
+
+### Development context
+
+Explain:
+
+- Original game starting point.
+- Development environment.
+- Coding-agent workflow.
+- Incremental development strategy.
+- Role of planning and verification.
+
+### Chronological prompt entries
+
+For every actual implementation prompt, preserve:
+
+- Prompt identifier.
+- Date where known.
+- Actual tool.
+- Actual model.
+- Actual mode.
+- Complete prompt.
+- Goal.
+- Context.
+- Constraints.
+- Done criteria.
+- Not now exclusions.
+- Implementation result.
+- Files changed.
+- Corresponding commit hash.
+- Actual verification.
+- Acceptance, correction or rejection.
+- Reasoning.
+
+The complete prompt text must remain available.
+
+Do not replace actual prompts with summaries.
+
+### Agent-system story
+
+Document Sentinel-01.
+
+Include:
+
+- Original development prompt.
+- Proposed agent behaviour.
+- Actual production implementation.
+- Simple reflex-agent classification.
+- Automated patrol test.
+- Original passing result.
+- Deliberate production-number change.
+- Actual failing assertion.
+- Restored passing result.
+- Genuine correction where applicable.
+
+### Critical evaluation
+
+Include at least one genuine correction or rejection.
+
+Explain:
+
+- What the AI produced.
+- What was wrong or inadequate.
+- How the issue was detected.
+- Why the output was corrected or rejected.
+- What the user requested instead.
+- Actual result.
+- Corresponding commit.
+
+Do not present an intentional mutation experiment as an original AI mistake unless the experiment genuinely exposed a weakness in AI-generated code or testing.
+
+### Final reflection
+
+Describe actual strengths and limitations of the coding-agent workflow.
+
+The user must review and approve any personal reflection.
+
+## 50. AI_chat_log.pdf
+
+Prepare the required AI conversation evidence.
+
+Required filename:
+
+    AI_chat_log.pdf
+
+Include the actual conversations that resulted in:
+
+- Game development.
+- Coding-agent prompts.
+- Implementation plans.
+- Coding corrections.
+- Generated artwork.
+- Image iterations.
+- Artistic decisions.
+- Relevant project verification.
+
+Use actual exported conversations or genuine source records.
+
+Include relevant ChatGPT and coding-agent conversations where available.
+
+Do not reconstruct missing assistant responses.
+
+Do not create fictional transcripts.
+
+Preserve chronological ordering and speaker identification.
+
+Clearly identify the actual tool used.
+
+Avoid including unrelated personal conversations or sensitive information.
+
+If redaction is necessary, preserve the surrounding relevant context and label the redaction.
+
+If the coding agent cannot access external chat history, request that the user export the actual conversations.
+
+Do not claim this deliverable is complete until the actual required conversation evidence has been assembled.
+
+## 51. Assessment PDF production quality
+
+When exporting the assessment logs, ensure they remain readable.
+
+Requirements:
+
+- Correct filenames.
+- Clear document titles.
+- Consistent headings.
+- Readable typography.
+- Appropriate margins.
+- Page numbers.
+- Clearly labelled screenshots.
+- Clearly labelled generated artwork.
+- Complete prompt text.
+- Readable commit hashes.
+- Readable test-output evidence.
+- Correct chronological ordering.
+- No clipped images.
+- No overflowing text.
+- No blank unintended pages.
+- No misleading decorative presentation.
+
+Use professional restrained document styling.
+
+Do not sacrifice evidence readability to reduce page count.
+
+Long prompts may span multiple pages.
+
+Inspect the actual exported PDFs before submission.
+
+Verify that all three documents open correctly.
+
+Do not mark documents complete if they contain unresolved evidence placeholders.
+
+Missing evidence may be explicitly identified rather than invented.
+
+## 52. Git history verification
+
+Inspect the existing repository.
+
+Suggested commands:
+
+    git status
+    git log --reverse --oneline
+    git remote -v
+
+For important commits, inspect:
+
+    git show --stat <actual-commit-hash>
+
+Verify:
+
+- The repository contains the intended source code.
+- Required production assets are tracked.
+- Required automated tests are tracked.
+- README.md is tracked.
+- AGENTS.md is tracked.
+- Relevant development documentation is tracked.
+- Important coding prompts can be mapped to actual commits.
+
+Do not fabricate commit hashes.
+
+Do not create historical commits retroactively.
+
+Do not rewrite Git history.
+
+Preserve genuine corrections as separate chronological work.
+
+## 53. Repository publication and lecturer access
+
+The final assignment requires a repository link with read access for the lecturer.
+
+Inspect whether an appropriate remote repository already exists.
+
+If no remote exists:
+
+- Report that publication remains pending.
+- Explain the repository setup steps.
+- Propose an appropriate private repository with granted lecturer access where suitable.
+- Obtain the user's approval before creating or publishing a remote repository.
+
+Do not expose private project files publicly by default.
+
+Do not upload credentials, tokens or private configuration.
+
+Preserve the existing Git history.
+
+Before pushing:
+
+- Review tracked files.
+- Review .gitignore.
+- Review repository contents for secrets.
+- Verify that required source and content are present.
+- Confirm the intended remote.
+- Obtain user authorization.
+
+Verify actual access permissions rather than assuming that a repository URL is sufficient.
+
+The lecturer must be able to access the repository using the required permissions.
+
+Create:
+
+    Repository.txt
+
+Include the actual verified repository URL and concise access information.
+
+Do not invent a remote URL.
+
+Do not include passwords or access tokens.
+
+## 54. Gameplay recording requirements
+
+Prepare the final gameplay recording.
+
+Required filename:
+
+    Video.mp4
+
+The assignment submission checklist specifies at least two minutes of continuous gameplay.
+
+The recording must include:
+
+- Actual gameplay.
+- Player movement.
+- Platform traversal.
+- A defeat.
+- A retry.
+
+A successful mission completion is strongly recommended where practical.
+
+Record the actual final build.
+
+Do not substitute generated concept art, promotional footage or a different build.
+
+Do not use editing to simulate continuous gameplay.
+
+Do not conceal failed attempts through misleading cuts.
+
+The video should serve as reliable backup evidence if the game cannot be launched during assessment.
+
+## 55. Recommended recording quality
+
+Suggested recording settings:
+
+- Format: MP4.
+- Resolution: 1920 × 1080 where supported.
+- Frame rate: 30 or 60 FPS.
+- Aspect ratio: Preserve the actual game presentation.
+- Capture type: Game window or appropriate application capture.
+- Duration: Approximately 3–4 minutes where practical.
+- Audio: Include actual game audio if implemented.
+
+These are recommended recording settings, not additional mandatory assignment requirements.
+
+Choose settings that preserve stable recording performance.
+
+Ensure:
+
+- HUD text remains readable.
+- Gameplay artwork is clearly visible.
+- The player remains identifiable.
+- Failure and retry are visible.
+- No sensitive desktop notifications appear.
+- No unrelated personal information appears.
+
+Do not claim that recording has been completed unless an actual valid video file exists.
+
+## 56. Gameplay recording sequence
+
+Recommended continuous demonstration:
+
+### Opening
+
+Launch or begin the final game.
+
+Show:
+
+- Crynxsoft title or initial presentation.
+- Blackout District.
+- Primary objective.
+- Cinematic environmental artwork.
+
+### Introductory gameplay
+
+Demonstrate:
+
+- Running.
+- Acceleration.
+- Jumping.
+- Dashing.
+- Camera tracking.
+
+### Enemy encounter
+
+Show Sentinel-01 autonomous patrol.
+
+Demonstrate the player's interaction with its predictable movement.
+
+### Defeat
+
+Allow a normal gameplay defeat through enemy contact or falling.
+
+Show the actual defeat screen.
+
+### Retry
+
+Press R.
+
+Show that the game returns to the beginning with reset gameplay state.
+
+### Successful progression
+
+Navigate the level.
+
+Show representative:
+
+- Environmental sections.
+- Detailed artwork.
+- Character animation.
+- Dash effects.
+- Parallax.
+- Enemy avoidance.
+- Platforming.
+
+### Completion
+
+Reach the emergency energy relay if possible.
+
+Show:
+
+- Relay activation.
+- Victory screen.
+- Completion time.
+- Attempt number.
+
+Record continuously.
+
+If a successful run takes longer than expected, keep the genuine recording rather than falsely presenting an edited sequence as continuous.
+
+## 57. Recording verification
+
+After recording, verify:
+
+- File is named Video.mp4.
+- Video opens successfully.
+- Duration is at least two minutes.
+- Gameplay is continuous.
+- Defeat is visible.
+- Retry is visible.
+- Recording corresponds to the final build.
+- Visual quality is sufficient.
+- Audio is appropriate if present.
+- No sensitive information is visible.
+
+Document the actual recording duration.
+
+Do not invent a video file, duration or successful recording outcome.
+
+The user must perform or directly approve the actual gameplay capture.
+
+## 58. Final presentation requirements
+
+Prepare a five-minute presentation.
+
+The assignment requires five principal components:
+
+1. Demonstration of the game.
+2. One image-generation story.
+3. One coding-agent story.
+4. A genuine example of AI being wrong.
+5. Reflection on how AI changed the development workflow.
+
+The presentation should demonstrate the development process rather than serve primarily as a promotional pitch.
+
+The user must be able to explain every implemented system.
+
+Do not prioritize unnecessary animation or slide decoration over evidence.
+
+## 59. Presentation structure
+
+Recommended presentation title:
+
+    CRYNXSOFT
+    From AI-Assisted Prototype to Cinematic 2D Platformer
+
+Suggested five-part structure:
+
+### Part 1 — The game
+
+Approximately one minute.
+
+Show actual gameplay.
+
+Briefly explain:
+
+- Game identity.
+- Player objective.
+- Speedster mechanics.
+- Sentinel-01.
+- Victory and defeat.
+- Final cinematic visual direction.
+
+### Part 2 — Image-generation story
+
+Approximately one minute.
+
+Choose one actual asset with meaningful iterations.
+
+Show:
+
+- Initial prompt.
+- Initial output.
+- Actual identified issue.
+- Refinement prompt.
+- Revised image.
+- Final selection.
+- Actual gameplay usage.
+
+The transition from simplistic pixel art to cinematic painterly illustration may be included as a genuine artistic decision.
+
+Do not present a proposed concept as actual generated artwork.
+
+### Part 3 — Coding-agent story
+
+Approximately one minute.
+
+Use the Sentinel-01 system or another meaningful implemented system.
+
+Explain:
+
+- Coding prompt.
+- Implementation plan.
+- Actual production result.
+- Agent type.
+- Automated test.
+- Verification.
+- Corresponding commit.
+
+### Part 4 — Where the AI was wrong
+
+Approximately one minute.
+
+Present one genuine observed AI mistake or rejected output.
+
+Explain:
+
+- What the AI produced.
+- What was incorrect.
+- How the issue was detected.
+- What correction was requested.
+- How the correction was verified.
+
+Use actual evidence.
+
+Do not use an invented example.
+
+### Part 5 — Critical reflection
+
+Approximately one minute.
+
+Discuss:
+
+- What AI accelerated.
+- What required human judgment.
+- Why incremental prompting mattered.
+- Why automated tests mattered.
+- What artistic decisions remained human-led.
+- What limitations remain.
+- What the user would do differently in another project.
+
+The user must supply or approve personal reflections.
+
+Do not write fictional first-person experiences.
+
+## 60. Presentation slides
+
+If presentation slides are useful, prepare a concise deck of approximately five or six slides.
+
+Suggested slides:
+
+1. Crynxsoft — Game and objective.
+2. Gameplay and final visual identity.
+3. Image-generation story.
+4. Sentinel-01 coding and automated testing.
+5. Genuine AI mistake and correction.
+6. Critical reflection and conclusion.
+
+Use actual game screenshots.
+
+Use actual generated images.
+
+Use actual test results.
+
+Use actual commit hashes.
+
+Do not fill slides with extensive paragraphs.
+
+Keep the five-minute presentation time limit.
+
+A presentation slide deck is a support tool rather than a replacement for the user's explanation.
+
+## 61. Technical presentation preparation
+
+Prepare the user to explain the actual implementation.
+
+Identify important production files and methods associated with:
+
+- Player movement.
+- Jumping.
+- Collision resolution.
+- Dash mechanics.
+- Camera tracking.
+- Sentinel-01.
+- Gameplay states.
+- Relay activation.
+- Restart.
+- Rendering.
+- Content loading.
+- Automated testing.
+
+For each important system, provide:
+
+- Purpose.
+- Main class or file.
+- Important state.
+- Input.
+- Output.
+- Key decision rules.
+- Relevant gameplay behaviour.
+- Relevant test.
+
+Keep explanations consistent with actual source code.
+
+Do not introduce terminology the implementation does not support.
+
+The user must be able to open the relevant files and explain the systems during assessment.
+
+## 62. Final submission directory
+
+Follow the assignment's requested submission structure.
+
+Create or prepare a directory named:
+
+    surname_name_W14/
+
+Replace surname and name with the user's actual supplied academic identification.
+
+Do not invent student information.
+
+Recommended final structure:
+
+    surname_name_W14/
+        Video.mp4
+        Build/
+            Crynxsoft_Windows_x64.zip
+        Repository.txt
+        Image_log.pdf
+        Vibe_coding_log.pdf
+        AI_chat_log.pdf
+        Assets_generated/
+
+Optional supplementary documentation may include:
+
+        Presentation/
+        Screenshots/
+        Final_Verification_Report.md
+
+Include optional files only when useful and permitted.
+
+Do not alter mandatory filenames unnecessarily.
+
+Ensure the Build directory contains the actual verified release archive and appropriate run instructions.
+
+## 63. Submission integrity audit
+
+Inspect the final submission directory.
+
+Verify:
+
+- Required video exists.
+- Video duration satisfies the requirement.
+- Packaged build exists or exact run steps are supplied.
+- Repository link is real.
+- Lecturer has appropriate access.
+- Image_log.pdf exists and opens.
+- Vibe_coding_log.pdf exists and opens.
+- AI_chat_log.pdf exists and opens.
+- Assets_generated contains actual generated outputs.
+- Required image iterations are documented.
+- Required coding prompts are documented.
+- Commit mappings are genuine.
+- Mandatory automated test evidence is present.
+- Remaining placeholders are declared.
+
+Where possible, verify archives and PDFs after copying them into the final submission directory.
+
+Do not assume files remain valid after packaging.
+
+## 64. Assessment evidence matrix
+
+Create a concise requirement-to-evidence matrix.
+
+Suggested location:
+
+    Documentation/Phase10_Assessment_Verification.md
+
+For each assignment requirement, record:
+
+- Requirement.
+- Relevant assessment component.
+- Actual supporting evidence.
+- File path or commit hash.
+- Verification status.
+- Remaining action.
+
+Use statuses:
+
+- Verified.
+- Partial.
+- Missing.
+- Not executed.
+- Optional and omitted.
+
+Do not mark an item Verified merely because it was planned.
+
+Identify mandatory blockers clearly.
+
+## 65. Final critical reflection
+
+Prepare a reflection grounded in actual development evidence.
+
+Possible discussion areas:
+
+- Incremental prompting.
+- The use of Plan mode.
+- The value of scoped implementation constraints.
+- Automated regression testing.
+- AI-generated test quality.
+- Production-number mutation testing.
+- Artistic iteration.
+- Asset preparation.
+- The visual direction change.
+- Human evaluation of generated outputs.
+- Development efficiency.
+- Remaining technical limitations.
+
+The earlier rejection of simplistic visual presentation is a genuine documented artistic decision.
+
+However, do not claim specific later image defects or successful refinements unless supported by actual generated outputs.
+
+Distinguish:
+
+- AI suggestions.
+- Actual AI-produced outputs.
+- User decisions.
+- User corrections.
+- Verified technical findings.
+- Intentional testing experiments.
+- Remaining uncertainty.
+
+Do not fabricate time-saving percentages or productivity measurements.
+
+The user must review the final reflection and ensure it accurately represents their own experience.
+
+## 66. Final development documentation
+
+Create or update:
+
+    Documentation/Phase10_Final_Verification.md
+
+Include:
+
+- Initial baseline.
+- Final build result.
+- Final test result.
+- Genuine defects identified.
+- Approved corrections.
+- Gameplay verification.
+- Visual verification.
+- Audio verification if applicable.
+- Performance observations.
+- Clean-clone result.
+- Packaged-build result.
+- Actual release commit.
+- Remaining limitations.
+- Remaining placeholders.
+- Assessment deliverable status.
+- User-side actions still required.
+
+Do not present this report as evidence of tests that were never executed.
+
+## 67. Git commit strategy
+
+Preserve chronological development evidence.
+
+Possible final implementation commit messages:
+
+    fix: resolve final Crynxsoft gameplay and rendering issues
+
+    feat: refine Crynxsoft audiovisual presentation
+
+    build: prepare verified Crynxsoft Windows release
+
+    docs: finalize Crynxsoft assessment evidence and run instructions
+
+Use only commit messages corresponding to actual work.
+
+If separate coding prompts were used, preserve their corresponding commits.
+
+Do not combine separately logged prompts into misleading historical evidence.
+
+Before committing:
+
+- Review Git status.
+- Review actual code differences.
+- Review asset changes.
+- Review documentation changes.
+- Verify test results.
+- Verify deliberate mutations were restored.
+- Exclude credentials.
+- Exclude unrelated machine-specific files.
+- Preserve required generated evidence.
+
+Stage only the intended changes.
+
+Do not push without user authorization.
+
+## 68. Release version
+
+Once the final production code has been reviewed and committed, optionally create a release version.
+
+Suggested version:
+
+    v1.0.0
+
+Suggested release identity:
+
+    Crynxsoft — Blackout District
+
+Record:
+
+- Actual release commit hash.
+- Actual build configuration.
+- Actual release archive filename.
+- Actual verification results.
+- Actual known limitations.
+
+An optional Git tag may be created after approval.
+
+Do not tag a build as verified while release blockers remain unresolved.
+
+Do not publish an external release without explicit authorization.
+
+## 69. Constraints
+
+- Use the existing Crynxsoft solution.
+- Preserve MonoGame DesktopGL.
+- Preserve C#.
+- Preserve the existing .NET target framework.
+- Preserve Phases 01–09.
+- Preserve the final Blackout District gameplay.
+- Preserve the cinematic painterly artistic direction.
+- Preserve existing gameplay physics.
+- Preserve Sentinel-01 simple reflex behaviour.
+- Preserve existing victory, defeat and restart functionality.
+- Preserve meaningful automated tests.
+- Prioritize mandatory assignment requirements.
+- Treat audio as optional.
+- Avoid unnecessary gameplay additions.
+- Avoid architectural rewrites.
+- Avoid unnecessary dependencies.
+- Keep production packaging reproducible.
+- Use actual source files.
+- Use actual generated images.
+- Use actual gameplay screenshots.
+- Use actual test results.
+- Use actual commit hashes.
+- Use actual conversation records.
+- Preserve all original generated outputs.
+- Preserve genuine corrections.
+- Declare all remaining placeholders.
+- Declare unverified behaviour.
+- Do not fabricate historical prompts.
+- Do not fabricate historical commits.
+- Do not fabricate performance measurements.
+- Do not fabricate playtest observations.
+- Do not fabricate video files.
+- Do not fabricate academic information.
+- Do not invent repository URLs.
+- Do not expose private information.
+- Do not publish external files without authorization.
+- Do not rewrite Git history.
+- Do not leave deliberate test mutations in production.
+
+## 70. Final development workflow
+
+Begin in Plan mode or provide a proposed implementation plan if the coding agent does not support a dedicated Plan mode.
+
+### Phase 10.01 — Final audit
+
+1. Read AGENTS.md.
+2. Inspect the complete implementation.
+3. Inspect production assets.
+4. Inspect existing automated tests.
+5. Inspect image-generation evidence.
+6. Inspect coding-agent evidence.
+7. Inspect Git history.
+8. Inspect the original assignment brief.
+9. Establish actual baseline build and test results.
+10. Classify issues.
+11. Identify mandatory assessment blockers.
+12. Present a prioritized final development plan.
+
+Wait for approval before substantial modifications.
+
+### Phase 10.02 — Gameplay and visual polish
+
+1. Correct approved release blockers.
+2. Correct significant gameplay defects.
+3. Correct significant visual defects.
+4. Refine animation where needed.
+5. Refine atmospheric effects where needed.
+6. Refine interface readability.
+7. Verify complete gameplay compatibility.
+8. Record genuine corrections.
+
+### Phase 10.03 — Optional audio
+
+1. Confirm mandatory work remains on schedule.
+2. Inspect available approved audio assets.
+3. Propose a small audio scope.
+4. Obtain approval.
+5. Integrate actual available audio.
+6. Verify event-driven playback.
+7. Verify restart behaviour.
+8. Verify mute functionality.
+9. Preserve actual audio-generation evidence.
+
+Skip this stage if it threatens mandatory deliverables.
+
+### Phase 10.04 — Final quality assurance
+
+1. Run automated tests.
+2. Verify mandatory agent mutation evidence.
+3. Restore all deliberate mutations.
+4. Perform available manual gameplay checks.
+5. Attempt complete traversal.
+6. Verify victory.
+7. Verify defeat.
+8. Verify restart.
+9. Inspect visual presentation.
+10. Measure performance where possible.
+11. Correct confirmed issues.
+12. Run final regression tests.
+
+### Phase 10.05 — Production packaging
+
+1. Verify the Release configuration.
+2. Perform a clean-clone or isolated-source check.
+3. Publish the Windows production build.
+4. Verify packaged content.
+5. Launch outside Rider.
+6. Verify packaged gameplay.
+7. Create the release archive.
+8. Record the actual release version.
+
+### Phase 10.06 — Assessment documentation
+
+1. Audit original generated images.
+2. Audit image iterations.
+3. Audit complete image prompts.
+4. Audit coding prompts.
+5. Audit matching commits.
+6. Audit genuine corrections.
+7. Assemble Image_log.pdf.
+8. Assemble Vibe_coding_log.pdf.
+9. Assemble AI_chat_log.pdf using actual conversation records.
+10. Update README.md.
+11. Update AGENTS.md.
+12. Prepare the assessment evidence matrix.
+13. Inspect the exported documents.
+
+### Phase 10.07 — Gameplay recording
+
+1. Prepare a continuous recording plan.
+2. Confirm the final build.
+3. Provide recording instructions to the user.
+4. Capture actual gameplay.
+5. Include defeat and retry.
+6. Include successful completion where practical.
+7. Verify the actual MP4.
+8. Record its duration.
+
+### Phase 10.08 — Final presentation and submission
+
+1. Prepare the five-minute presentation.
+2. Select actual image-generation evidence.
+3. Select actual coding evidence.
+4. Select a genuine AI mistake.
+5. Prepare technical explanation notes.
+6. Obtain the user's genuine reflection.
+7. Verify repository access.
+8. Assemble the final submission directory.
+9. Inspect all deliverables.
+10. Present the final release and submission report.
+
+Do not silently expand the approved scope.
+
+## 71. User participation requirements
+
+Certain tasks require the user's direct participation or approval.
+
+Explicitly identify these tasks.
+
+They may include:
+
+- Approving final artistic decisions.
+- Completing new-player playtesting.
+- Running graphical verification in Rider.
+- Exporting inaccessible coding-agent conversations.
+- Exporting inaccessible image-generation conversations.
+- Providing missing original generated files.
+- Providing actual academic identification.
+- Reviewing first-person critical reflection.
+- Authorizing remote repository publication.
+- Granting lecturer access.
+- Recording actual gameplay.
+- Practising the final presentation.
+- Submitting the final shared folder.
+
+Do not claim these tasks have been completed without actual evidence.
+
+Provide exact instructions when direct execution is unavailable.
+
+Maintain a clear pending-user-actions list.
+
+## 72. Done — Final acceptance criteria
+
+Phase 10 is complete only when all mandatory conditions have been checked.
+
+### Gameplay
+
+- Application runs.
+- Player controls work.
+- Complete level is traversable.
+- Sentinel-01 patrol works.
+- Enemy-contact defeat works.
+- Falling defeat works.
+- Emergency relay activates.
+- Victory works.
+- Restart works.
+- Gameplay timer works.
+- Attempt counter works.
+- No unresolved critical gameplay blocker remains.
+
+### Visual quality
+
+- Cinematic painterly direction is preserved.
+- Player artwork is readable.
+- Enemy artwork is readable.
+- Environment artwork is coherent.
+- Traversable geometry is clear.
+- Atmospheric effects are controlled.
+- HUD is readable.
+- Victory interface is readable.
+- Defeat interface is readable.
+- Remaining placeholders are declared.
+
+### Testing
+
+- Final project build has been executed.
+- Complete automated test suite has been executed.
+- Actual test results are recorded.
+- Mandatory agent-system test evidence exists.
+- Actual deliberate behavioural failure is documented.
+- Original production value is restored.
+- No deliberate mutation remains.
+- Remaining verification limitations are declared.
+
+### Production packaging
+
+- Exact run instructions exist.
+- Clean-clone or isolated-source verification is completed where possible.
+- Production build is prepared where possible.
+- Packaged build has been tested outside Rider where available.
+- Required production content is included.
+- Release archive is valid.
+- Build limitations are documented.
+
+### Image evidence
+
+- At least five distinct generated images appear in the actual game.
+- At least three assets have the required documented iterations.
+- All actual image prompts are preserved.
+- All actual original images are preserved.
+- Rejected images are preserved.
+- Actual selection reasons are recorded.
+- Image_log.pdf is complete and readable.
+
+### Coding evidence
+
+- At least five actual coding prompts are documented.
+- Corresponding Git commits exist.
+- Prompt chronology is preserved.
+- Actual tool and model information is recorded where available.
+- Actual modes are recorded.
+- At least one genuine correction or rejection is documented.
+- Vibe_coding_log.pdf is complete and readable.
+- AI_chat_log.pdf contains actual relevant conversation records.
+
+### Repository
+
+- README.md exists.
+- AGENTS.md exists in the repository root.
+- Required source is tracked.
+- Required tests are tracked.
+- Required production assets are available.
+- Actual repository link is supplied.
+- Lecturer access is verified or explicitly pending user action.
+
+### Recording and presentation
+
+- Video.mp4 exists.
+- Recording is at least two minutes long.
+- Recording is continuous.
+- Defeat is visible.
+- Retry is visible.
+- Video corresponds to the submitted game.
+- Five-minute presentation is prepared.
+- Image story is prepared.
+- Coding story is prepared.
+- Genuine AI mistake is prepared.
+- User's critical reflection is prepared.
+
+### Submission
+
+- Final submission directory is organized.
+- Mandatory deliverables use the required filenames.
+- All documents open correctly.
+- All archives extract correctly.
+- No private credentials are included.
+- Missing or unverified requirements are disclosed.
+- Final submission readiness is reported accurately.
+
+Do not declare Phase 10 complete if mandatory deliverables remain missing.
+
+Do not treat optional omitted audio as a mandatory blocker.
+
+## 73. Final implementation and submission report
+
+After completing the approved work, provide a structured report containing:
+
+### Project identity
+
+- Game title.
+- Level name.
+- Final version.
+- Final commit hash.
+- Development environment.
+
+### Technical audit
+
+- Initial build result.
+- Initial test result.
+- Confirmed issues.
+- Issues corrected.
+- Remaining known limitations.
+
+### Final gameplay
+
+- Player movement.
+- Dash.
+- Collision.
+- Camera.
+- Sentinel-01.
+- Level completion.
+- Victory.
+- Defeat.
+- Restart.
+
+### Final visual presentation
+
+- Integrated artwork.
+- Character animation.
+- Environment layers.
+- Lighting.
+- Atmospheric effects.
+- Interface.
+- Remaining placeholders.
+
+### Audio
+
+- Actual audio assets.
+- Actual audio functionality.
+- Verification results.
+
+Or state that optional audio was omitted.
+
+### Quality assurance
+
+- Final build command.
+- Actual build result.
+- Final test command.
+- Actual test results.
+- Actual agent-test mutation evidence.
+- Actual manual verification.
+- Actual completion times.
+- Actual performance observations.
+
+### Production release
+
+- Publish command.
+- Production build location.
+- Archive filename.
+- Packaged-build verification.
+- Clean-clone verification.
+- Actual runtime prerequisites.
+
+### Assessment evidence
+
+- Integrated generated image count.
+- Documented iteration count by asset.
+- Preserved original image count.
+- Actual coding prompt count.
+- Actual matching commit count.
+- Genuine correction evidence.
+- Image_log.pdf status.
+- Vibe_coding_log.pdf status.
+- AI_chat_log.pdf status.
+
+### Final submission
+
+- Submission directory.
+- Video status.
+- Actual video duration.
+- Repository URL where verified.
+- Lecturer-access status.
+- Presentation status.
+- Mandatory outstanding actions.
+
+### Remaining limitations
+
+- Confirmed known bugs.
+- Remaining placeholders.
+- Unverified behaviours.
+- Missing evidence.
+- Deviations from the approved plan.
+- Pending user-side actions.
+
+### Git
+
+- Files created.
+- Files modified.
+- Final reviewed commit.
+- Optional release tag.
+- Repository publication status.
+
+Conclude with one of the following actual statuses:
+
+- Ready for submission.
+- Conditionally ready, with specified pending user actions.
+- Not ready, with identified mandatory blockers.
+
+Do not invent a readiness status unsupported by evidence.
+
+## 74. Not now — Explicitly excluded features
+
+Do not implement:
+
+- Another game engine.
+- Another game project.
+- A complete architecture rewrite.
+- New levels.
+- New playable characters.
+- New speedster abilities.
+- New combat mechanics.
+- Weapons.
+- Health systems.
+- Enemy destruction.
+- Enemy pursuit.
+- Additional enemy types.
+- Boss encounters.
+- Advanced pathfinding.
+- Learning systems.
+- Complex progression systems.
+- Save systems.
+- Persistent high scores.
+- Online leaderboards.
+- Multiplayer.
+- Procedural level generation.
+- Open-world systems.
+- Major level redesigns.
+- Elaborate cinematic sequences.
+- Complex menu frameworks.
+- Large new animation pipelines.
+- Extensive new artwork production.
+- Advanced rendering-engine rewrites.
+- Physically based lighting infrastructure.
+- Unnecessary external services.
+- Unnecessary dependencies.
+- Optional experiments that threaten submission completion.
+
+The objective is to finish Crynxsoft, not indefinitely expand it.
+
+Begin with a read-only audit of the actual project and assignment evidence. Establish the baseline build and test results, identify release blockers, determine the current submission-readiness status and present a prioritized final implementation plan.
+
+Do not proceed with substantial changes until the plan is approved.

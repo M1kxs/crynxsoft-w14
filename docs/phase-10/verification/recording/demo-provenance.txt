@@ -1,0 +1,4 @@
+Scripted demonstration through actual Game1. 8400 inputs at 60 updates/sec.
+Prescribed simulation duration 140.000s; actual game.Run wall time 136.598s.
+Normal-speed fixed timestep; no teleport, outcome injection, video retiming or edited gameplay cuts.
+This is not human playtesting or evidence of new-player completion time.

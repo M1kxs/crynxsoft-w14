@@ -1,0 +1,20 @@
+[
+  {
+    "file": "Image_log.pdf",
+    "pages": 57,
+    "extracted_characters": 86542,
+    "sha256": "8ec65326c97e994685e0fa7c0488cb622cbb6acdb685cdcff4b3eb0788a76032"
+  },
+  {
+    "file": "Vibe_coding_log.pdf",
+    "pages": 530,
+    "extracted_characters": 800342,
+    "sha256": "ddb0770af122df8898d26f583196890df339a766f49643116520c8928dcc9fe9"
+  },
+  {
+    "file": "AI_chat_log.pdf",
+    "pages": 456,
+    "extracted_characters": 658481,
+    "sha256": "3e9c89611a4c6985f9184ac4eb874be067852f9e48e010e64148fee92b5fca01"
+  }
+]

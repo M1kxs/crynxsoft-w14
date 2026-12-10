@@ -1,0 +1,2472 @@
+{
+  "documents": [
+    {
+      "file": "Image_log.pdf",
+      "pages": 24,
+      "attachments": 23,
+      "sha256": "b327989822f849026b56192653d86903fe39a6694c3b712427e7cf52cc31cd98"
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "pages": 15,
+      "attachments": 17,
+      "sha256": "ffcd0c247dc84da7801d4c8d8641267319e64810df3e11cdaf80abc8d88f266b"
+    },
+    {
+      "file": "AI_chat_log.pdf",
+      "pages": 23,
+      "attachments": 11,
+      "sha256": "bf89b946aa03f0ca406c0434c4c39b0f4a089c7b6038b1984f1299d9de0569a2"
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "pages": 3,
+      "attachments": 0,
+      "sha256": "5b54a1491dd434c6d964a63dfb86be7d2e74f2e1b46e88ea5df911f29fb2d6ea"
+    }
+  ],
+  "drawn_text_regions": [
+    {
+      "file": "Image_log.pdf",
+      "page": 1,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 1,
+      "bottom": 430.28,
+      "size": 14
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 1,
+      "bottom": 153.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 1,
+      "bottom": 103.28,
+      "size": 11
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 2,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 2,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 2,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 2,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 2,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 2,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 2,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 2,
+      "bottom": 113.6,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 3,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 3,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 3,
+      "bottom": 159,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 3,
+      "bottom": 135.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 3,
+      "bottom": 115.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 3,
+      "bottom": 101.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 3,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 3,
+      "bottom": 100.2,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 4,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 4,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 4,
+      "bottom": 159,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 4,
+      "bottom": 135.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 4,
+      "bottom": 115.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 4,
+      "bottom": 101.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 4,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 4,
+      "bottom": 86.8,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 5,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 5,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 5,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 5,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 5,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 5,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 5,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 5,
+      "bottom": 301.2,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 6,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 6,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 6,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 6,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 6,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 6,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 6,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 6,
+      "bottom": 274.4,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 7,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 7,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 7,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 7,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 7,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 7,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 7,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 7,
+      "bottom": 287.8,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 8,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 8,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 8,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 8,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 8,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 8,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 8,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 8,
+      "bottom": 328.0,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 9,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 9,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 9,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 9,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 9,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 9,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 9,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 9,
+      "bottom": 341.4,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 10,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 10,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 10,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 10,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 10,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 10,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 10,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 10,
+      "bottom": 341.4,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 11,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 11,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 11,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 11,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 11,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 11,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 11,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 11,
+      "bottom": 314.6,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 12,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 12,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 12,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 12,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 12,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 12,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 12,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 12,
+      "bottom": 341.4,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 13,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 13,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 13,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 13,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 13,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 13,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 13,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 13,
+      "bottom": 354.8,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 14,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 14,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 14,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 14,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 14,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 14,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 14,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 14,
+      "bottom": 314.6,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 15,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 15,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 15,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 15,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 15,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 15,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 15,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 15,
+      "bottom": 287.8,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 16,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 16,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 16,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 16,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 16,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 16,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 16,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 16,
+      "bottom": 301.2,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 17,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 17,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 17,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 17,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 17,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 17,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 17,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 17,
+      "bottom": 301.2,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 18,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 18,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 18,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 18,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 18,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 18,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 18,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 18,
+      "bottom": 301.2,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 19,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 19,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 19,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 19,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 19,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 19,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 19,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 19,
+      "bottom": 301.2,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 20,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 20,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 20,
+      "bottom": 173,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 20,
+      "bottom": 149.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 20,
+      "bottom": 129.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 20,
+      "bottom": 115.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 20,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 20,
+      "bottom": 301.2,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 21,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 21,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 21,
+      "bottom": 159,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 21,
+      "bottom": 135.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 21,
+      "bottom": 115.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 21,
+      "bottom": 101.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 21,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 21,
+      "bottom": 287.8,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 22,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 22,
+      "bottom": 210,
+      "size": 12
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 22,
+      "bottom": 159,
+      "size": 10.4
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 22,
+      "bottom": 135.5,
+      "size": 9.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 22,
+      "bottom": 115.5,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 22,
+      "bottom": 101.0,
+      "size": 8.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 22,
+      "bottom": 473,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 22,
+      "bottom": 354.8,
+      "size": 10.3
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 459.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 345.28,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 345.28,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 345.28,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 391.28,
+      "size": 10.1
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 314.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 200.28,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 200.28,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 200.28,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 246.28,
+      "size": 10.1
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 169.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 55.28,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 55.28,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 55.28,
+      "size": 8.5
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 23,
+      "bottom": 101.28,
+      "size": 10.1
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 494.28,
+      "size": 28
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 459.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 462.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 462.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 404.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 407.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 393.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 349.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 352.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 352.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 294.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 297.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 283.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 239.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 242.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 242.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 184.28,
+      "size": 13
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 187.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 173.28,
+      "size": 10.2
+    },
+    {
+      "file": "Image_log.pdf",
+      "page": 24,
+      "bottom": 106.28,
+      "size": 10.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 1,
+      "bottom": 707.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 1,
+      "bottom": 676.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 1,
+      "bottom": 389.89,
+      "size": 13
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 1,
+      "bottom": 307.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 706.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 709.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 672.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 675.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 638.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 641.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 604.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 607.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 570.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 573.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 536.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 539.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 502.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 505.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 468.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 471.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 434.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 437.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 400.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 403.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 364.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 367.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 311.89,
+      "size": 15
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 243.89,
+      "size": 10.6
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 2,
+      "bottom": 198.89,
+      "size": 10.3
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 702.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 670.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 541.29,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 500.29,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 461.29,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 422.29,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 383.29,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 349.29,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 330.29,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 3,
+      "bottom": 291.29,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 702.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 670.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 510.89,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 469.89,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 430.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 391.89,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 352.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 318.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 299.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 4,
+      "bottom": 260.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 702.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 670.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 480.49,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 439.49,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 400.49,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 361.49,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 322.49,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 288.49,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 256.49,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 5,
+      "bottom": 217.49,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 682.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 650.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 445.29,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 404.29,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 365.29,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 326.29,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 302.79,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 268.79,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 249.79,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 6,
+      "bottom": 210.79,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 702.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 670.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 465.29,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 424.29,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 385.29,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 346.29,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 307.29,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 273.29,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 241.29,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 7,
+      "bottom": 202.29,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 702.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 670.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 434.89,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 393.89,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 354.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 315.89,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 276.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 242.89,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 210.89,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 8,
+      "bottom": 171.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 702.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 670.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 480.49,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 439.49,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 400.49,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 361.49,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 322.49,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 288.49,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 256.49,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 9,
+      "bottom": 217.49,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 702.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 670.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 343.69,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 302.69,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 263.69,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 224.69,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 185.69,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 151.69,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 119.69,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 10,
+      "bottom": 80.69,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 702.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 670.89,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 389.29,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 348.29,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 309.29,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 270.29,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 231.29,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 197.29,
+      "size": 12
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 165.29,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 11,
+      "bottom": 126.29,
+      "size": 8.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 12,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 12,
+      "bottom": 702.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 12,
+      "bottom": 660.89,
+      "size": 17
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 12,
+      "bottom": 604.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 12,
+      "bottom": 564.89,
+      "size": 17
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 12,
+      "bottom": 508.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 12,
+      "bottom": 458.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 682.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 642.89,
+      "size": 15
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 589.99,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 552.99,
+      "size": 15
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 500.09,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 463.09,
+      "size": 15
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 410.19,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 373.19,
+      "size": 15
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 335.59,
+      "size": 10.8
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 13,
+      "bottom": 278.09,
+      "size": 9.5
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 14,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 14,
+      "bottom": 674.89,
+      "size": 17
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 14,
+      "bottom": 632.89,
+      "size": 17
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 14,
+      "bottom": 592.89,
+      "size": 11.3
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 14,
+      "bottom": 548.89,
+      "size": 17
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 14,
+      "bottom": 508.89,
+      "size": 11.3
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 14,
+      "bottom": 464.89,
+      "size": 17
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 14,
+      "bottom": 408.89,
+      "size": 11.3
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 14,
+      "bottom": 338.39,
+      "size": 10.1
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 15,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 15,
+      "bottom": 700.89,
+      "size": 17
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 15,
+      "bottom": 629.89,
+      "size": 14
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 15,
+      "bottom": 586.89,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 15,
+      "bottom": 514.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 15,
+      "bottom": 473.89,
+      "size": 16
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 15,
+      "bottom": 401.89,
+      "size": 11
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "page": 15,
+      "bottom": 340.39,
+      "size": 10.2
+    },
+    {
+      "file": "_chat_cover.pdf",
+      "page": 1,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "_chat_cover.pdf",
+      "page": 1,
+      "bottom": 656.89,
+      "size": 14
+    },
+    {
+      "file": "_chat_cover.pdf",
+      "page": 1,
+      "bottom": 369.89,
+      "size": 13
+    },
+    {
+      "file": "_chat_cover.pdf",
+      "page": 1,
+      "bottom": 287.89,
+      "size": 11
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 502.89,
+      "size": 12.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 469.89,
+      "size": 10.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 440.89,
+      "size": 12.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 407.89,
+      "size": 10.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 378.89,
+      "size": 12.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 345.89,
+      "size": 10.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 316.89,
+      "size": 12.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 283.89,
+      "size": 10.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 254.89,
+      "size": 12.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 1,
+      "bottom": 221.89,
+      "size": 10.1
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 700.89,
+      "size": 17
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 559.89,
+      "size": 9
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 559.89,
+      "size": 9
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 559.89,
+      "size": 9
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 489.39,
+      "size": 11
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 444.39,
+      "size": 17
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 405.39,
+      "size": 11
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 370.39,
+      "size": 13
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 314.39,
+      "size": 11
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 2,
+      "bottom": 269.39,
+      "size": 9.5
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 3,
+      "bottom": 740.89,
+      "size": 28
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 3,
+      "bottom": 698.89,
+      "size": 18
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 3,
+      "bottom": 622.89,
+      "size": 11.5
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 3,
+      "bottom": 573.89,
+      "size": 18
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 3,
+      "bottom": 499.89,
+      "size": 15
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 3,
+      "bottom": 453.89,
+      "size": 16
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 3,
+      "bottom": 397.89,
+      "size": 11.3
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 3,
+      "bottom": 354.89,
+      "size": 16
+    },
+    {
+      "file": "Presentation_guide.pdf",
+      "page": 3,
+      "bottom": 298.89,
+      "size": 11.3
+    }
+  ]
+}

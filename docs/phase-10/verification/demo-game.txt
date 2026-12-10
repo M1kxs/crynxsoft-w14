@@ -1,0 +1,78 @@
+ROUTE MOMENTUM: section 1 at 0.017s
+ROUTE: beginning P01->P02 at {X:614.43774 Y:1056}
+ROUTE: beginning P02->P03 at {X:1332.1141 Y:1056}
+ROUTE: beginning P03->P05 at {X:2091.691 Y:1056}
+ROUTE MOMENTUM: section 2 at 8.083s
+ROUTE: beginning P05->P06 at {X:2525.8347 Y:1056}
+ROUTE: beginning P06->P07 at {X:3329.9438 Y:976}
+ROUTE: beginning P07->P08 at {X:3881.6045 Y:896}
+ROUTE: beginning P08->P09 at {X:4632.11 Y:896}
+ROUTE: cleared patrol on P08, waited 0.000s, launch 5003.20 speed 669.17
+ROUTE: beginning P09->P10 at {X:5338.444 Y:976}
+ROUTE: beginning P10->P11 at {X:5828.6143 Y:1056}
+ROUTE MOMENTUM: section 3 at 21.467s
+ROUTE: beginning P11->P12 at {X:6125.694 Y:1056}
+ROUTE: beginning P12->P13 at {X:7231.97 Y:1056}
+ROUTE: beginning P13->P14 at {X:8449.896 Y:1056}
+ROUTE: cleared patrol on P13, waited 0.350s, launch 9109.11 speed 720.00
+ROUTE: beginning P14->P15 at {X:9620.566 Y:992}
+ROUTE: beginning P15->P16 at {X:10043.399 Y:1056}
+ROUTE MOMENTUM: section 4 at 35.200s
+ROUTE: beginning P16->P17 at {X:10525.902 Y:1056}
+ROUTE: cleared patrol on P16, waited 0.400s, launch 11063.34 speed 720.00
+ROUTE: beginning P17->P18 at {X:11539.048 Y:976}
+ROUTE: cleared patrol on P17, waited 0.000s, launch 12124.67 speed 720.00
+ROUTE: beginning P18->P19 at {X:12600.382 Y:896}
+ROUTE: beginning P19->P20 at {X:13328.813 Y:976}
+ROUTE: cleared patrol on P19, waited 0.000s, launch 14129.46 speed 720.00
+ROUTE: beginning P20->P21 at {X:14473.823 Y:1056}
+ROUTE MOMENTUM: section 5 at 48.950s
+ROUTE: beginning P21->P22 at {X:14925.83 Y:1056}
+ROUTE: beginning P22->P23 at {X:16229.992 Y:1056}
+ROUTE: cleared patrol on P22, waited 0.083s, launch 16887.01 speed 720.00
+ROUTE: beginning P23->P24 at {X:17362.713 Y:976}
+ROUTE: beginning P24->P25 at {X:18149.717 Y:896}
+ROUTE: cleared patrol on P24, waited 0.633s, launch 18486.29 speed 509.17
+ROUTE: beginning P25->P26 at {X:18806.22 Y:976}
+ROUTE MOMENTUM: section 6 at 62.717s
+ROUTE: beginning P26->P27 at {X:19525.83 Y:1056}
+ROUTE RESULT MOMENTUM: simulated 67.400s, 27 jumps, 2 dashes, 1.467s patrol waiting. NOT a human duration measurement.
+ROUTE CAUTIOUS: section 1 at 0.017s
+ROUTE: beginning P01->P02 at {X:614.43774 Y:1056}
+ROUTE: beginning P02->P03 at {X:1310.6206 Y:1056}
+ROUTE: beginning P03->P05 at {X:2070.771 Y:1056}
+ROUTE CAUTIOUS: section 2 at 9.133s
+ROUTE: beginning P05->P06 at {X:2525.9238 Y:1056}
+ROUTE: beginning P06->P07 at {X:3330.1006 Y:976}
+ROUTE: beginning P07->P08 at {X:3881.528 Y:896}
+ROUTE: beginning P08->P09 at {X:4610.674 Y:896}
+ROUTE: cleared patrol on P08, waited 0.000s, launch 5003.20 speed 669.17
+ROUTE: beginning P09->P10 at {X:5338.442 Y:976}
+ROUTE: beginning P10->P11 at {X:5828.6123 Y:1056}
+ROUTE CAUTIOUS: section 3 at 24.417s
+ROUTE: beginning P11->P12 at {X:6126.0474 Y:1056}
+ROUTE: beginning P12->P13 at {X:7231.7236 Y:1056}
+ROUTE: beginning P13->P14 at {X:8450.25 Y:1056}
+ROUTE: cleared patrol on P13, waited 1.317s, launch 9109.46 speed 720.00
+ROUTE: beginning P14->P15 at {X:9620.92 Y:992}
+ROUTE: beginning P15->P16 at {X:10043.019 Y:1056}
+ROUTE CAUTIOUS: section 4 at 40.600s
+ROUTE: beginning P16->P17 at {X:10525.765 Y:1056}
+ROUTE: cleared patrol on P16, waited 0.050s, launch 11063.20 speed 720.00
+ROUTE: beginning P17->P18 at {X:11538.91 Y:976}
+ROUTE: cleared patrol on P17, waited 0.000s, launch 12124.53 speed 720.00
+ROUTE: beginning P18->P19 at {X:12600.244 Y:896}
+ROUTE: beginning P19->P20 at {X:13328.51 Y:976}
+ROUTE: cleared patrol on P19, waited 1.633s, launch 14129.16 speed 720.00
+ROUTE: beginning P20->P21 at {X:14473.52 Y:1056}
+ROUTE CAUTIOUS: section 5 at 57.117s
+ROUTE: beginning P21->P22 at {X:14925.77 Y:1056}
+ROUTE: beginning P22->P23 at {X:16229.932 Y:1056}
+ROUTE: cleared patrol on P22, waited 0.000s, launch 16886.95 speed 720.00
+ROUTE: beginning P23->P24 at {X:17362.652 Y:976}
+ROUTE: beginning P24->P25 at {X:18150.258 Y:896}
+ROUTE: cleared patrol on P24, waited 0.633s, launch 18486.23 speed 509.17
+ROUTE: beginning P25->P26 at {X:18806.16 Y:976}
+ROUTE CAUTIOUS: section 6 at 72.350s
+ROUTE: beginning P26->P27 at {X:19525.6 Y:1056}
+ROUTE RESULT CAUTIOUS: simulated 77.650s, 27 jumps, 2 dashes, 3.633s patrol waiting. NOT a human duration measurement.

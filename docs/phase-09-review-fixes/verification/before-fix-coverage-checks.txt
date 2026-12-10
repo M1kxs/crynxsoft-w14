@@ -1,0 +1,9 @@
+PASS: Parallax uses independent camera displacement
+FAIL: Running phase advances monotonically during braking: Run phase jumped backward or skipped: 7->6, 30Hz, direction-1, oppositeFalse
+FAIL: Midground remains visible across the complete world: Missing visible midground index12 at cameraX12325
+PASS: Visual section blending is continuous and deterministic
+PASS: Sprite frames share support anchors and contained source regions
+PASS: Animation observes actual movement without changing simulation
+PASS: Presentation reset and terminal states remain stable
+PASS: Atmosphere stays bounded across effect setting changes
+Presentation cases: 6 passed, 2 failed, 0 not executed.

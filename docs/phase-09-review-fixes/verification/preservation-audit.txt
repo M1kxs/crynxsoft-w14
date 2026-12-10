@@ -1,0 +1,4 @@
+Protected gameplay sources, original generated artwork/content and prior phase records match630939b.
+Reviewed production diff is limited to animation phase accumulation and camera-derived midground draw indices.
+Build0 warnings/errors, all178 tests pass, actual native replay exits0 after6028 inputs and19 captures.
+HEAD630939b; index empty; no commit performed.

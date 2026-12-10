@@ -1,0 +1,194 @@
+diff --git a/Animation/PlayerAnimationController.cs b/Animation/PlayerAnimationController.cs
+index 582da56..97b0a84 100644
+--- a/Animation/PlayerAnimationController.cs
++++ b/Animation/PlayerAnimationController.cs
+@@ -9,7 +9,7 @@ public sealed class PlayerAnimationController
+ {
+     private int _attempt;
+     private bool _wasGrounded = true;
+-    private float _clipTime;
++    private float _frameProgress;
+     private float _landingRemaining;
+     public PlayerPose Pose { get; private set; }
+     public int Frame { get; private set; } = 8;
+@@ -19,7 +19,7 @@ public sealed class PlayerAnimationController
+         if (_attempt != session.AttemptNumber)
+         {
+             _attempt = session.AttemptNumber;
+-            _clipTime = _landingRemaining = 0;
++            _frameProgress = _landingRemaining = 0;
+             _wasGrounded = session.Player.IsGrounded;
+             Pose = PlayerPose.Idle;
+             Frame = 8;
+@@ -37,17 +37,20 @@ public sealed class PlayerAnimationController
+         else if (_landingRemaining > 0) next = PlayerPose.Landing;
+         else next = MathF.Abs(player.Velocity.X) > 35 ? PlayerPose.Running : PlayerPose.Idle;
+ 
+-        if (next != Pose) _clipTime = 0;
++        if (next != Pose) _frameProgress = 0;
+         Pose = next;
+-        _clipTime += seconds;
++        float frameRate = Pose == PlayerPose.Running
++            ? Math.Clamp(MathF.Abs(player.Velocity.X) / 55f, 4f, 14f) : 2f;
++        int frameCount = Pose == PlayerPose.Running ? 8 : 2;
++        _frameProgress = (_frameProgress + seconds * frameRate) % frameCount;
+         Frame = Pose switch
+         {
+-            PlayerPose.Running => (int)(_clipTime * Math.Clamp(MathF.Abs(player.Velocity.X) / 55f, 4f, 14f)) % 8,
++            PlayerPose.Running => (int)_frameProgress,
+             PlayerPose.Rising => 10,
+             PlayerPose.Falling => 11,
+             PlayerPose.Dashing => 12,
+             PlayerPose.Landing => 13,
+-            _ => 8 + (int)(_clipTime * 2f) % 2
++            _ => 8 + (int)_frameProgress
+         };
+     }
+ }
+diff --git a/README.md b/README.md
+index ab4a6b6..6d7ca4b 100644
+--- a/README.md
++++ b/README.md
+@@ -175,3 +175,7 @@ Animation uses14 distinct poses compared with the proposed21-frame target. Sever
+ ```
+ 
+ Native review is an opt-in development replay through the actual Game1 update/draw paths with verified fixed simulation inputs. It captures genuine rendering and exits after the sequence. Its uncapped presentation timing is distinct from normal vsync operation. Relevant sources are the [pinned content package](https://www.nuget.org/packages/MonoGame.Content.Builder.Task/3.8.6.1) and the [bundled font source](https://github.com/google/fonts/tree/main/ofl/barlow).
++
++## Phase09 presentation review corrections
++
++The follow-up to630939b fixes running-cycle phase reversal while braking and extends independent midground coverage through the final relay viewport. Two regression groups reproduce the original defects and verify the corrections at30/60/120Hz and across the full camera range. The current suite passes178 checks, build has0 warnings/errors, and the fresh native replay completes6028 inputs with19 captures and exit0. Correction records and before/after images are in docs/phase-09-review-fixes/. The original Phase09 records above describe the committed176-case milestone. This follow-up is uncommitted for review.
+diff --git a/Rendering/SceneRenderer.cs b/Rendering/SceneRenderer.cs
+index df6a68c..b32c620 100644
+--- a/Rendering/SceneRenderer.cs
++++ b/Rendering/SceneRenderer.cs
+@@ -53,13 +53,13 @@ public sealed class SceneRenderer
+         // Isolated architectural groups move independently of the distant painted plates.
+         int groupWidth = _assets.Layers.Width / 3;
+         int groupHeight = _assets.Layers.Height / 2;
+-        for (int i = 0; i < 12; i++)
++        var midground = VisualComposition.MidgroundIndices(session.Camera.Position.X, session.Camera.ViewportWidth);
++        for (int i = midground.Start; i < midground.End; i++)
+         {
+-            Vector2 point = VisualComposition.LayerPosition(new Vector2(i * 620, 160), session.Camera.Position,
+-                new Vector2(0.5f, 0.15f));
+-            if (point.X < -500 || point.X > 1400) continue;
++            Vector2 point = VisualComposition.LayerPosition(new Vector2(i * VisualComposition.MidgroundSpacing, 160),
++                session.Camera.Position, VisualComposition.MidgroundFactor);
+             var source = new Rectangle(i % 3 * groupWidth, i % 2 * groupHeight, groupWidth, groupHeight);
+-            batch.Draw(_assets.Layers, new Rectangle((int)point.X, (int)point.Y + 260, 440, 340), source,
++            batch.Draw(_assets.Layers, new Rectangle((int)point.X, (int)point.Y + 260, VisualComposition.MidgroundWidth, 340), source,
+                 new Color(90, 114, 139) * 0.45f);
+         }
+         if (!ReducedEffects)
+diff --git a/Rendering/VisualComposition.cs b/Rendering/VisualComposition.cs
+index 9162015..b3f2270 100644
+--- a/Rendering/VisualComposition.cs
++++ b/Rendering/VisualComposition.cs
+@@ -11,6 +11,18 @@ public static class VisualComposition
+ 
+     public static Vector2 LayerPosition(Vector2 anchor, Vector2 camera, Vector2 factor) => anchor - camera * factor;
+ 
++    public const int MidgroundSpacing = 620;
++    public const int MidgroundWidth = 440;
++    public static readonly Vector2 MidgroundFactor = new(0.5f, 0.15f);
++
++    public static (int Start, int End) MidgroundIndices(float cameraX, int viewportWidth)
++    {
++        float offset = cameraX * MidgroundFactor.X;
++        int start = Math.Max(0, (int)MathF.Floor((offset - MidgroundWidth) / MidgroundSpacing) + 1);
++        int end = (int)MathF.Ceiling((offset + viewportWidth) / MidgroundSpacing);
++        return (start, end);
++    }
++
+     public static float SectionWeight(float cameraCentreX, int start, int end, int section, int sectionCount)
+     {
+         const float blend = 256f;
+diff --git a/checks/PresentationChecks.cs b/checks/PresentationChecks.cs
+index 7141bf5..e8f9ed0 100644
+--- a/checks/PresentationChecks.cs
++++ b/checks/PresentationChecks.cs
+@@ -2,6 +2,7 @@ using Crynxsoft.Animation;
+ using Crynxsoft.Core;
+ using Crynxsoft.Effects;
+ using Crynxsoft.Rendering;
++using Crynxsoft.World;
+ using Microsoft.Xna.Framework;
+ using Microsoft.Xna.Framework.Input;
+ 
+@@ -17,6 +18,8 @@ internal static class PresentationChecks
+         var cases = new (string Name, Action Run)[]
+         {
+             ("Parallax uses independent camera displacement", Parallax),
++            ("Running phase advances monotonically during braking", RunningPhaseWhileBraking),
++            ("Midground remains visible across the complete world", MidgroundCoverage),
+             ("Visual section blending is continuous and deterministic", Sections),
+             ("Sprite frames share support anchors and contained source regions", Anchors),
+             ("Animation observes actual movement without changing simulation", Animation),
+@@ -43,6 +46,67 @@ internal static class PresentationChecks
+         Require(VisualComposition.LayerPosition(anchor, Vector2.Zero, Vector2.One) == anchor, "Reset origin");
+     }
+ 
++    private static void RunningPhaseWhileBraking()
++    {
++        foreach (int rate in new[] { 30, 60, 120 })
++        foreach (int direction in new[] { -1, 1 })
++        foreach (bool reverseInput in new[] { false, true })
++        {
++            var definition = new LevelDefinition("ANIMATION CHECK", 7680, 1440,
++                new Vector2(3000, 1056), new Vector2(7424, 960),
++                new[] { new PlatformDefinition("FLOOR", new Rectangle(0, 1120, 7680, 80)) },
++                Array.Empty<DroneDefinition>());
++            var session = new GameSession(new Level(definition));
++            var animation = new PlayerAnimationController();
++            animation.Update(0, session);
++            var moving = new KeyboardState(direction > 0 ? Keys.D : Keys.A);
++            for (int i = 0; i < rate * 0.6f; i++)
++            {
++                session.Update(1f / rate, moving);
++                animation.Update(1f / rate, session);
++            }
++            int samples = 0;
++            var braking = reverseInput ? new KeyboardState(direction > 0 ? Keys.A : Keys.D) : new KeyboardState();
++            for (int i = 0; i < rate * 0.3f; i++)
++            {
++                int previous = animation.Frame;
++                PlayerPose previousPose = animation.Pose;
++                session.Update(1f / rate, braking);
++                animation.Update(1f / rate, session);
++                if (previousPose != PlayerPose.Running || animation.Pose != PlayerPose.Running) continue;
++                int advance = (animation.Frame - previous + 8) % 8;
++                Require(advance <= 1,
++                    $"Run phase jumped backward or skipped: {previous}->{animation.Frame}, {rate}Hz, direction{direction}, opposite{reverseInput}");
++                samples++;
++            }
++            Require(samples >= 3, "Fixture must observe multiple running updates while speed changes");
++        }
++    }
++
++    private static void MidgroundCoverage()
++    {
++        const int viewWidth = 1280;
++        int maximumCamera = BlackoutDistrict.Definition.Width - viewWidth;
++        for (int cameraX = 0; cameraX <= maximumCamera; cameraX += 5)
++        {
++            var range = VisualComposition.MidgroundIndices(cameraX, viewWidth);
++            int visible = 0;
++            for (int index = 0; index < 40; index++)
++            {
++                float x = index * 620 - cameraX * 0.5f;
++                bool intersects = x < viewWidth && x + 440 > 0;
++                if (!intersects) continue;
++                Require(index >= range.Start && index < range.End,
++                    $"Missing visible midground index{index} at cameraX{cameraX}");
++                visible++;
++            }
++            Require(visible >= 2, "Fixture must include multiple visible architecture groups");
++        }
++        var final = VisualComposition.MidgroundIndices(maximumCamera, viewWidth);
++        Require(final.Start <= 16 && final.End > 17, "Relay end requires authored groups16 and17");
++        Require(final.End - final.Start <= 4, "Only a bounded visible range is submitted");
++    }
++
+     private static void Sections()
+     {
+         for (int x = 2144; x <= 2656; x++)

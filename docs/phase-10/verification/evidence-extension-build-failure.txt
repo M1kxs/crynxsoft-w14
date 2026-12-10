@@ -1,0 +1,16 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Tool 'dotnet-mgcb' (version '3.8.6.1') was restored. Available commands: mgcb
+  
+  Restore was successful.
+C:\Users\migue\RiderProjects\Crynxsoft_Solution\docs\phase-10\GameplayDemoRunner.cs(15,9): error CS0103: The name 'BlackoutRouteChecks' does not exist in the current context [C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft.csproj]
+C:\Users\migue\RiderProjects\Crynxsoft_Solution\docs\phase-10\GameplayDemoRunner.cs(26,9): error CS0103: The name 'BlackoutRouteChecks' does not exist in the current context [C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft.csproj]
+
+Build FAILED.
+
+C:\Users\migue\RiderProjects\Crynxsoft_Solution\docs\phase-10\GameplayDemoRunner.cs(15,9): error CS0103: The name 'BlackoutRouteChecks' does not exist in the current context [C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft.csproj]
+C:\Users\migue\RiderProjects\Crynxsoft_Solution\docs\phase-10\GameplayDemoRunner.cs(26,9): error CS0103: The name 'BlackoutRouteChecks' does not exist in the current context [C:\Users\migue\RiderProjects\Crynxsoft_Solution\Crynxsoft.csproj]
+    0 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:02.16

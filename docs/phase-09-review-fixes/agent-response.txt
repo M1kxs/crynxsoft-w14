@@ -1,0 +1,3 @@
+Both Phase09 review findings are fixed. Running-cycle phase accumulates forward during braking, and midground coverage follows the viewport through the relay area.
+Build0 warnings/errors. All178 checks pass. Native replay6028 inputs,19 captures,exit0. Human artistic acceptance and physical-keyboard testing remain pending.
+The follow-up is uncommitted at HEAD630939b. Original Phase09 source art and assessment records are preserved.

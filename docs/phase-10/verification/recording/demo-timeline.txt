@@ -1,0 +1,6 @@
+5.000s: Playing, None, attempt 2
+9.967s: Defeat, FallenOutOfWorld, attempt 2
+17.433s: Playing, None, attempt 3
+33.300s: Defeat, DroneContact, attempt 3
+42.067s: Playing, None, attempt 4
+119.733s: Victory, None, attempt 4

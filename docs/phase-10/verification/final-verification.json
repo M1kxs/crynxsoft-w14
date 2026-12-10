@@ -1,0 +1,86 @@
+{
+  "runtime_commit": "8ffd795",
+  "phase10_commit": null,
+  "build_warnings": 0,
+  "build_errors": 0,
+  "passed_checks": 178,
+  "unchanged_game_content_files_compared": 45,
+  "comparison_note": "Git archive uses LF; text CRLF/LF normalized, binary assets compared byte-for-byte",
+  "original_images": 21,
+  "selected_production_images": 12,
+  "assets_with_three_versions": [
+    "speedster",
+    "platforms",
+    "rooftops"
+  ],
+  "video_seconds": 130.0,
+  "video_sha256": "e816a9c5477614a06647a054de7cded339f2540f3c17a15cc6d92cc01a31a562",
+  "video_kind": "continuous native screen capture, scripted fixed-timestep gameplay",
+  "release_archive_sha256": "429c6926a08c37e511f7692ac6fec145ab926fcef33f3452adbeb5ec8c3ea94b",
+  "release_extraction_hashes": "all matched",
+  "extracted_release_startup": "passed from unrelated cwd without SDK environment; actual captured PNG verified",
+  "video_decode_exit": 0,
+  "pdf_layout": [
+    {
+      "file": "AI_chat_log.pdf",
+      "pages": 456,
+      "out_of_page_glyphs": [],
+      "minimum_characters_per_page": 121,
+      "rendered_sample_pages": [
+        1,
+        2,
+        3,
+        228,
+        455,
+        456
+      ],
+      "outline_entries": 50
+    },
+    {
+      "file": "Image_log.pdf",
+      "pages": 57,
+      "out_of_page_glyphs": [],
+      "minimum_characters_per_page": 176,
+      "rendered_sample_pages": [
+        1,
+        2,
+        3,
+        28,
+        56,
+        57
+      ],
+      "outline_entries": 62
+    },
+    {
+      "file": "Vibe_coding_log.pdf",
+      "pages": 530,
+      "out_of_page_glyphs": [],
+      "minimum_characters_per_page": 54,
+      "rendered_sample_pages": [
+        1,
+        2,
+        3,
+        265,
+        529,
+        530
+      ],
+      "outline_entries": 80
+    },
+    {
+      "file": "Presentation\\Presentation_guide.pdf",
+      "pages": 4,
+      "out_of_page_glyphs": [],
+      "minimum_characters_per_page": 340,
+      "rendered_sample_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "outline_entries": 7
+    }
+  ],
+  "publication": "not performed; no remote configured",
+  "human_new_player_timing": "not executed",
+  "normal_vsync_gpu_benchmark": "not executed"
+}

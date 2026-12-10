@@ -1,0 +1,2 @@
+# Preserve PDF offsets and embedded original-source attachments.
+*.pdf binary

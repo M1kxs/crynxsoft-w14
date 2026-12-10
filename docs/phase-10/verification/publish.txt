@@ -1,0 +1,21 @@
+  Determining projects to restore...
+  Restored C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\phase10\isolated-source\Crynxsoft.csproj (in 2.34 sec).
+  Tool 'dotnet-mgcb' (version '3.8.6.1') was restored. Available commands: mgcb
+  
+  Restore was successful.
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/drone.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/effects.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/layers.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/platforms.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/player.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/relay.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/section1.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/section2.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/section3.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/section4.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/section5.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Textures/section6.png
+  I: C:/Users/migue/Documents/Codex/2026-12-03/files-pasted-by-the-user-crynxsoft/work/phase10/isolated-source/Content/Fonts/Interface.spritefont
+  I: 	Building Font C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\phase10\isolated-source\Content\Fonts\Barlow-Regular.ttf
+  Crynxsoft -> C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\phase10\isolated-source\bin\Release\net11.0\win-x64\Crynxsoft.dll
+  Crynxsoft -> C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\phase10\release\Crynxsoft_Windows_x64\

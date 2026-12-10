@@ -1,0 +1,241 @@
+PAGE 1
+Final delivery W14 · Individual 
+In W14 you deliver a playable vertical slice of your game and two prompt logs, and you present your 
+work in the last class. This replaces the partial submissions (W8 to W10) and the W12 critical position. 
+# What you deliver What it contains 
+1 Vertical slice A small part of your game that runs from start to end, 
+with a 1 to 2-minute video as backup 
+2 Image prompt log Every image prompt you sent, in order, with the images 
+3 Vibe coding prompt log Every prompt you sent to the coding agent, in order, each 
+with its commit 
+4 Final presentation 5 minutes in the last class 
+ 
+You will be assessed on how you work with AI, not how good your game is. A small slice that runs, with 
+honest prompts, scores higher than a large one you cannot explain. 
+Suggested plan 
+When Goal 
+First week Your player and your agent-built system, with the test that fails (class game: 
+Pip, platforms and the guard). Make and log your first 3 images. 
+Second week Goal, win or lose state and restart (an optional prompt is in part 1). Make 2 
+more images. Lay out and tune your level. 
+Last half week README, clean-clone check, video and presentation. 
+Write each log row as you go. It costs minutes. Writing the logs at the end costs hours and points. 
+1. The vertical slice 
+A vertical slice is a small part of the game that is finished from start to end, with real controls, real rules 
+and your own AI-made art. Pick one scope: 
+• One level, played from start to goal, with a win and a lose state. A new player needs 2 to 3 
+minutes to finish it. 
+• A 2-minute game loop, such as survive, collect or defend, that repeats and ends with a result 
+screen. 
+Where to start 
+You choose your starting point: 
+• The class game. Use the class prompts for Pip, platforms and the guard. They count as your first 
+logged prompts. 
+
+PAGE 2
+• Class mechanics, your theme. Keep the class prompts and use your own characters, setting and 
+art style from your game briefing. 
+• Your own game. Build a small slice of your game briefing and write your own prompts in the 
+class format. You start without ready prompts, and a genre the class did not cover may be 
+harder for the free model, so cut your slice small. 
+All three are assessed the same way. A small slice of your own game scores the same as the class game. 
+Minimum requirements 
+☐ Runs. It starts from a clean clone using the steps in your README.md, or from a packaged build. The 
+lecturer does not fix anything. 
+☐ Video. A continuous capture of at least 1 to 2 minutes of play, a death and a retry included, in case 
+the build fails. Deliver both if you can. 
+☐ Playable start to finish. Player controls, one goal, a win or lose state and a way to restart. Someone 
+who has never seen your game can play it without your help. 
+☐ Five images. At least 5 different images made with AI image tools and used in the game, for example 
+the player, an NPC, a platform or tile, a background and a UI element. They share one visual style. 
+☐ One system built with the coding agent. An NPC behaviour, an agentic system or a piece of gameplay 
+code. In your README, name its agent type (reflex, model-based, goal-based, utility or learning) and 
+say why in one line. 
+☐ A test that can fail. The system has at least one automated test, and you show it fails when you break 
+one number on purpose. 
+☐ AGENTS.md in the repo root: your game, your files and your rules for the agent. It can start from your 
+game briefing. 
+☐ README.md with the run steps, the starting point you chose (with a link to your game briefing if you 
+used it) and a list of your placeholders. 
+Placeholders and sound 
+Menus, animation, extra levels and final-quality art may be rough or missing. Sound is optional and not 
+assessed: if you add it, log it like an image. List every placeholder in your README. A placeholder you 
+declared is fine. One you hid costs points. 
+
+PAGE 3
+Optional help: a prompt for goal, win, lose and restart 
+The class prompts give you a player, platforms and a guard. This prompt adds the rest of the slice, and 
+you can adapt it to your own game. You do not have to use it: write your own if you prefer. If you use it, 
+send it in Plan mode, replace the file name with your own, and log it like any other prompt. 
+Goal: add a goal flag, a win state, a lose state and a restart key. 
+Context: edit the file that holds the game state (name it here). 
+  Add GoalFlag.cs for the flag. 
+Constraints: all numbers in Tuning, including the flag position and 
+  the height where falling counts as a loss. Do not change how Pip 
+  or the guard move. No new packages. 
+Done: touching the flag shows a win message. Touching the guard or 
+  falling below that height shows a lose message. Pressing R puts 
+  Pip back at the start. A test checks that restart resets his 
+  position. Run the build and the tests. 
+Not now: no menus, no score, no save, no sound. 
+Before you say go, check that the plan names only the files you expect, and that the test would fail if 
+restart did nothing.  
+2. The two prompt logs 
+Keep both logs while you work, not at the end. Write the row before you send the next prompt. One 
+row per prompt, in order, failures included. 
+• Copy the full prompt text. Paraphrasing or summarizing a prompt counts as a missing entry. 
+• Name the tool and the model. For code, also the mode (Plan or Act). 
+• Keep the output you rejected. A file name or a screenshot is enough. 
+• Give the reason for each decision in one or two lines. 
+Image log (Image_log.pdf) 
+Minimum: 3 assets, each with at least 2 iterations. Every image in the game must appear in the log with 
+the prompt that made it. An image you drew or found yourself is labelled as such. Keep all AI images, 
+rejected ones too, in Assets_generated/. 
+# Asset and 
+tool 
+Prompt (copied) Result Decision and why Used in 
+1 Player sprite. 
+Tool and 
+model name 
+Pixel art, side view of a 
+small hooded lantern 
+keeper facing right, 
+teal and warm yellow 
+palette, transparent 
+background, no text 
+player_v1.p
+ng 
+Rejected: 
+background is white 
+and the lantern is 
+held in the wrong 
+hand 
+none 
+2 Player sprite. 
+Same tool 
+Same prompt, plus: 
+PNG with transparent 
+background, lantern in 
+the left hand, feet at 
+player_v2.p
+ng 
+Kept after I cropped 
+the padding. The 
+feet now touch the 
+platform 
+player.png in 
+the game 
+
+PAGE 4
+the bottom edge of 
+the image 
+The two rows above are examples. Replace them with your own. 
+Vibe coding log (Vibe_coding_log.pdf) 
+Minimum: 5 prompts, each with its own commit, including at least one where you corrected or rejected 
+the output. Your git history must show the prompts in the order you used them. 
+# Mode and 
+model 
+Prompt (copied, shortened 
+here) 
+Commit and files Check and your correction 
+1 Plan, then 
+Act. Model 
+name 
+Goal: add a guard that patrols 
+the ground. Context: add 
+Guard.cs. Constraints: 
+numbers only in Tuning.cs, 
+multiply by dt. Done: build is 
+clean, add GuardTests.cs. 
+Not now: no chase, no damage 
+guard patrols: 
+Guard.cs, 
+Tuning.cs, 
+GuardTests.cs 
+Test was green. I set 
+PatrolSpeed to 0 and it 
+stayed green, so the test 
+could not fail. See row 2 
+2 Plan, then 
+Act. Same 
+model 
+Goal: make GuardTests really 
+test the patrol. Assert the 
+guard turns at both ends and 
+never leaves the strip. Done: 
+the test fails when 
+PatrolSpeed is 0 
+fix patrol test: 
+GuardTests.cs 
+Went red with PatrolSpeed 
+0, green after I restored it. 
+Kept 
+The two rows above are examples. Replace them with your own. 
+Optional: one big prompt against prompt by prompt 
+Write or generate one big prompt that includes your game briefing and ask a coding agent for a 
+complete game, in any tool or model. Compare it with the game you built prompt by prompt. For each 
+version, record the time it took, the number of rounds, whether it runs, whether it has a test that can 
+fail, how close it is to your briefing and how much of the code you can explain. Keep the big-prompt 
+game on a separate branch or folder, so your main history still shows your prompts in order, and add 
+the big prompt to your vibe coding log as one row marked comparison. Spend no more than an hour. 
+You do not need a paid tool. Present the result in one minute, in the part about where the AI was wrong. 
+It is not a separate deliverable and does not replace your 5 logged prompts. 
+Two rules apply to the logs. A log with no matching commits, or one clearly written after the fact, earns 
+at most half of its criterion. A build that fails with no video scores 0 for the slice. 
+3. The final presentation 
+Last class, 5 minutes per student. Show your process, not a sales pitch. Cover these five points, about a 
+minute each: 
+
+PAGE 5
+1. Your game. Play about a minute of the slice, live or from the video. 
+2. One image story. Base prompt, iterations, what you kept and why. 
+3. One code story. Prompt, plan, result, test and your correction. 
+4. Where the AI was wrong. At least one case: what it got wrong, how you detected it, what you 
+did. 
+5. How the AI changed your way of working, compared with developing a game from scratch. 
+Any tool is allowed if it is in your log. You must be able to explain every system in your build: after your 
+presentation, I may ask you to open a file and explain it. 
+Be specific. Weak: "The AI sometimes made mistakes." Specific: "The agent wrote a jump test that only 
+checked its own arithmetic. It stayed green when I set JumpSpeed to 100, so I asked for a test that 
+drives the real Player for 90 frames." 
+If the AI invented a function, a source, a setting or a game that does not exist, say so. Detecting that is a 
+skill. Hiding it costs you points. 
+Assessment 
+Criterion Weight Good looks like 
+Playable slice 35 Runs from a clean clone or the packaged build with no help. 
+Played start to finish, with a win or lose state and a restart. The 
+video matches the build. One system built with the agent, its 
+agent type named, and a test that fails when you break one 
+number. 
+Image prompt log 20 At least 5 AI-made images in the game, in one style. The log 
+shows at least 3 assets with 2 or more iterations each, and the 
+reason for every decision. 
+Vibe coding log 25 At least 5 prompts, each with its commit. Prompts are specific: 
+goal, files, numbers, a done check and what not to do. At least 
+one correction or rejection is shown with its reason. 
+Final presentation 20 Specific cases, not general claims. You can explain your own 
+build. Shows where the AI was wrong and how you detected it. 
+Admits failures and anything you did not verify. The advice is 
+usable. 
+ 
+A simple system, well recorded and honestly judged, is worth more than a complex one with outputs 
+copied without checking. 
+Submission checklist 
+Submit one shared folder with read access for the lecturer. 
+
+PAGE 6
+☐ Video.mp4, at least 2 minutes of continuous play 
+☐ A packaged build for your platform, or exact run steps in the README 
+☐ Repository link with read access: AGENTS.md, README.md, tests and one commit per coding prompt 
+☐ Image_log.pdf and Vibe_coding_log.pdf 
+☐ Assets_generated/ with every image the AI made for the game, rejected ones included 
+☐ AI_chat_log.pdf, the chat that resulted in the images and the game you produced. 
+surname_name_W14/ 
+  Video.mp4             2 minutes or more, continuous play 
+  Build/                zipped build, run steps in README 
+  Repository.txt        link to the repo, read access for the lecturer 
+  Image_log.pdf         every image prompt, in order 
+  Vibe_coding_log.pdf   every coding prompt, in order, with commits 
+  AI_chat_log.pdf.      the chat log, from vs code with cline, or another coding 
+agent. The same for the images. 
+  Assets_generated/     all AI images, kept and rejected 

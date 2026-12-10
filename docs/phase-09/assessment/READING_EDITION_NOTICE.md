@@ -1,0 +1,1 @@
+These are current project-wide compact reading editions, rebuilt at the user's explicit request on 10 December 2026. Historical original PDFs remain in Git and the previous phase archive. Full source text files are unchanged. See docs/phase-10/pdf-redesign/PDF_reading_editions.md for source access.

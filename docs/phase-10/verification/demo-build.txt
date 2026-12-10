@@ -1,0 +1,10 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Crynxsoft -> C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\phase10\isolated-source\bin\Release\net11.0\Crynxsoft.dll
+  Crynxsoft.Checks -> C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\phase10\isolated-source\checks\bin\Release\net11.0\Crynxsoft.Checks.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.36

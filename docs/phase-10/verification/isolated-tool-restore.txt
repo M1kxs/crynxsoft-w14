@@ -1,0 +1,3 @@
+Tool 'dotnet-mgcb' (version '3.8.6.1') was restored. Available commands: mgcb
+
+Restore was successful.
