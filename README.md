@@ -4,19 +4,35 @@ An original 2D speedster action platformer built with C# and MonoGame DesktopGL.
 
 An energy-grid failure threatens a futuristic metropolis. Cross the damaged industrial district, avoid Sentinel-01 patrols, and reach the emergency energy relay to stabilize the city's power network. The eventual suit is white with silver details and cyan accents. Current presentation uses cinematic painterly artwork, animated character poses, layered industrial scenery and a bundled interface font.
 
+## Phase 10 delivery candidate - current status
+
+Runtime/gameplay source is committed as **8ffd795 (Phase 09.1)**. The user confirmed Phase 09 complete. Phase 10 records and the checks-only recording helper are pending review and commit. Historical milestone sections below retain their original scope; their older uncommitted/acceptance statements are superseded by this current status.
+
+- Release build: self-contained **Windows x64**, with compiled Content, native dependencies, bundled font and notices. Extract the entire ZIP and run `Crynxsoft.exe`; a development SDK is not needed to play.
+- Baseline and isolated Release checks: **178 passed**, build **0 warnings/errors**. The checks project is separate from the solution and must be run explicitly.
+- W14 delivery: `Vicente_Miguel_W14`, containing the Windows ZIP, **130-second continuous Video.mp4**, three project-wide prompt/chat PDFs, all generated originals and a five-minute presentation guide. Delivery outputs live in the Codex task's outputs folder; source records are in [docs/phase-10](docs/phase-10/implementation-report.md).
+- Video is actual normal-speed Game1 rendering with scripted input. It shows falling defeat, retry, Sentinel defeat, retry and victory. It does not certify human playtesting or a first-time player's completion duration.
+- No remote is configured. Repository publication, lecturer read access, final commit review and human acceptance remain pending. No remote, push or phase commit was made by the agent.
+
+Starting point: **original game**, developed from the [supplied Phase 01 specification](docs/phase-01/original-prompt.txt) and subsequent logged phase prompts; final level design is in [Documentation/Phase08_Level_Design.md](Documentation/Phase08_Level_Design.md). A separate original game-briefing document/link has not been supplied; the initial specification is linked without inventing one.
+
+Declared omissions and presentation limits: no title menu, save system, remappable controls or audio; fourteen distinct prepared player poses, similar run phases, static drone body with sensor lighting, repeating structures, some combined painted scenery layers and rectangular collision/activation bounds. Sound is optional and intentionally omitted. A normal-vsync/GPU FPS benchmark, cross-machine testing and measured human new-player pacing remain unverified.
+
+Recording-only diagnostic (not a gameplay mode or agent): `dotnet run --project checks -c Release -- --record-demo <capture-records-directory>`. This runs an opt-in fixed-timestep demonstration through the unchanged Game1. Capture the native game window separately; it generates no artificial victory or player teleport. `--capture-native` retains the faster historical screenshot replay.
+
 ## Development environment and commands
 
 Existing flat solution: `Crynxsoft_Solution.slnx`; game: `Crynxsoft.csproj`; target `net11.0`; existing package `MonoGame.Framework.DesktopGL 3.8.6.1`. Validation uses SDK **11.0.100** on Windows. Phase09 adds matching pinned MonoGame.Content.Builder.Task and project-local dotnet-mgcb3.8.6.1. Barlow is bundled with its SIL Open Font License. Content.mgcb compiles project-relative textures and font assets.
 
 ```powershell
-$crynxsoftDotnet = 'C:\Users\migue\Documents\Codex\2026-12-03\files-pasted-by-the-user-crynxsoft\work\dotnet-sdk\dotnet.exe'
-Set-Location 'C:\Users\migue\RiderProjects\Crynxsoft_Solution'
-& $crynxsoftDotnet restore .\Crynxsoft_Solution.slnx
-& $crynxsoftDotnet build .\Crynxsoft_Solution.slnx --no-restore
-& $crynxsoftDotnet run --project .\Crynxsoft.csproj --no-build
-& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj
-& $crynxsoftDotnet run --project .\checks\Crynxsoft.Checks.csproj -- --blackout-only
+# Install .NET SDK 11.0.100 and open a terminal in this repository.
+dotnet tool restore
+dotnet restore .\Crynxsoft_Solution.slnx
+dotnet build .\Crynxsoft_Solution.slnx -c Release --no-restore
+dotnet run --project .\checks\Crynxsoft.Checks.csproj -c Release
+dotnet run --project .\Crynxsoft.csproj -c Release --no-build
 ```
+
 
 With .NET 11 installed globally, use `dotnet` instead of the local executable. In Rider, open the existing solution and select that executable under Settings > Build, Execution, Deployment > Toolset and Build. The separate framework-free checks executable is not in the solution; run it explicitly rather than treating a solution build or `dotnet test` as gameplay-test execution.
 

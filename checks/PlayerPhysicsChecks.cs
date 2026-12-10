@@ -4,6 +4,7 @@ using Crynxsoft.World;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 
+if (args.Length == 2 && args[0] == "--record-demo") { GameplayDemoRunner.Run(args[1]); return; }
 if (args.Length == 2 && args[0] == "--capture-native") { NativeReviewRunner.Run(args[1]); return; }
 if (args.Length == 2 && args[0] == "--capture-alignment") { NativeReviewRunner.Run(args[1], true); return; }
 if (args.Contains("--presentation-only")) { Environment.ExitCode = PresentationChecks.Run(); return; }
