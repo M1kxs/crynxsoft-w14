@@ -12,7 +12,7 @@ The accepted Blackout District gameplay and artwork are preserved. Phase 10 star
 - PDF page counts: image **24**, coding **15**, chat **23**, presentation guide **3**. Full image prompts are printed; complete long coding prompts are attached verbatim and supplied separately.
 - The package includes an offline Git bundle and source files for inspection. No online repository URL is configured. Canvas upload and the in-class presentation remain user actions.
 - Source checks passed **178 cases** with **0 warnings/errors** before final packaging. The exact final commit, clean-clone/publish results and artifact hashes are recorded in the external `FINAL_DELIVERY.json`, generated after the final revision is made.
-- A fresh build attempt from the clean final clone could not run on the packaging host because it lacks the .NET 11 SDK required by this project. The earlier passing build/check records and this limitation are both documented in [the final verification record](Documentation/Phase10_Final_Verification.md).
+- The clean final clone built with .NET SDK **11.0.100-rc.3.26522.148**: **0 warnings/errors**, all **178 checks passed**. This SDK is a preview release; the verification record identifies that limitation. No gameplay code changed in the documentation commits.
 - The video is continuous native Game1 capture with scripted input. It shows both defeats, retries and victory; it is not evidence of human playtime. Optional sound is omitted.
 
 Historical milestone sections below keep their original wording. Current final delivery status supersedes their older pending/commit statements. See [the final verification record](Documentation/Phase10_Final_Verification.md).
@@ -25,7 +25,7 @@ Recording-only diagnostic (not a gameplay mode or agent): `dotnet run --project 
 
 ## Development environment and commands
 
-Existing flat solution: `Crynxsoft_Solution.slnx`; game: `Crynxsoft.csproj`; target `net11.0`; existing package `MonoGame.Framework.DesktopGL 3.8.6.1`. Validation uses SDK **11.0.100** on Windows. Phase09 adds matching pinned MonoGame.Content.Builder.Task and project-local dotnet-mgcb3.8.6.1. Barlow is bundled with its SIL Open Font License. Content.mgcb compiles project-relative textures and font assets.
+Existing flat solution: `Crynxsoft_Solution.slnx`; game: `Crynxsoft.csproj`; target `net11.0`; existing package `MonoGame.Framework.DesktopGL 3.8.6.1`. The clean-clone verification used preview SDK **11.0.100-rc.3.26522.148** on Windows and passed. Run the final production verification with the stable .NET 11 SDK when available. Phase09 adds matching pinned MonoGame.Content.Builder.Task and project-local dotnet-mgcb3.8.6.1. Barlow is bundled with its SIL Open Font License. Content.mgcb compiles project-relative textures and font assets.
 
 ```powershell
 # Install .NET SDK 11.0.100 and open a terminal in this repository.
