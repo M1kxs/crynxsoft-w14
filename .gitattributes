@@ -1,2 +1,5 @@
 # Preserve PDF offsets and embedded original-source attachments.
 *.pdf binary
+
+# Original attached prompts are byte-preserved evidence.
+**/original-prompt.txt -text

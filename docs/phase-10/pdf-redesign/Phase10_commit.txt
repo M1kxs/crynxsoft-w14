@@ -1,0 +1,4 @@
+Initial Phase 10 commit: 0afee0af4a43198ca9aa42b63b77874dae23a870
+Recording helper source-completeness commit: 148dc253e6900758eac70c58df45c98b833159be
+The verified recording helper is now tracked. The compact PDF revision is committed as cf51734. The exact final Canvas delivery revision is recorded externally in FINAL_DELIVERY.json and the offline Git bundle; a commit cannot contain its own final hash.
+No production gameplay source changed.

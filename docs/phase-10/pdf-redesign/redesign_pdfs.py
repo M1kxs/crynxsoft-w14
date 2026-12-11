@@ -1,7 +1,7 @@
 from pathlib import Path
 from html import escape
 from datetime import datetime, timezone
-import csv, hashlib, io, json, re
+import csv, hashlib, io, json, re, os
 from PIL import Image as PILImage, ImageOps
 from reportlab.pdfgen import canvas
 from reportlab.lib import colors
@@ -29,7 +29,8 @@ pdfmetrics.registerFontFamily('UI',normal='UI',bold='UI-Bold',italic='UI-Italic'
 NAVY='#102338'; INK='#203448'; MUTED='#587086'; CYAN='#087F96'; PALE='#EDF4F6'
 CHECKS=[]
 PHASE10_COMMIT='0afee0af4a43198ca9aa42b63b77874dae23a870'
-(DEST/'Phase10_commit.txt').write_text('Current Phase 10 commit: '+PHASE10_COMMIT+'\nCommitted files: README.md; checks/PlayerPhysicsChecks.cs.\nThe referenced checks/GameplayDemoRunner.cs and phase evidence remain untracked in the inspected working tree. Include them in a reviewed commit before publishing.\nRuntime build source remains 8ffd795; no production gameplay source changed.\n',encoding='utf-8')
+FINAL_SOURCE=os.environ.get('CRYNXSOFT_FINAL_SOURCE_COMMIT','148dc253e6900758eac70c58df45c98b833159be')
+(DEST/'Phase10_commit.txt').write_text('Initial Phase 10 commit: '+PHASE10_COMMIT+'\nRecording helper source-completeness commit: '+FINAL_SOURCE+'\nThe verified recording helper is now tracked. The compact PDF revision is committed as cf51734. The exact final Canvas delivery revision is recorded externally in FINAL_DELIVERY.json and the offline Git bundle; a commit cannot contain its own final hash.\nNo production gameplay source changed.\n',encoding='utf-8')
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def clean(s):return str(s).replace('\ufffd',':').replace('\u2011','-')
 def p(txt,size=10.6,leading=None,font='UI',color=INK,space=0,markup=False):
@@ -200,7 +201,7 @@ y=draw(c,'09.1  Presentation review corrections',40,y,350,12,16,'UI-Bold',NAVY,g
 draw(c,'8ffd795  /  178 checks',401,y+16,154,9.5,13,color=MUTED,gap=0)
 y-=20
 y=draw(c,'10  Final delivery',40,y,350,12,16,'UI-Bold',NAVY,gap=0)
-draw(c,'0afee0a / records pending',401,y+16,154,9.5,13,color=MUTED,gap=0)
+draw(c,FINAL_SOURCE[:7]+' / complete helper',401,y+16,154,9.5,13,color=MUTED,gap=0)
 y-=33
 y=draw(c,'Tool and model disclosure',40,y,515,15,20,'UI-Bold',NAVY)
 y=draw(c,'Tool: Codex desktop. Written plans and user-approved implementation are recorded. Exact historical UI Plan/Act settings were not consistently preserved. Phase 09 records disclose GPT-6.2-astra for an initial audit and GPT-6.1-sol for continuation/concept planning. Current retrieved chat metadata reports gpt-6.1-sol; it is not evidence of every earlier turn configuration.',40,y,515,10.6,15)
@@ -230,12 +231,12 @@ y=draw(c,'Independent midground drawing covered a fixed early range. Coverage no
 y=draw(c,'Result: clean build, 178 passing checks and a fresh 6,028-input native replay with 19 captures. The fixes preserve gameplay and the original generated artwork.',40,y,515,11,16,gap=18)
 image(c,WORK/'verification/native-final/section-6.png',40,82,515,min(240,y-100),cover=True)
 book.end()
-c=book.c;y=book.page('10  Preparing a real delivery','COMMIT 0afee0a / RECORDS PENDING')
+c=book.c;y=book.page('10  Preparing a real delivery','SOURCE '+FINAL_SOURCE[:7]+' / CANVAS PACKAGE')
 y=draw(c,'Scope: package the existing game, verify it and prepare honest assessment evidence.',40,y,515,14,20,'UI-Bold',NAVY,gap=20)
 for head,body in [('Windows release','A self-contained win-x64 Release publish was built from isolated committed source. The ZIP was extracted and its actual executable rendered correctly outside Rider, from an unrelated working directory without the SDK environment.'),('Continuous recording','Video.mp4 is 130 seconds of real Game1 screen capture. Scripted inputs cause falling defeat, retry, Sentinel defeat, retry and victory. No teleport, artificial outcome, gameplay cuts or video retiming was used. This is not a human playtest.'),('A correction during delivery','A documentation copy of the recording helper retained a .cs suffix and was accidentally compiled by the game project. The final build caught CS0103. Renaming that evidence copy to .cs.txt corrected the packaging mistake. The genuine failure log is retained.'),('Current verification','Final build: zero warnings and errors. All 178 checks pass. Production gameplay and art remain unchanged. The only code addition is an opt-in checks recording helper; README and evidence records were updated.')]:
     y=draw(c,head,40,y,515,15,20,'UI-Bold',NAVY,gap=7)
     y=draw(c,body,40,y,515,10.8,15.3,gap=17)
-draw(c,'Full original request: attachment 10-phase-10-original-prompt.txt. Commit 0afee0a contains the README and checks entry-point change; the referenced recording helper and evidence remain untracked. Include them before publishing. Optional audio was omitted; lecturer access is still pending.',40,y,515,9.5,13.5,color=MUTED)
+draw(c,'Full original request: attachment 10-phase-10-original-prompt.txt. Initial commit 0afee0a contains the README and checks entry point. Commit '+FINAL_SOURCE[:7]+' includes the recording helper. The Canvas package supplies the source and Git history offline. No online repository URL is configured; optional audio was omitted.',40,y,515,9.5,13.5,color=MUTED)
 book.end()
 c=book.c;y=book.page('A test that really goes red','SENTINEL-01 / PRODUCTION VALUE MUTATION')
 y=draw(c,'A stationary drone can stay inside its boundaries and still be broken.',40,y,515,17,24,'UI-Bold',NAVY,gap=20)
@@ -248,7 +249,7 @@ c=book.c;y=book.page('Judgment, limits and original sources','THE RECORD DOES NO
 y=draw(c,'Miguel\'s reflection',40,y,515,17,22,'UI-Bold',NAVY)
 y=draw(c,'“AI helped me the most on the core features of the game. It made some interpretation mistakes. And it was quite limited on the asset generation. I decided to rebuild the visual aspect of the game from scratch.”',40,y,515,14,21,'UI-Italic',NAVY,gap=22)
 y=draw(c,'What remains unverified',40,y,515,16,21,'UI-Bold',NAVY)
-y=draw(c,'No measured first-time-player successful-run duration, cross-machine run or normal-vsync/GPU FPS benchmark is claimed. Fourteen distinct player poses, similar run phases, static drone body artwork and repeated structures remain declared limits. Repository publication, lecturer access and inclusion of the untracked helper/evidence remain pending.',40,y,515,11,16,gap=20)
+y=draw(c,'No measured first-time-player successful-run duration, cross-machine run or normal-vsync/GPU FPS benchmark is claimed. Fourteen distinct player poses, similar run phases, static drone body artwork and repeated structures remain declared limits. The helper is tracked and the source/history is supplied offline. No online repository URL is configured.',40,y,515,11,16,gap=20)
 y=draw(c,'Open the full originals',40,y,515,16,21,'UI-Bold',NAVY)
 y=draw(c,'Use your PDF reader\'s Attachments panel for the complete original prompts, the review record, commit map, mutation logs and final checks. The same text files are supplied externally under Evidence/Original_coding_prompts/ and Evidence/Original_records/. The pages deliberately use excerpts; a reader that does not support attachments can open those external files.',40,y,515,11,16,gap=18)
 draw(c,'This compact reading edition follows the requested 30-page cap. The W14 brief asks for full prompt text; that text is preserved verbatim as attachments rather than printed across hundreds of pages. Attachment display/acceptance should be checked in the reader used for assessment.',40,y,515,10.2,14.5,color=MUTED)
@@ -360,7 +361,7 @@ y=draw(c,'The running animation could reverse while braking because current spee
 y=draw(c,'Your supplied reflection',40,y,515,18,24,'UI-Bold',NAVY)
 y=draw(c,'“AI helped me the most on the core features of the game. It made some interpretation mistakes. And it was quite limited on the asset generation. I decided to rebuild the visual aspect of the game from scratch.”',40,y,515,15,22,'UI-Italic',NAVY,gap=25)
 y=draw(c,'Be precise about what was checked',40,y,515,16,21,'UI-Bold',NAVY)
-y=draw(c,'Clean build and 178 automated passes are verified. The 130-second video is scripted. Human new-player pacing, cross-machine behavior and a GPU/FPS benchmark are not verified. Repository publication and lecturer access still need completion.',40,y,515,11.3,16,gap=22)
+y=draw(c,'Clean build and 178 automated passes are verified. The 130-second video is scripted. Human new-player pacing, cross-machine behavior and a GPU/FPS benchmark are not verified. Source and Git history are included offline; no online repository URL is configured.',40,y,515,11.3,16,gap=22)
 y=draw(c,'Rehearse once with a timer',40,y,515,16,21,'UI-Bold',NAVY)
 draw(c,'Keep the game, video, image versions, mutation result and key source files ready. Explain the implementation yourself; do not read this guide word for word. If asked about a result you did not observe, state that plainly.',40,y,515,11.3,16)
 book.end();guide_path=book.save()

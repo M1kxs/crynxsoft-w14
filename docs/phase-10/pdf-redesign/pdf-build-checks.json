@@ -4,13 +4,13 @@
       "file": "Image_log.pdf",
       "pages": 24,
       "attachments": 23,
-      "sha256": "b327989822f849026b56192653d86903fe39a6694c3b712427e7cf52cc31cd98"
+      "sha256": "6ea4566ffbf81a22bf4165937b0ab6540d8147ae2219f8dd0214c53d83b547da"
     },
     {
       "file": "Vibe_coding_log.pdf",
       "pages": 15,
       "attachments": 17,
-      "sha256": "ffcd0c247dc84da7801d4c8d8641267319e64810df3e11cdaf80abc8d88f266b"
+      "sha256": "cae5884f7ad01c83ba09cb85fc7f935d20d3ca8f3e466e7c155ba041bda552c2"
     },
     {
       "file": "AI_chat_log.pdf",
@@ -22,7 +22,7 @@
       "file": "Presentation_guide.pdf",
       "pages": 3,
       "attachments": 0,
-      "sha256": "5b54a1491dd434c6d964a63dfb86be7d2e74f2e1b46e88ea5df911f29fb2d6ea"
+      "sha256": "a8ef5c00e6474bc9a886dd1bab6533e8b6fb7b64e165e744c808a5417b642b31"
     }
   ],
   "drawn_text_regions": [

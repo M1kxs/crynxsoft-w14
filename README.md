@@ -2,17 +2,19 @@
 
 An original 2D speedster action platformer built with C# and MonoGame DesktopGL. Starting point: **Original game**.
 
-An energy-grid failure threatens a futuristic metropolis. Cross the damaged industrial district, avoid Sentinel-01 patrols, and reach the emergency energy relay to stabilize the city's power network. The eventual suit is white with silver details and cyan accents. Current presentation uses cinematic painterly artwork, animated character poses, layered industrial scenery and a bundled interface font.
+An energy-grid failure threatens a futuristic metropolis. Cross the damaged industrial district, avoid Sentinel-01 patrols, and reach the emergency energy relay to stabilize the city's power network. The suit is white with silver details and cyan accents. Current presentation uses cinematic painterly artwork, animated character poses, layered industrial scenery and a bundled interface font.
 
-## Phase 10 delivery candidate - current status
+## Final Canvas delivery
 
-Runtime/gameplay source is committed as **8ffd795 (Phase 09.1)**. The user confirmed Phase 09 complete. Phase 10 records and the checks-only recording helper are pending review and commit. Historical milestone sections below retain their original scope; their older uncommitted/acceptance statements are superseded by this current status.
+The accepted Blackout District gameplay and artwork are preserved. Phase 10 started with the user's commit `0afee0a`; `148dc25` adds the required recording helper to the tracked source. The reviewed PDF redesign is recorded in `cf51734`.
 
-- Release build: self-contained **Windows x64**, with compiled Content, native dependencies, bundled font and notices. Extract the entire ZIP and run `Crynxsoft.exe`; a development SDK is not needed to play.
-- Baseline and isolated Release checks: **178 passed**, build **0 warnings/errors**. The checks project is separate from the solution and must be run explicitly.
-- W14 delivery: `Vicente_Miguel_W14`, containing the Windows ZIP, **130-second continuous Video.mp4**, three project-wide prompt/chat PDFs, all generated originals and a five-minute presentation guide. Delivery outputs live in the Codex task's outputs folder; source records are in [docs/phase-10](docs/phase-10/implementation-report.md).
-- Video is actual normal-speed Game1 rendering with scripted input. It shows falling defeat, retry, Sentinel defeat, retry and victory. It does not certify human playtesting or a first-time player's completion duration.
-- No remote is configured. Repository publication, lecturer read access, final commit review and human acceptance remain pending. No remote, push or phase commit was made by the agent.
+- The final Canvas upload is one clean `Vicente_Miguel_W14.zip`: playable Windows build and 130-second video, image log, coding log, and five-minute presentation guide. The additional chat log, original generated assets and source evidence are included.
+- PDF page counts: image **24**, coding **15**, chat **23**, presentation guide **3**. Full image prompts are printed; complete long coding prompts are attached verbatim and supplied separately.
+- The package includes an offline Git bundle and source files for inspection. No online repository URL is configured. Canvas upload and the in-class presentation remain user actions.
+- Source checks passed **178 cases** with **0 warnings/errors** before final packaging. The exact final commit, clean-clone/publish results and artifact hashes are recorded in the external `FINAL_DELIVERY.json`, generated after the final revision is made.
+- The video is continuous native Game1 capture with scripted input. It shows both defeats, retries and victory; it is not evidence of human playtime. Optional sound is omitted.
+
+Historical milestone sections below keep their original wording. Current final delivery status supersedes their older pending/commit statements. See [the final verification record](Documentation/Phase10_Final_Verification.md).
 
 Starting point: **original game**, developed from the [supplied Phase 01 specification](docs/phase-01/original-prompt.txt) and subsequent logged phase prompts; final level design is in [Documentation/Phase08_Level_Design.md](Documentation/Phase08_Level_Design.md). A separate original game-briefing document/link has not been supplied; the initial specification is linked without inventing one.
 
