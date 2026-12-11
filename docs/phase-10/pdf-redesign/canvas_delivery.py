@@ -142,11 +142,13 @@ copy(WORK/'production-chat-visible.json',STAGE/'Evidence/production-chat-visible
 copy(BASE/'Evidence/commit-map.json',STAGE/'Evidence/commit-map.json')
 copy(BASE/'Evidence/user-reflection-original.txt',STAGE/'Presentation/User_reflection_original.txt')
 copy(BASE/'Evidence/PDF_reading_editions.md',STAGE/'Evidence/PDF_reading_editions.md')
+stale_block=STAGE/'Evidence/Verification/clean-clone-build-blocked.txt'
+if stale_block.exists():stale_block.unlink()
 for src in VERIFY.glob('*.txt'):copy(src,STAGE/'Evidence/Verification'/src.name)
 for src in [ROOT/'docs/phase-05/verification/patrol-mutation-fail.txt',ROOT/'docs/phase-05/verification/mutation-restoration.txt',WORK/'verification/recording/demo-provenance.txt',WORK/'verification/recording/demo-timeline.txt']:
     copy(src,STAGE/'Evidence/Verification'/src.name)
 copy(NEW/'layout-checks.json',STAGE/'Evidence/Verification/pdf-layout-checks.json')
-copy(WORK/'Phase10_Final_Verification.md',STAGE/'Evidence/Verification/Source_verification_record.md')
+copy(ROOT/'Documentation/Phase10_Final_Verification.md',STAGE/'Evidence/Verification/Source_verification_record.md')
 # Source files can be opened immediately during the live presentation; full runnable history is bundled.
 for folder in ['Animation','Camera','Core','Effects','Entities','Physics','Rendering','UI','World','checks']:
     for src in (ROOT/folder).rglob('*.cs'):
@@ -182,7 +184,7 @@ Source_reference/ also contains the actual production code and tests for quick i
 
 Online repository URL: not configured. No remote repository was created or pushed. The full original assignment also requests a repository link; this offline bundle provides history/source access but is not claimed to be an online URL. Publish and supply an actual URL if the lecturer requires that form of link.
 
-README.md inside the historical project source retains a Phase 10 status block written before commits cf51734 and 148dc25. Use README_FIRST.txt and Evidence/Verification/Source_verification_record.md in this delivery for the current submission status.
+README.md inside this bundle contains the current source and verification summary. Use README_FIRST.txt for Canvas upload instructions and Evidence/Verification/Source_verification_record.md for delivery limitations and check provenance.
 ''',encoding='utf-8')
 (STAGE/'README_FIRST.txt').write_text('''CRYNXSOFT - MIGUEL VICENTE - W14 FINAL CANVAS DELIVERY
 
@@ -227,14 +229,15 @@ The full brief requests a repository link: no web URL has been published; the so
 manifest={'student':'Miguel Vicente','submission_folder':'Vicente_Miguel_W14','destination':'Canvas LMS - user upload',
           'final_git_commit':head,'source_helper_commit':'148dc253e6900758eac70c58df45c98b833159be',
           'recorded_source_build':{'warnings':0,'errors':0},'production_checks_passed':178,
-          'fresh_clean_clone_build_attempt':'not completed: available SDKs are 8.0.427, 9.0.100 and 10.0.404; project targets .NET 11.0',
+          'fresh_clean_clone_build':{'sdk':'11.0.100-rc.3.26522.148','status':'passed','warnings':0,'errors':0},
+          'fresh_clean_clone_checks':{'passed':178,'failed':0},
           'fresh_self_contained_publish':'win-x64 Release; previously verified publish copied unchanged from 8ffd795 runtime commit',
           'runtime_smoke':'actual standalone executable rendered with SDK environment removed',
           'video_seconds':duration,'video_sha256':sha(STAGE/'Video.mp4'),'video_kind':'continuous actual screen capture with scripted production inputs',
           'pdf_page_limit':30,'pdfs':pdfs,'original_image_count':21,'selected_source_images':12,
           'git_bundle_sha256':sha(bundle),'build_zip_sha256':sha(game_zip),'online_repository_url':None,
           'canvas_submitted':False,'presentation':'five-minute live talk; guide prepared',
-          'unverified':['fresh rebuild of the clean clone in the current environment (requires .NET SDK 11)','human first-time successful-run duration','physical-keyboard acceptance','cross-machine runtime','normal-vsync GPU FPS'],
+          'unverified':['stable-release .NET 11 SDK verification (the clean-clone checks used RC3)','human first-time successful-run duration','physical-keyboard acceptance','cross-machine runtime','normal-vsync GPU FPS'],
           'remaining_external_requirement':'Online repository URL if the full brief requires a web link rather than the supplied offline Git repository'}
 (STAGE/'FINAL_DELIVERY.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
 sums=[f'{sha(p)}  {p.relative_to(STAGE).as_posix()}' for p in sorted(STAGE.rglob('*')) if p.is_file() and p.name!='SHA256SUMS.txt']
